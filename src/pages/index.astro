@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Cv from '../components/Cv.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import PrintHeader from '../components/PrintHeader.astro';
+import Tagline from '../components/Tagline.astro';
+import Work from '../components/Work.astro';
+import Writing from '../components/Writing.astro';
+import { certifications, education, experience, links, person, site, skills } from '../data/profile';
+import { robolab } from '../data/robolab';
+
+const personId = `${site.url}/#person`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: person.name,
+      url: site.url,
+      email: links.email,
+      jobTitle: person.role,
+      worksFor: { '@type': 'Organization', name: 'CloudPro AI', url: experience[0]?.orgUrl },
+      alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.org, url: e.orgUrl })),
+      hasCredential: certifications.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: c.title,
+        credentialCategory: 'certificate',
+        recognizedBy: { '@type': 'Organization', name: c.org },
+        url: c.links?.[0]?.url,
+      })),
+      address: { '@type': 'PostalAddress', addressLocality: person.location, addressCountry: 'NP' },
+      sameAs: [links.linkedin, links.github, links.medium, links.linktree],
+      knowsAbout: skills.flatMap((s) => s.items),
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: robolab.title,
+      url: robolab.url,
+      description: robolab.summary,
+      applicationCategory: 'Robotics simulation',
+      operatingSystem: 'Web browser',
+      author: { '@id': personId },
+    },
+  ],
+};
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <main id="main" tabindex="-1">
+    <PrintHeader />
+    <Hero />
+    <div class="paper paper--a">
+      <div class="wrap">
+        <About />
+        <Work />
+        <Cv />
+        <Writing />
+      </div>
+    </div>
+    <Tagline />
+    <div class="paper paper--b">
+      <div class="wrap">
+        <Contact />
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

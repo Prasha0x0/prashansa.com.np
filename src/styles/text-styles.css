@@ -1,0 +1,47 @@
+/* Named text styles (skill B1). Sizes and line heights come from the type scale. */
+@layer text-styles {
+  .heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.01em; }
+  .heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+  .heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+  .title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+  .title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+  .title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  .body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+  .body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+  .body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  /* Added style: intro prose on desktop. */
+  .body-7 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
+  .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  .button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+  .caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  .caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+  .caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+  /* Responsive steps used by the page. */
+  .h1-name { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.01em; }
+  .h-tagline { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.01em; }
+  .intro { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+  /* Hero role: Title 2 on phones, Title 1 from 480px. */
+  .role-text { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+
+  @media (min-width: 480px) {
+    .role-text { font-size: 1.25rem; line-height: 1.75rem; }
+  }
+
+  @media (min-width: 768px) {
+    .h1-name { font-size: 3rem; line-height: 1; letter-spacing: -0.02em; }
+    .h-tagline { font-size: 3rem; line-height: 1; letter-spacing: -0.02em; }
+    .intro { font-size: 1.125rem; line-height: 1.75rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .h1-name { font-size: 3.75rem; line-height: 1; }
+  }
+}

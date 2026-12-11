@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { person } from '../data/profile';
+---
+
+<BaseLayout title={`Page not found · ${person.name}`} path="/404" noindex navBase="/">
+  <main id="main" class="lost" tabindex="-1" data-scene-window>
+    <div class="wrap">
+      <div class="lost__text" data-calm>
+        <h1 class="h1-name">This page wandered off.</h1>
+        <p class="body-7">
+          <a class="icon-link" href="/"><Icon name="arrowLeft" />Back to the home page</a>
+        </p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding-block: var(--s-900);
+  }
+
+  .lost__text {
+    max-width: var(--prose);
+    display: grid;
+    gap: var(--s-300);
+    color: var(--ink);
+    text-shadow:
+      0 0 2px var(--paper),
+      0 0 12px var(--paper);
+  }
+
+  .lost__text a {
+    color: var(--ink);
+  }
+
+  @media (orientation: portrait) {
+    .lost {
+      align-content: start;
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+/* Written by scripts/render-posters.mjs. Do not edit by hand. Run npm run posters. */
+
+:root[data-scene='dawn'] .scene {
+    background-image: url('/posters/dawn-light-landscape.5e62121eac.webp');
+    background-image: image-set(url('/posters/dawn-light-landscape.17dbf8d3a0.avif') type('image/avif'), url('/posters/dawn-light-landscape.5e62121eac.webp') type('image/webp'));
+}
+:root[data-scene='dawn'][data-theme='dark'] .scene {
+    background-image: url('/posters/dawn-dark-landscape.b2d0bab154.webp');
+    background-image: image-set(url('/posters/dawn-dark-landscape.7121acfb1c.avif') type('image/avif'), url('/posters/dawn-dark-landscape.b2d0bab154.webp') type('image/webp'));
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-scene='dawn']:not([data-theme='light']) .scene {
+    background-image: url('/posters/dawn-dark-landscape.b2d0bab154.webp');
+    background-image: image-set(url('/posters/dawn-dark-landscape.7121acfb1c.avif') type('image/avif'), url('/posters/dawn-dark-landscape.b2d0bab154.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) {
+  :root[data-scene='dawn'] .scene {
+    background-image: url('/posters/dawn-light-portrait.aeca736509.webp');
+    background-image: image-set(url('/posters/dawn-light-portrait.6d78ccb0a4.avif') type('image/avif'), url('/posters/dawn-light-portrait.aeca736509.webp') type('image/webp'));
+  }
+
+  :root[data-scene='dawn'][data-theme='dark'] .scene {
+    background-image: url('/posters/dawn-dark-portrait.aca86ef8da.webp');
+    background-image: image-set(url('/posters/dawn-dark-portrait.6b162a6135.avif') type('image/avif'), url('/posters/dawn-dark-portrait.aca86ef8da.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) and (prefers-color-scheme: dark) {
+  :root[data-scene='dawn']:not([data-theme='light']) .scene {
+    background-image: url('/posters/dawn-dark-portrait.aca86ef8da.webp');
+    background-image: image-set(url('/posters/dawn-dark-portrait.6b162a6135.avif') type('image/avif'), url('/posters/dawn-dark-portrait.aca86ef8da.webp') type('image/webp'));
+  }
+}
+
+:root[data-scene='meadow'] .scene {
+    background-image: url('/posters/meadow-light-landscape.05105cbbc1.webp');
+    background-image: image-set(url('/posters/meadow-light-landscape.bd64b5ae2e.avif') type('image/avif'), url('/posters/meadow-light-landscape.05105cbbc1.webp') type('image/webp'));
+}
+:root[data-scene='meadow'][data-theme='dark'] .scene {
+    background-image: url('/posters/meadow-dark-landscape.be53d33db6.webp');
+    background-image: image-set(url('/posters/meadow-dark-landscape.a1f1c2d48c.avif') type('image/avif'), url('/posters/meadow-dark-landscape.be53d33db6.webp') type('image/webp'));
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-scene='meadow']:not([data-theme='light']) .scene {
+    background-image: url('/posters/meadow-dark-landscape.be53d33db6.webp');
+    background-image: image-set(url('/posters/meadow-dark-landscape.a1f1c2d48c.avif') type('image/avif'), url('/posters/meadow-dark-landscape.be53d33db6.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) {
+  :root[data-scene='meadow'] .scene {
+    background-image: url('/posters/meadow-light-portrait.a04db932da.webp');
+    background-image: image-set(url('/posters/meadow-light-portrait.f0db28cc26.avif') type('image/avif'), url('/posters/meadow-light-portrait.a04db932da.webp') type('image/webp'));
+  }
+
+  :root[data-scene='meadow'][data-theme='dark'] .scene {
+    background-image: url('/posters/meadow-dark-portrait.918c88b891.webp');
+    background-image: image-set(url('/posters/meadow-dark-portrait.3f7df8ab77.avif') type('image/avif'), url('/posters/meadow-dark-portrait.918c88b891.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) and (prefers-color-scheme: dark) {
+  :root[data-scene='meadow']:not([data-theme='light']) .scene {
+    background-image: url('/posters/meadow-dark-portrait.918c88b891.webp');
+    background-image: image-set(url('/posters/meadow-dark-portrait.3f7df8ab77.avif') type('image/avif'), url('/posters/meadow-dark-portrait.918c88b891.webp') type('image/webp'));
+  }
+}
+
+:root[data-scene='clouds'] .scene {
+    background-image: url('/posters/clouds-light-landscape.0731c63d70.webp');
+    background-image: image-set(url('/posters/clouds-light-landscape.da84a6f75a.avif') type('image/avif'), url('/posters/clouds-light-landscape.0731c63d70.webp') type('image/webp'));
+}
+:root[data-scene='clouds'][data-theme='dark'] .scene {
+    background-image: url('/posters/clouds-dark-landscape.6f27fd55fe.webp');
+    background-image: image-set(url('/posters/clouds-dark-landscape.7d9906ded6.avif') type('image/avif'), url('/posters/clouds-dark-landscape.6f27fd55fe.webp') type('image/webp'));
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-scene='clouds']:not([data-theme='light']) .scene {
+    background-image: url('/posters/clouds-dark-landscape.6f27fd55fe.webp');
+    background-image: image-set(url('/posters/clouds-dark-landscape.7d9906ded6.avif') type('image/avif'), url('/posters/clouds-dark-landscape.6f27fd55fe.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) {
+  :root[data-scene='clouds'] .scene {
+    background-image: url('/posters/clouds-light-portrait.aef4577cf6.webp');
+    background-image: image-set(url('/posters/clouds-light-portrait.e16d0b4fd9.avif') type('image/avif'), url('/posters/clouds-light-portrait.aef4577cf6.webp') type('image/webp'));
+  }
+
+  :root[data-scene='clouds'][data-theme='dark'] .scene {
+    background-image: url('/posters/clouds-dark-portrait.5b6a922cdb.webp');
+    background-image: image-set(url('/posters/clouds-dark-portrait.2cf052da2a.avif') type('image/avif'), url('/posters/clouds-dark-portrait.5b6a922cdb.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) and (prefers-color-scheme: dark) {
+  :root[data-scene='clouds']:not([data-theme='light']) .scene {
+    background-image: url('/posters/clouds-dark-portrait.5b6a922cdb.webp');
+    background-image: image-set(url('/posters/clouds-dark-portrait.2cf052da2a.avif') type('image/avif'), url('/posters/clouds-dark-portrait.5b6a922cdb.webp') type('image/webp'));
+  }
+}
+
+:root[data-scene='water'] .scene {
+    background-image: url('/posters/water-light-landscape.24e62e60aa.webp');
+    background-image: image-set(url('/posters/water-light-landscape.7455f92ad4.avif') type('image/avif'), url('/posters/water-light-landscape.24e62e60aa.webp') type('image/webp'));
+}
+:root[data-scene='water'][data-theme='dark'] .scene {
+    background-image: url('/posters/water-dark-landscape.3256b3a803.webp');
+    background-image: image-set(url('/posters/water-dark-landscape.8de3ae9ac8.avif') type('image/avif'), url('/posters/water-dark-landscape.3256b3a803.webp') type('image/webp'));
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-scene='water']:not([data-theme='light']) .scene {
+    background-image: url('/posters/water-dark-landscape.3256b3a803.webp');
+    background-image: image-set(url('/posters/water-dark-landscape.8de3ae9ac8.avif') type('image/avif'), url('/posters/water-dark-landscape.3256b3a803.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) {
+  :root[data-scene='water'] .scene {
+    background-image: url('/posters/water-light-portrait.2221440dd5.webp');
+    background-image: image-set(url('/posters/water-light-portrait.b7dca8d7df.avif') type('image/avif'), url('/posters/water-light-portrait.2221440dd5.webp') type('image/webp'));
+  }
+
+  :root[data-scene='water'][data-theme='dark'] .scene {
+    background-image: url('/posters/water-dark-portrait.4d431e6677.webp');
+    background-image: image-set(url('/posters/water-dark-portrait.1a5dfbb83f.avif') type('image/avif'), url('/posters/water-dark-portrait.4d431e6677.webp') type('image/webp'));
+  }
+}
+@media (orientation: portrait) and (prefers-color-scheme: dark) {
+  :root[data-scene='water']:not([data-theme='light']) .scene {
+    background-image: url('/posters/water-dark-portrait.4d431e6677.webp');
+    background-image: image-set(url('/posters/water-dark-portrait.1a5dfbb83f.avif') type('image/avif'), url('/posters/water-dark-portrait.4d431e6677.webp') type('image/webp'));
+  }
+}

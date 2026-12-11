@@ -1,0 +1,37 @@
+---
+// Tweet sentiment: the same model with a random split and with a split that keeps copies of a
+// tweet together. Small enough for a project card. Drawn with the site colours for both themes.
+interface Props {
+  titleId: string;
+  title: string;
+}
+const { titleId, title } = Astro.props;
+
+const W = 200;
+const bars = [
+  { label: 'Random split', value: 92, text: 'about 92%', leaky: true },
+  { label: 'Split by tweet', value: 57, text: '57%', leaky: false },
+];
+---
+
+<svg class="fig fig--card" viewBox="0 0 300 170" role="img" aria-labelledby={titleId}>
+  <title id={titleId}>{title}</title>
+  {
+    bars.map((b, i) => {
+      const y = 8 + i * 58;
+      return (
+        <g>
+          <text class="fig-label" x="0" y={y + 12}>
+            {b.label}
+          </text>
+          <rect class:list={['fig-bar', { 'fig-bar-mine': !b.leaky }]} x="0" y={y + 20} width={(b.value / 100) * W} height="26" rx="3" />
+          <text class="fig-value" x={(b.value / 100) * W + 8} y={y + 38}>
+            {b.text}
+          </text>
+        </g>
+      );
+    })
+  }
+  <path class="fig-chance" d={`M${0.25 * W} 24 V128`} />
+  <text class="fig-sub" x={0.25 * W} y="148" text-anchor="middle">chance 25%</text>
+</svg>

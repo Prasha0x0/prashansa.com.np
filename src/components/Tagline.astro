@@ -1,0 +1,61 @@
+---
+import { tagline } from '../data/profile';
+
+const words = tagline.split(' ');
+---
+
+<section class="tagline" aria-label="Tagline" data-scene-window>
+  <div class="wrap">
+    <p class="tagline__text h-tagline" data-calm>
+      <span class="visually-hidden">{tagline}</span>
+      {
+        words.map((w, i) => (
+          <>
+            <span class="tagline__word" aria-hidden="true">
+              {w}
+            </span>
+            {i < words.length - 1 ? ' ' : ''}
+          </>
+        ))
+      }
+    </p>
+  </div>
+</section>
+
+<style>
+  .tagline {
+    position: relative;
+    min-height: 60svh;
+    display: grid;
+    align-content: center;
+    padding-block: var(--s-800);
+  }
+
+  .tagline__text {
+    max-width: var(--prose);
+    color: var(--ink);
+    text-wrap: balance;
+    text-shadow:
+      0 0 2px var(--paper),
+      0 0 12px var(--paper);
+  }
+
+  /* Word reveal. Only with JS and motion allowed; otherwise the text is full colour.
+     The muted state keeps 3:1 contrast or more (large text), so it is softer than 30% opacity. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .tagline__word {
+      color: color-mix(in oklch, var(--ink) 55%, var(--paper));
+      transition: color var(--t-colour) var(--ease);
+    }
+
+    :global(html.js) .tagline__word.is-on {
+      color: var(--ink);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :global(html.js) .tagline__word {
+      color: CanvasText;
+    }
+  }
+</style>

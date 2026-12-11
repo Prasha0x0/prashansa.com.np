@@ -1,0 +1,85 @@
+---
+// Accuracy and CPU time per image of the four sign classifiers, as bars without numbers.
+// The bars follow the measured values. Drawn with the site colours for both themes.
+// A wide version for large screens and a tall one for phones (see .fig--wide and .fig--tall).
+interface Props {
+  titleId: string;
+  title: string;
+}
+const { titleId, title } = Astro.props;
+
+const rows = [
+  { name: 'VGG16', acc: 98.7, ms: 189 },
+  { name: 'ResNet18', acc: 98.7, ms: 31.8 },
+  { name: 'AlexNet', acc: 95.5, ms: 18.2 },
+  { name: 'My compact CNN', acc: 88.9, ms: 3.5, mine: true },
+];
+const MS_MAX = 200;
+const panels = (labelX: number, accX: number, msX: number, top: number, msTop: number, width: number, step: number) => ({
+  labelX,
+  accX,
+  msX,
+  top,
+  msTop,
+  width,
+  step,
+});
+const wide = panels(128, 140, 410, 60, 60, 210, 36);
+const tall = panels(128, 140, 140, 34, 210, 170, 30);
+---
+
+<svg class="fig fig--wide" viewBox="0 0 640 230" role="img" aria-labelledby={titleId}>
+  <title id={titleId}>{title}</title>
+  <text class="fig-head" x={wide.accX} y="24">Accuracy</text>
+  <text class="fig-head" x={wide.msX} y="24">CPU time per image</text>
+  <text class="fig-sub" x={wide.msX} y="42">lower is better</text>
+  <path class="fig-axis" d={`M${wide.accX} 52 V206 M${wide.msX} 52 V206`} />
+  {
+    rows.map((r, i) => {
+      const y = wide.top + i * wide.step;
+      return (
+        <g>
+          <text class:list={['fig-label', { 'fig-mine': r.mine }]} x={wide.labelX} y={y + 16} text-anchor="end">
+            {r.name}
+          </text>
+          <rect class:list={['fig-bar', { 'fig-bar-mine': r.mine }]} x={wide.accX} y={y} width={(r.acc / 100) * wide.width} height="22" rx="3" />
+          <rect class:list={['fig-bar', { 'fig-bar-mine': r.mine }]} x={wide.msX} y={y} width={Math.max(3, (r.ms / MS_MAX) * wide.width)} height="22" rx="3" />
+        </g>
+      );
+    })
+  }
+  <text class="fig-sub" x={wide.accX} y="224" text-anchor="middle">0</text>
+  <text class="fig-sub" x={wide.accX + wide.width} y="224" text-anchor="middle">100%</text>
+  <text class="fig-sub" x={wide.msX} y="224" text-anchor="middle">0</text>
+  <text class="fig-sub" x={wide.msX + wide.width} y="224" text-anchor="middle">200 ms</text>
+</svg>
+
+<svg class="fig fig--tall" viewBox="0 0 320 360" role="img" aria-labelledby={`${titleId}-tall`}>
+  <title id={`${titleId}-tall`}>{title}</title>
+  <text class="fig-head" x={tall.accX} y="16">Accuracy</text>
+  <text class="fig-head" x={tall.accX} y="180">CPU time per image</text>
+  <text class="fig-sub" x={tall.accX} y="196">lower is better</text>
+  <path class="fig-axis" d={`M${tall.accX} 26 V150 M${tall.msX} 204 V328`} />
+  {
+    rows.map((r, i) => {
+      const y1 = tall.top + i * tall.step;
+      const y2 = tall.msTop + i * tall.step;
+      return (
+        <g>
+          <text class:list={['fig-label', { 'fig-mine': r.mine }]} x={tall.labelX} y={y1 + 14} text-anchor="end">
+            {r.name}
+          </text>
+          <rect class:list={['fig-bar', { 'fig-bar-mine': r.mine }]} x={tall.accX} y={y1} width={(r.acc / 100) * tall.width} height="20" rx="3" />
+          <text class:list={['fig-label', { 'fig-mine': r.mine }]} x={tall.labelX} y={y2 + 14} text-anchor="end">
+            {r.name}
+          </text>
+          <rect class:list={['fig-bar', { 'fig-bar-mine': r.mine }]} x={tall.msX} y={y2} width={Math.max(3, (r.ms / MS_MAX) * tall.width)} height="20" rx="3" />
+        </g>
+      );
+    })
+  }
+  <text class="fig-sub" x={tall.accX} y="166" text-anchor="middle">0</text>
+  <text class="fig-sub" x={tall.accX + tall.width} y="166" text-anchor="middle">100%</text>
+  <text class="fig-sub" x={tall.msX} y="346" text-anchor="middle">0</text>
+  <text class="fig-sub" x={tall.msX + tall.width} y="346" text-anchor="middle">200 ms</text>
+</svg>

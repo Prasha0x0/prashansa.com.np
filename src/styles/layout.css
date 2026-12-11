@@ -1,0 +1,228 @@
+@layer layout {
+  /* Layer 0: the fixed scene. The poster is its background image; the canvas fades in over it. */
+  .scene {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100lvh;
+    z-index: 0;
+    /* The flat sky colour shows only until the poster image arrives. posters.css sets the image. */
+    background-color: var(--sky-dawn);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    pointer-events: none;
+  }
+
+  .scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 600ms var(--ease);
+  }
+
+  .scene canvas.is-on {
+    opacity: 1;
+  }
+
+  /* The scene dims a little as the paper rises. No JS; no dimming where the feature is missing. */
+  @supports (animation-timeline: scroll()) {
+    .scene {
+      animation: scene-dim linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+
+  @keyframes scene-dim {
+    to { opacity: 0.85; }
+  }
+
+  main, .footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--wide) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .prose {
+    max-width: var(--prose);
+  }
+
+  /* Layer 2: the paper. */
+  .paper {
+    background: var(--paper);
+    border-radius: var(--r-paper) var(--r-paper) 0 0;
+  }
+
+  .paper--a {
+    border-radius: var(--r-paper);
+    padding-block: var(--s-700) var(--s-800);
+  }
+
+  .paper--b {
+    padding-top: var(--s-700);
+  }
+
+  .section + .section {
+    margin-top: var(--s-800);
+  }
+
+  .section__title {
+    margin-bottom: var(--s-300);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: var(--s-75);
+    left: var(--s-75);
+    z-index: 20;
+    padding: var(--s-75) var(--s-100);
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    color: var(--link);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  @media (min-width: 768px) {
+    .section + .section {
+      margin-top: var(--s-900);
+    }
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    padding: var(--s-75) var(--s-100);
+    border: 1px solid transparent;
+    border-radius: var(--r-xl);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease),
+      color var(--t-colour) var(--ease);
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  .button--primary {
+    background: var(--button);
+    color: var(--on-button);
+  }
+
+  .button--primary:hover {
+    background: var(--button-hover);
+  }
+
+  .button--secondary {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--ink);
+  }
+
+  .button--secondary:hover {
+    background: var(--sky);
+  }
+
+  @media (pointer: coarse) {
+    .button {
+      min-height: 44px;
+    }
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0 var(--s-50);
+    border-radius: var(--r-md);
+    background: var(--sky);
+    color: var(--ink);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .chip-group:nth-of-type(4n + 2) .chip { background: var(--lilac); }
+  .chip-group:nth-of-type(4n + 3) .chip { background: var(--sage); }
+  .chip-group:nth-of-type(4n + 4) .chip { background: var(--peach); }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75);
+  }
+
+  .tag {
+    padding: var(--s-25) var(--s-75);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    color: var(--ink);
+  }
+
+  .icon {
+    flex: none;
+  }
+
+  /* Inline SVG figures (diagrams and charts), in the site colours for both themes. */
+  .fig {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font);
+    overflow: visible;
+  }
+
+  /* Figures with a wide and a tall version: the tall one on phones. */
+  .fig--tall { display: none; }
+
+  @media (max-width: 599.98px) {
+    .fig--wide { display: none; }
+    .fig--tall { display: block; }
+  }
+
+  .fig-head { fill: var(--ink); font-size: 14px; font-weight: 600; }
+  .fig-title { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .fig-sub { fill: var(--muted); font-size: 11.5px; }
+  .fig-label { fill: var(--ink); font-size: 13px; font-weight: 500; }
+  .fig-mine { fill: var(--link); font-weight: 600; }
+  .fig-value { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .fig-box { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+  .fig-key { fill: var(--sky); }
+  .fig-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .fig-arrow-head { fill: var(--muted); }
+  .fig-axis { stroke: var(--border); stroke-width: 1; fill: none; }
+  .fig-bar { fill: var(--lilac); }
+  .fig-bar-mine { fill: var(--link); }
+  .fig-chance { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75) var(--s-300);
+  }
+
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    min-height: 24px;
+  }
+
+  @media (pointer: coarse) {
+    .icon-link {
+      min-height: 44px;
+    }
+  }
+}

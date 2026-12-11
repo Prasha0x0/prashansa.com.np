@@ -1,0 +1,75 @@
+@layer reset, tokens, text-styles, base, layout, components, utilities;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+  img, svg, canvas { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--s-900);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    min-height: 100svh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+
+  a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--t-colour) var(--ease), text-decoration-color var(--t-colour) var(--ease);
+  }
+
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    /* 2px link colour, then a 2px paper ring outside it, so it shows over the scene. */
+    outline: 2px solid var(--link);
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+
+  ::selection { background: var(--sky); color: var(--ink); }
+
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Controls that need JavaScript. The head script adds the "js" class. */
+  html:not(.js) .js-only { display: none !important; }
+
+  .print-only { display: none; }
+}

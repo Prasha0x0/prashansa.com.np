@@ -1,0 +1,22 @@
+# External link check (links.yml). Internal links are checked by scripts/check-links.mjs.
+
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36"
+accept = ["200..=299", "429"]
+include_mail = false
+
+# LinkedIn answers bots with status 999, and Medium answers CI runners with 403.
+# DataCamp also answers scripts with 403, and gems.edu.np answers CI runners with 403.
+# Released lychee (0.24) has no per-host accept rule yet (it is in the nightly build),
+# so these URLs are not checked automatically. The Medium post links come from the
+# Medium RSS feed (scripts/refresh-data.mjs). See README.
+exclude = [
+  '^https://(www\.)?linkedin\.com/',
+  '^https://medium\.com/',
+  '^https://www\.datacamp\.com/',
+  '^https://gems\.edu\.np/',
+  '^https://prashansa\.com\.np',
+]

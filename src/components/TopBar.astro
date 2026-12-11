@@ -1,0 +1,168 @@
+---
+import Icon from './Icon.astro';
+import { person } from '../data/profile';
+
+interface Props {
+  /** "" on the home page, "/" on other pages. */
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const items = [
+  { id: 'work', label: 'Work' },
+  { id: 'cv', label: 'CV' },
+  { id: 'writing', label: 'Writing', wide: true },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<header class="topbar">
+  <nav class="topbar__inner" aria-label="Main">
+    <a class="topbar__mark title-3" href={`${base || '/'}#top`}>{person.firstName}</a>
+    <ul class="topbar__list" role="list">
+      {
+        items.map((item) => (
+          <li class:list={{ 'topbar__wide': item.wide }}>
+            <a class="topbar__link button-sm" href={`${base}#${item.id}`} data-nav={item.id}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <button class="topbar__theme js-only" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+      <Icon name="moon" class="when-light" />
+      <Icon name="sun" class="when-dark" />
+    </button>
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    position: fixed;
+    inset: var(--s-75) var(--s-75) auto;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .topbar__inner {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--s-50);
+    padding: var(--s-50);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    /* Near-solid surface, no backdrop blur. */
+    background: color-mix(in oklch, var(--paper) 94%, transparent);
+    max-width: 100%;
+  }
+
+  .topbar__mark {
+    padding: var(--s-75) var(--s-100);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .topbar__list {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .topbar__link {
+    display: block;
+    padding: var(--s-75) var(--s-100);
+    border-radius: var(--r-xl);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--t-colour) var(--ease);
+  }
+
+  .topbar__link:hover {
+    background: var(--sky);
+  }
+
+  .topbar__link[aria-current='true'] {
+    background: var(--sky);
+  }
+
+  .topbar__theme {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-xl);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color var(--t-colour) var(--ease);
+  }
+
+  .topbar__theme:hover {
+    background: var(--sky);
+  }
+
+  .topbar__theme:active,
+  .topbar__link:active {
+    transform: translateY(1px);
+  }
+
+  .topbar__theme :global(.when-dark) {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .topbar__theme :global(.when-dark) {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .topbar__theme :global(.when-light) {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .topbar__theme :global(.when-dark) {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='light'])) .topbar__theme :global(.when-light) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 479.98px) {
+    .topbar__wide {
+      display: none;
+    }
+
+    .topbar__mark,
+    .topbar__link {
+      padding-inline: var(--s-75);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .topbar__mark,
+    .topbar__link {
+      padding-block: var(--s-100);
+    }
+
+    .topbar__theme {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .topbar__inner {
+      background: var(--paper);
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Surfaces and text. light-dark() follows color-scheme. */
+    --paper: light-dark(oklch(96.5% 0.012 85), oklch(20% 0.012 265));
+    --card: light-dark(oklch(98.5% 0.008 85), oklch(23% 0.014 265));
+    --border: light-dark(oklch(89% 0.012 262), oklch(32% 0.015 265));
+    --ink: light-dark(oklch(24% 0.035 262), oklch(90% 0.01 260));
+    --muted: light-dark(oklch(42% 0.03 262), oklch(74% 0.015 260));
+    --link: light-dark(oklch(45% 0.11 255), oklch(80% 0.08 250));
+    /* Primary button: ink-blue fill with paper text. */
+    --button: light-dark(oklch(36% 0.08 258), oklch(84% 0.06 250));
+    --button-hover: light-dark(oklch(31% 0.08 258), oklch(89% 0.05 250));
+    --on-button: light-dark(oklch(98.5% 0.008 85), oklch(20% 0.012 265));
+
+    /* Pastel fills. Never for text. Opaque in dark mode. */
+    --sky: light-dark(oklch(88% 0.05 235), oklch(32% 0.04 235));
+    --lilac: light-dark(oklch(88% 0.045 300), oklch(32% 0.04 300));
+    --peach: light-dark(oklch(89% 0.05 45), oklch(32% 0.04 45));
+    --sage: light-dark(oklch(89% 0.045 150), oklch(32% 0.04 150));
+
+    /* Flat sky colour of each motif. It shows before the scene or poster loads. */
+    --sky-dawn: light-dark(oklch(96% 0.018 235), oklch(20% 0.035 275));
+    --dawn-far: light-dark(oklch(88% 0.028 265), oklch(30% 0.035 272));
+    --dawn-near: light-dark(oklch(72% 0.04 255), oklch(16.5% 0.03 268));
+
+    /* Spacing (skill B2). */
+    --s-25: 2px;
+    --s-50: 4px;
+    --s-75: 8px;
+    --s-100: 12px;
+    --s-200: 16px;
+    --s-300: 24px;
+    --s-400: 32px;
+    --s-500: 40px;
+    --s-600: 48px;
+    --s-700: 64px;
+    --s-800: 80px;
+    --s-900: 96px;
+
+    /* Radius (Tailwind values). */
+    --r-md: 6px;
+    --r-lg: 8px;
+    --r-xl: 12px;
+    --r-2xl: 16px;
+    --r-3xl: 24px;
+    --r-full: 9999px;
+    --r-paper: 24px;
+
+    /* Layout. */
+    --prose: 680px;
+    --wide: 960px;
+    --gutter: var(--s-200);
+
+    /* Motion (skill B7). */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-move: 500ms;
+    --t-colour: 300ms;
+
+    --font: var(--font-manrope), sans-serif;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  @media (min-width: 480px) {
+    :root {
+      --gutter: var(--s-300);
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --r-paper: 32px;
+    }
+  }
+}

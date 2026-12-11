@@ -1,0 +1,44 @@
+---
+import { about } from '../data/profile';
+
+// Split the intro at the first use of each chip word, so the words render as inline chips.
+// A chip keeps the punctuation right after it on the same line.
+const pattern = new RegExp(`\\b(${about.chips.join('|')})\\b`, 'g');
+const seen = new Set<string>();
+const raw = about.text.split(pattern);
+const parts: { text: string; chip: boolean; punct: string }[] = [];
+for (let i = 0; i < raw.length; i++) {
+  const text = raw[i]!;
+  const chip = about.chips.includes(text) && !seen.has(text);
+  if (!chip) {
+    parts.push({ text, chip: false, punct: '' });
+    continue;
+  }
+  seen.add(text);
+  const next = raw[i + 1] ?? '';
+  const punct = /^[.,;:!?]/.exec(next)?.[0] ?? '';
+  if (punct) raw[i + 1] = next.slice(punct.length);
+  parts.push({ text, chip: true, punct });
+}
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <h2 id="about-title" class="section__title heading-4">About</h2>
+  <p class="about__text intro prose">
+    {
+      parts.map((p) =>
+        p.chip ? (
+          <span class="chip-group"><span class="chip">{p.text}</span>{p.punct}</span>
+        ) : (
+          p.text
+        ),
+      )
+    }
+  </p>
+</section>
+
+<style>
+  .chip-group {
+    white-space: nowrap;
+  }
+</style>

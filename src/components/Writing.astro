@@ -1,0 +1,68 @@
+---
+import { companyPosts, formatDate, links, posts, type Post } from '../data/profile';
+
+const groups: { id: string; title?: string; items: Post[] }[] = [
+  { id: 'medium', items: posts },
+  { id: 'company', title: 'For CloudPro AI', items: companyPosts },
+];
+---
+
+<section class="section" id="writing" aria-labelledby="writing-title">
+  <h2 id="writing-title" class="section__title heading-4">Writing</h2>
+  <div class="prose">
+    {
+      groups.map((g) => (
+        <div class="posts-group">
+          {g.title && <h3 class="posts-group__title heading-6">{g.title}</h3>}
+          <ol class="posts" role="list">
+            {g.items.map((p) => (
+              <li class="post">
+                <a class="post__title title-2" href={p.url}>
+                  {p.title}
+                </a>
+                {/* The company group has no date and its heading already names the source. */}
+                {p.date && (
+                  <p class="post__meta caption-2">
+                    <time class="tabular" datetime={p.date}>
+                      {formatDate(p.date)}
+                    </time>
+                    {` · ${p.source}`}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+    <p class="posts__all body-2"><a href={links.medium}>All posts on Medium</a></p>
+  </div>
+</section>
+
+<style>
+  .posts-group + .posts-group {
+    margin-top: var(--s-500);
+  }
+
+  .posts-group__title {
+    margin-bottom: var(--s-200);
+  }
+
+  .posts {
+    display: grid;
+    gap: var(--s-300);
+  }
+
+  .post {
+    display: grid;
+    gap: var(--s-50);
+  }
+
+  .post__meta {
+    color: var(--muted);
+  }
+
+  .posts__all {
+    margin-top: var(--s-500);
+  }
+</style>

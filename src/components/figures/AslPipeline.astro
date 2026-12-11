@@ -1,0 +1,77 @@
+---
+// The sign reading pipeline, drawn with the site colours so it works in both themes.
+// A wide version for large screens and a tall one for phones (see .fig--wide and .fig--tall).
+interface Props {
+  titleId: string;
+  title: string;
+}
+const { titleId, title } = Astro.props;
+
+const steps = [
+  { title: 'Webcam frame', sub: 'live video', key: false },
+  { title: 'Hand detector', sub: 'YOLO', key: true },
+  { title: 'Hand crop', sub: 'with a margin', key: false },
+  { title: 'Small CNN', sub: 'my own design', key: true },
+  { title: 'Letter', sub: 'smoothed', key: false },
+];
+const W = 112;
+const GAP = 20;
+const ROW = 62;
+---
+
+<svg class="fig fig--wide" viewBox="0 0 640 170" role="img" aria-labelledby={titleId}>
+  <title id={titleId}>{title}</title>
+  <defs>
+    <marker id={`${titleId}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="fig-arrow-head" d="M0,0 L10,5 L0,10 z"></path>
+    </marker>
+  </defs>
+  {
+    steps.map((s, i) => {
+      const x = i * (W + GAP);
+      return (
+        <g>
+          <rect class:list={['fig-box', { 'fig-key': s.key }]} x={x + 0.5} y="60.5" width={W - 1} height="79" rx="8" />
+          <text class="fig-title" x={x + W / 2} y="94" text-anchor="middle">
+            {s.title}
+          </text>
+          <text class="fig-sub" x={x + W / 2} y="114" text-anchor="middle">
+            {s.sub}
+          </text>
+          {i < steps.length - 1 && (
+            <path class="fig-line" d={`M${x + W} 100 H${x + W + GAP - 2}`} marker-end={`url(#${titleId}-arrow)`} />
+          )}
+        </g>
+      );
+    })
+  }
+  <text class="fig-head" x="0" y="34">Two stages: find the hand, then read the letter</text>
+</svg>
+
+<svg class="fig fig--tall" viewBox="0 0 300 312" role="img" aria-labelledby={`${titleId}-tall`}>
+  <title id={`${titleId}-tall`}>{title}</title>
+  <defs>
+    <marker id={`${titleId}-arrow-tall`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="fig-arrow-head" d="M0,0 L10,5 L0,10 z"></path>
+    </marker>
+  </defs>
+  {
+    steps.map((s, i) => {
+      const y = i * ROW;
+      return (
+        <g>
+          <rect class:list={['fig-box', { 'fig-key': s.key }]} x="0.5" y={y + 0.5} width="299" height="43" rx="8" />
+          <text class="fig-title" x="16" y={y + 27}>
+            {s.title}
+          </text>
+          <text class="fig-sub" x="284" y={y + 27} text-anchor="end">
+            {s.sub}
+          </text>
+          {i < steps.length - 1 && (
+            <path class="fig-line" d={`M150 ${y + 44} V${y + ROW - 2}`} marker-end={`url(#${titleId}-arrow-tall)`} />
+          )}
+        </g>
+      );
+    })
+  }
+</svg>

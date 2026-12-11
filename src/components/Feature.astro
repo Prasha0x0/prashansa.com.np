@@ -1,0 +1,435 @@
+---
+// A featured project: a media viewer with a strip of thumbnails or tabs, and a side column with
+// the summary, key facts, tags and the link. The secondary variant is smaller and has no about text.
+//
+// Media is either raster screenshots (shots) or inline SVG figures (slides).
+// Without JS the first item shows. Screenshot thumbnails link to the full image; slide tabs link
+// to the slide (it shows with :target). gallery.ts turns them into buttons that swap the item.
+import { getImage } from 'astro:assets';
+import type { FeatureData } from '../data/feature';
+import { shortUrl } from '../data/profile';
+
+interface Props {
+  feature: FeatureData;
+  variant?: 'primary' | 'secondary';
+}
+
+const { feature: f, variant = 'primary' } = Astro.props;
+const MAIN_WIDTHS = [400, 769];
+const sizes = '(min-width: 1024px) 632px, min(769px, calc(100vw - 80px))';
+
+const shots = await Promise.all(
+  (f.shots ?? []).map(async (shot, i) => {
+    const srcset = async (format: 'avif' | 'webp') => {
+      const out = await Promise.all(MAIN_WIDTHS.map((width) => getImage({ src: shot.image, width, format })));
+      return out.map((o, j) => `${o.src} ${MAIN_WIDTHS[j]}w`).join(', ');
+    };
+    const full = await getImage({ src: shot.image, width: 769, format: 'webp' });
+    const thumb = await getImage({ src: shot.image, width: 224, format: 'webp' });
+    return { ...shot, n: i + 1, avif: await srcset('avif'), webp: await srcset('webp'), full: full.src, thumb: thumb.src };
+  }),
+);
+const slides = (f.slides ?? []).map((s, i) => ({ ...s, n: i + 1, id: `${f.id}-slide-${i + 1}` }));
+const first = shots[0];
+const total = shots.length || slides.length;
+const firstCaption = first?.caption ?? slides[0]?.caption ?? '';
+const titleId = `${f.id}-title`;
+const primary = variant === 'primary';
+---
+
+<article class:list={['feature', `feature--${variant}`]} aria-labelledby={titleId} data-gallery>
+  <div class="feature__head">
+    <p class="feature__eyebrow caption-1">{f.eyebrow}</p>
+    <h3 id={titleId} class={primary ? 'heading-4' : 'heading-5'}>{f.title}</h3>
+  </div>
+
+  <div class="feature__media">
+    <figure class="viewer">
+      <div class:list={['viewer__screen', { 'viewer__screen--slides': slides.length }]}>
+        {
+          first && (
+            <picture data-main>
+              <source type="image/avif" srcset={first.avif} sizes={sizes} />
+              <source type="image/webp" srcset={first.webp} sizes={sizes} />
+              <img src={first.full} alt={first.alt} width="769" height="422" loading="lazy" decoding="async" />
+            </picture>
+          )
+        }
+        {
+          slides.map((s) => {
+            const Figure = s.component;
+            return (
+              <div class="slide" id={s.id} data-slide-panel>
+                <Figure titleId={`${s.id}-t`} title={s.caption} />
+              </div>
+            );
+          })
+        }
+      </div>
+      <figcaption class="viewer__caption caption-2" aria-live="polite">{firstCaption}</figcaption>
+    </figure>
+
+    {
+      shots.length > 0 && (
+        <ul class="thumbs" role="list" aria-label={`${f.title} screenshots`}>
+          {shots.map((s) => (
+            <li>
+              <a
+                class="thumb"
+                href={s.full}
+                aria-label={`Open the full image: ${s.caption}`}
+                aria-current={s.n === 1 ? 'true' : undefined}
+                data-shot
+                data-label={`Show image ${s.n} of ${total}: ${s.caption}`}
+                data-avif={s.avif}
+                data-webp={s.webp}
+                data-src={s.full}
+                data-alt={s.alt}
+                data-caption={s.caption}
+              >
+                <img src={s.thumb} alt="" width="112" height="61" loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      slides.length > 1 && (
+        <ul class="tabs" role="list" aria-label={`${f.title} figures`}>
+          {slides.map((s) => (
+            <li>
+              <a
+                class="tab button-sm"
+                href={`#${s.id}`}
+                aria-current={s.n === 1 ? 'true' : undefined}
+                data-shot
+                data-slide={s.n - 1}
+                data-label={`Show figure ${s.n} of ${total}: ${s.label}`}
+                data-caption={s.caption}
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <div class="feature__side">
+    <p class="feature__summary body-3">{f.summary}</p>
+    <dl class="facts">
+      {
+        f.facts.map((fact) => (
+          <div class="fact">
+            <dt class="caption-2">{fact.label}</dt>
+            <dd class="heading-5">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <ul class="tag-list" role="list" aria-label="Tags">
+      {f.tags.map((t) => <li class="tag caption-4">{t}</li>)}
+    </ul>
+    {
+      f.url && f.action && (
+        <a class="button button--primary button-md feature__action" href={f.url} data-print-url={shortUrl(f.url)}>
+          {f.action}
+        </a>
+      )
+    }
+  </div>
+
+  {
+    primary && f.about && (
+      <div class="feature__about">
+        {f.aboutTitle && <h4 class="title-2">{f.aboutTitle}</h4>}
+        {f.about.map((p) => <p class="body-3">{p}</p>)}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .feature {
+    display: grid;
+    gap: var(--s-300);
+    padding: var(--s-200);
+    border: 1px solid var(--border);
+    border-radius: var(--r-3xl);
+    background: var(--card);
+  }
+
+  .feature__media {
+    display: grid;
+    gap: var(--s-200);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .viewer {
+    display: grid;
+    gap: var(--s-75);
+    max-width: 769px;
+  }
+
+  /* A 16:9 screen. The shots are a little wider, so they fit the width with thin bars.
+     Nested radius: 24px card minus 16px padding. */
+  .viewer__screen {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: oklch(20% 0.012 265);
+  }
+
+  .viewer__screen img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* Figures: a paper panel. All slides share one size, so switching does not move the page. */
+  .viewer__screen--slides {
+    aspect-ratio: 5 / 2;
+    background: var(--paper);
+    padding: var(--s-200);
+  }
+
+  .slide {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    grid-area: 1 / 1;
+  }
+
+  .slide :global(.fig) {
+    max-height: 100%;
+  }
+
+  /* Phones show the tall figures. */
+  @media (max-width: 599.98px) {
+    .viewer__screen--slides {
+      aspect-ratio: 5 / 6;
+    }
+  }
+
+  /* Without JS: the first slide, or the one the tab link points to. */
+  .slide + .slide,
+  .viewer__screen:has(.slide:target) .slide:not(:target) {
+    display: none;
+  }
+
+  .viewer__screen:has(.slide:target) .slide:target {
+    display: grid;
+  }
+
+  /* With JS: gallery.ts sets hidden on all slides but one. */
+  :global([data-gallery].is-ready) .slide {
+    display: grid;
+  }
+
+  :global([data-gallery].is-ready) .slide[hidden] {
+    display: none;
+  }
+
+  .viewer__caption {
+    color: var(--muted);
+  }
+
+  .thumbs {
+    display: flex;
+    gap: var(--s-75);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: var(--s-50) var(--s-25) var(--s-100);
+    margin: calc(-1 * var(--s-50)) calc(-1 * var(--s-25)) 0;
+    scrollbar-width: thin;
+    max-width: 773px;
+  }
+
+  .thumbs li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .thumb {
+    display: block;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--r-lg);
+    background: oklch(20% 0.012 265);
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease);
+  }
+
+  .thumb img {
+    display: block;
+    width: 112px;
+    height: 61px;
+    object-fit: cover;
+    /* Nested radius: 8px frame minus 2px border. */
+    border-radius: var(--r-md);
+  }
+
+  .thumb:hover {
+    opacity: 1;
+  }
+
+  .thumb:active,
+  .tab:active {
+    transform: translateY(1px);
+  }
+
+  .thumb[aria-pressed='true'],
+  .thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--link);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75);
+  }
+
+  .tab {
+    display: inline-block;
+    padding: var(--s-50) var(--s-100);
+    border: 1px solid var(--border);
+    /* Nested radius: 24px card minus 16px padding. */
+    border-radius: var(--r-lg);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease);
+  }
+
+  .tab:hover {
+    background: var(--sky);
+  }
+
+  .tab[aria-pressed='true'],
+  .tab[aria-current='true'] {
+    border-color: var(--link);
+    background: var(--sky);
+  }
+
+  @media (pointer: coarse) {
+    .tab {
+      min-height: 44px;
+      padding-block: var(--s-100);
+    }
+  }
+
+  .feature__about {
+    display: grid;
+    gap: var(--s-100);
+    max-width: 769px;
+  }
+
+  .feature__about h4 {
+    margin-top: var(--s-100);
+  }
+
+  .feature__about p {
+    color: var(--ink);
+  }
+
+  .feature__side {
+    display: grid;
+    gap: var(--s-200);
+    align-content: start;
+  }
+
+  .feature__head {
+    display: grid;
+    gap: var(--s-50);
+  }
+
+  .feature__eyebrow {
+    color: var(--muted);
+  }
+
+  .feature__summary {
+    color: var(--ink);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-75);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--s-25);
+    padding: var(--s-100);
+    /* Nested radius: 24px card minus 16px padding. */
+    border-radius: var(--r-lg);
+    background: var(--paper);
+  }
+
+  .feature--secondary .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .fact dt {
+    color: var(--muted);
+  }
+
+  .fact dd {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .feature__action {
+    justify-self: start;
+  }
+
+  /* Phones and tablets: title, media, details, about, in one column.
+     Wide screens: media on the left with the about text under it, title and details on the right. */
+  @media (min-width: 1024px) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'media head'
+        'media side'
+        'about side';
+      gap: var(--s-300) var(--s-400);
+    }
+
+    .feature--secondary {
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'media head'
+        'media side';
+    }
+
+    .feature__head {
+      grid-area: head;
+      padding-top: var(--s-75);
+    }
+
+    .feature__media {
+      grid-area: media;
+    }
+
+    .feature__side {
+      grid-area: side;
+    }
+
+    .feature__about {
+      grid-area: about;
+    }
+  }
+</style>

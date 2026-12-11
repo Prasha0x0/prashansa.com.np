@@ -1,0 +1,156 @@
+---
+import { Picture } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import Icon from './Icon.astro';
+import { links, person, site, social } from '../data/profile';
+
+// Same output as src/scripts/clock.ts: "8:14 pm" as text, "20:14" as the datetime attribute.
+const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.textContent=new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:z}).format(d).replace(/\\s/g,'\\u00a0');t.dateTime=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}).format(d);t.parentElement.hidden=false}catch(e){}})(document.getElementById('clock'))`;
+---
+
+<section class="hero" id="top" aria-labelledby="hero-name" data-scene-window>
+  <div class="wrap">
+    <div class="hero__text" data-calm>
+      <Picture
+        src={avatar}
+        alt={person.avatarAlt}
+        widths={[96, 192]}
+        sizes="96px"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        width={96}
+        height={96}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__avatar"
+      />
+      <p class="hero__greeting title-2">{person.greeting}</p>
+      <h1 id="hero-name" class="hero__name h1-name">{person.name}</h1>
+      <p class="hero__role role-text">
+        {person.roleLines.map((line) => <span>{line}</span>)}
+      </p>
+      <p class="hero__meta body-2">
+        {person.position}&nbsp;· {person.location}<span class="clock" hidden
+          >, <time id="clock"></time></span
+        >&nbsp;· {person.pronouns}
+      </p>
+      {/* Set the time before first paint, so the meta line does not move later. clock.ts keeps it current. */}
+      <script is:inline set:html={clockScript} />
+      <div class="hero__actions">
+        <a class="button button--primary button-md" href={`mailto:${links.email}`}>
+          <Icon name="envelope" />Email me
+        </a>
+        <a class="button button--secondary button-md" href="#cv">View CV</a>
+      </div>
+      <ul class="hero__social link-list" role="list">
+        {
+          social.map((s) => (
+            <li>
+              <a class="icon-link body-2" href={s.url} rel="me">
+                <Icon name={s.icon} />
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 85svh;
+    display: grid;
+    align-content: start;
+    padding-block: var(--s-900) var(--s-600);
+  }
+
+  .hero__text {
+    max-width: var(--prose);
+    color: var(--ink);
+    /* A soft halo in the paper colour keeps a margin over the scene. */
+    text-shadow:
+      0 0 2px var(--paper),
+      0 0 12px var(--paper);
+  }
+
+  .hero__text :global(.hero__avatar) {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--r-3xl);
+    /* A cool grey green edge that matches the illustration and stays visible on the pale and dark skies. */
+    border: 1px solid light-dark(oklch(78% 0.02 190), oklch(42% 0.02 190));
+    margin-bottom: var(--s-300);
+    object-fit: cover;
+  }
+
+  .hero__greeting {
+    margin-bottom: var(--s-75);
+  }
+
+  .hero__name {
+    margin-bottom: var(--s-200);
+    /* Ink to muted ink, left to right. */
+    background: linear-gradient(90deg, var(--ink), var(--muted));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    width: fit-content;
+  }
+
+  .hero__role {
+    margin-bottom: var(--s-100);
+  }
+
+  .hero__role span {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .hero__meta {
+    margin-bottom: var(--s-400);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-100);
+    margin-bottom: var(--s-300);
+    text-shadow: none;
+  }
+
+  .hero__social a {
+    color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: var(--s-900);
+    }
+
+    .hero__text :global(.hero__avatar) {
+      width: 96px;
+      height: 96px;
+    }
+  }
+
+  /* Landscape screens: the calm sky is on the left half, so centre the text block vertically. */
+  @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+    .hero {
+      align-content: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hero__name {
+      background: none;
+      color: CanvasText;
+    }
+  }
+</style>

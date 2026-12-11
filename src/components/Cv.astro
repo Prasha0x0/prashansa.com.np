@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+import { certifications, education, experience, shortUrl, skills, type Entry } from '../data/profile';
+
+const groups: { title: string; entries: Entry[] }[][] = [
+  [
+    { title: 'Experience', entries: experience },
+    { title: 'Education', entries: education },
+  ],
+  [{ title: 'Certifications', entries: certifications }],
+];
+---
+
+<section class="section" id="cv" aria-labelledby="cv-title">
+  <div class="cv__head">
+    <h2 id="cv-title" class="section__title heading-4">CV</h2>
+    <button class="button button--secondary button-sm js-only" type="button" id="print-cv">
+      <Icon name="printer" size={18} />Print or save as PDF
+    </button>
+  </div>
+  <div class="cv__grid">
+    {
+      groups.map((column, i) => (
+        <div class="cv__col">
+          {column.map((g) => (
+            <section class="cv__group" aria-labelledby={`cv-${g.title.toLowerCase()}`}>
+              <h3 id={`cv-${g.title.toLowerCase()}`} class="cv__group-title heading-6">
+                {g.title}
+              </h3>
+              <ol class="entries" role="list">
+                {g.entries.map((e) => (
+                  <li class="entry">
+                    <p class="entry__title title-3">
+                      {e.titleUrl ? (
+                        <a href={e.titleUrl} data-print-url={shortUrl(e.titleUrl)}>
+                          {e.title}
+                        </a>
+                      ) : (
+                        e.title
+                      )}
+                    </p>
+                    <p class="entry__org body-6">
+                      {e.orgUrl ? (
+                        <a href={e.orgUrl} data-print-url={g.title === 'Experience' ? undefined : shortUrl(e.orgUrl)}>
+                          {e.org}
+                        </a>
+                      ) : (
+                        e.org
+                      )}
+                      {e.place && `, ${e.place}`}
+                    </p>
+                    <p class="entry__dates caption-1 tabular">{e.dates}</p>
+                    {e.note && <p class="entry__note body-6">{e.note}</p>}
+                    {e.links && (
+                      <p class="entry__links body-6">
+                        {e.links.map((l) => (
+                          <a class:list={[{ 'entry__link--quiet': l.quiet }]} href={l.url} data-print-url={shortUrl(l.url)}>
+                            {l.label}
+                          </a>
+                        ))}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          {i === 1 && (
+            <section class="cv__group" aria-labelledby="cv-skills">
+              <h3 id="cv-skills" class="cv__group-title heading-6">
+                Skills
+              </h3>
+              <dl class="skills">
+                {skills.map((s) => (
+                  <div class="skills__row">
+                    <dt class="title-4">{s.name}</dt>
+                    <dd class="body-6">{s.items.join(', ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cv__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-100);
+    margin-bottom: var(--s-300);
+  }
+
+  .cv__head .section__title {
+    margin-bottom: 0;
+  }
+
+  .cv__grid {
+    display: grid;
+    gap: var(--s-600);
+  }
+
+  .cv__col {
+    display: grid;
+    gap: var(--s-600);
+    align-content: start;
+  }
+
+  .cv__group-title {
+    margin-bottom: var(--s-200);
+  }
+
+  .entries {
+    display: grid;
+    gap: var(--s-300);
+  }
+
+  .entry {
+    display: grid;
+    gap: var(--s-25);
+    break-inside: avoid;
+  }
+
+  .entry__org,
+  .entry__note {
+    color: var(--ink);
+  }
+
+  .entry__dates {
+    color: var(--muted);
+  }
+
+  .entry__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-25) var(--s-200);
+    margin-top: var(--s-25);
+  }
+
+  .entry__link--quiet {
+    color: var(--muted);
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--s-200);
+  }
+
+  .skills__row {
+    display: grid;
+    gap: var(--s-25);
+    break-inside: avoid;
+  }
+
+  .skills dt {
+    color: var(--ink);
+  }
+
+  .skills dd {
+    color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .cv__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-700);
+    }
+  }
+</style>

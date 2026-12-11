@@ -1,0 +1,66 @@
+---
+// Dev-only page for scripts/render-posters.mjs. astro.config.mjs adds the /poster route
+// in the dev server only, so it is not part of the production build.
+// Query: scene, theme (light or dark), w, h, cx and cy (the calm area, in uv).
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Poster render</title>
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      import { renderPoster } from '../scene/core';
+      import { MOTIFS } from '../scene/loaders';
+
+      type PosterWindow = Window & { __posterReady?: boolean; __posterError?: string };
+      const w = window as PosterWindow;
+      const q = new URLSearchParams(location.search);
+      const num = (key: string, fallback: number) => Number(q.get(key) ?? fallback);
+
+      async function run() {
+        const entry = MOTIFS[q.get('scene') ?? 'dawn'];
+        if (!entry) throw new Error(`Unknown scene ${q.get('scene')}`);
+        const width = num('w', 1600);
+        const height = num('h', 1000);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        document.body.append(canvas);
+        const gl = canvas.getContext('webgl2', { alpha: false, antialias: !!entry.antialias, preserveDrawingBuffer: true });
+        if (!gl) throw new Error('No WebGL2');
+        const { createMotif } = await entry.load();
+        await renderPoster({
+          canvas,
+          gl,
+          motif: createMotif(),
+          theme: q.get('theme') === 'dark' ? 'dark' : 'light',
+          width,
+          height,
+          calm: { x: num('cx', 0.63), y: num('cy', 0.3) },
+        });
+        w.__posterReady = true;
+      }
+
+      run().catch((err: unknown) => {
+        w.__posterError = String(err);
+      });
+    </script>
+  </body>
+</html>

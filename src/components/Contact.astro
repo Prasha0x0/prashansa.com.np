@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { contact, links, social } from '../data/profile';
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section__title heading-4">{contact.heading}</h2>
+  <p class="contact__text body-3">{contact.text}</p>
+  <div class="contact__email">
+    <a class="contact__address heading-5" href={`mailto:${links.email}`}>{links.email}</a>
+    <button class="button button--secondary button-sm js-only" type="button" id="copy-email" data-email={links.email}>
+      <Icon name="copy" size={18} /><span>Copy</span>
+    </button>
+  </div>
+  <ul class="link-list" role="list">
+    {
+      social.map((s) => (
+        <li>
+          <a class="icon-link body-2" href={s.url} rel="me">
+            <Icon name={s.icon} />
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .contact {
+    padding-bottom: var(--s-600);
+  }
+
+  .contact__text {
+    margin-bottom: var(--s-200);
+  }
+
+  .contact__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-100) var(--s-200);
+    margin-bottom: var(--s-300);
+  }
+
+  .contact__address {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .link-list a {
+    color: var(--ink);
+  }
+</style>

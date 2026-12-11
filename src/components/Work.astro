@@ -1,0 +1,140 @@
+---
+import { Picture } from 'astro:assets';
+import Feature from './Feature.astro';
+import Icon from './Icon.astro';
+import { asl } from '../data/asl';
+import { projects, repo, shortUrl } from '../data/profile';
+import { robolab } from '../data/robolab';
+import { alsoExplored, wiaProjects } from '../data/wia';
+
+const cards = [...projects, ...wiaProjects];
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="section__title heading-4">Work</h2>
+  <div class="features">
+    <Feature feature={robolab} />
+    <Feature feature={asl} variant="secondary" />
+  </div>
+  <h3 class="more__title heading-6">More projects</h3>
+  <ul class="projects" role="list">
+    {
+      cards.map((p) => {
+        const r = p.repo ? repo(p.repo) : null;
+        const Figure = p.figure?.component;
+        return (
+          <li class="project">
+            {p.image && (
+              <Picture
+                class="project__image"
+                src={p.image.src}
+                alt={p.image.alt}
+                widths={[320, 640]}
+                sizes="(min-width: 768px) 300px, calc(100vw - 80px)"
+                formats={['avif', 'webp']}
+                width={p.image.width}
+                height={p.image.height}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {Figure && (
+              <div class="project__figure">
+                <Figure titleId={`${p.id}-figure`} title={p.figure!.title} />
+              </div>
+            )}
+            <h4 class="title-2">{p.title}</h4>
+            {p.team && <p class="project__team caption-1">Team project</p>}
+            <p class="project__summary body-6">{p.summary}</p>
+            <p class="project__stack caption-2">{p.stack.join(', ')}</p>
+            {r && (
+              <a class="project__repo body-5" href={r.url} data-print-url={shortUrl(r.url)}>
+                <Icon name="github" size={18} />
+                View code on GitHub
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+  <p class="also body-6">{alsoExplored}</p>
+</section>
+
+<style>
+  .features {
+    display: grid;
+    gap: var(--s-300);
+  }
+
+  .more__title {
+    margin: var(--s-600) 0 var(--s-200);
+  }
+
+  .projects {
+    display: grid;
+    gap: var(--s-200);
+  }
+
+  .project {
+    display: grid;
+    gap: var(--s-75);
+    align-content: start;
+    padding: var(--s-200);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: var(--card);
+  }
+
+  /* Nested radius: 16px card minus 16px padding is 0, so the image corners stay square. */
+  .project :global(.project__image),
+  .project__figure {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    margin-bottom: var(--s-75);
+  }
+
+  .project__figure {
+    display: grid;
+    place-items: center;
+    padding: var(--s-100);
+    background: var(--paper);
+  }
+
+  .project__team {
+    margin-top: calc(-1 * var(--s-50));
+    color: var(--muted);
+  }
+
+  .project__summary {
+    color: var(--ink);
+  }
+
+  .project__stack {
+    color: var(--muted);
+  }
+
+  .project__repo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    justify-self: start;
+    margin-top: var(--s-50);
+  }
+
+  .also {
+    margin-top: var(--s-300);
+    color: var(--ink);
+    max-width: var(--prose);
+  }
+
+  @media (min-width: 768px) {
+    .projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

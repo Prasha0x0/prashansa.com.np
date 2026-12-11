@@ -1,0 +1,46 @@
+{
+  "repos": [
+    {
+      "name": "Lane_Research",
+      "fullName": "Prasha0x0/Lane_Research",
+      "url": "https://github.com/Prasha0x0/Lane_Research",
+      "description": "Research on a lightweight, training-free lane detection framework for autonomous vehicles under varying illumination conditions. Implements adaptive HSV thresholding, weighted centroid estimation, and low-light enhancement using CLAHE and morphological operations, with performance evaluation on the CULane dataset.",
+      "topics": [
+        "computer-vision",
+        "computer-vision-opencv",
+        "illumination-robustness",
+        "image-processing",
+        "lane-detection",
+        "research"
+      ],
+      "homepage": "",
+      "pushedAt": "2026-11-01"
+    },
+    {
+      "name": "DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation",
+      "fullName": "Prasha0x0/DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation",
+      "url": "https://github.com/Prasha0x0/DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation",
+      "description": "A Vision Powered Prototype for Self-Driving Car Navigation that navigates autonomously using vision-based processing, reducing dependency on expensive sensors such as LiDAR for navigation in controlled environments.",
+      "topics": [],
+      "homepage": "",
+      "pushedAt": "2026-05-26"
+    },
+    {
+      "name": "RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments",
+      "fullName": "Prasha0x0/RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments",
+      "url": "https://github.com/Prasha0x0/RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments",
+      "description": "Custom Gymnasium environment with PyTorch DQN agent that learns to navigate a grid world with moving enemies, using a simulated LIDAR observation space.",
+      "topics": [
+        "deep-q-network",
+        "dqn",
+        "gymnasium",
+        "pygame",
+        "python",
+        "pytorch",
+        "reinforcement-learning"
+      ],
+      "homepage": "",
+      "pushedAt": "2026-07-25"
+    }
+  ]
+}

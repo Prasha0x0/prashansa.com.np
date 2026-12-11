@@ -1,0 +1,278 @@
+/* Print CV: light tokens, black text on white, A4, one page as the target. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --paper: #fff;
+    --card: #fff;
+    --ink: #000;
+    --muted: #333;
+    --link: #000;
+    --border: #bbb;
+    --sky: #fff;
+    --lilac: #fff;
+    --peach: #fff;
+    --sage: #fff;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+  }
+
+  .scene,
+  .topbar,
+  .skip-link,
+  .hero,
+  .tagline,
+  .contact,
+  .footer,
+  .project__art,
+  .button,
+  .picker,
+  #live {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-header {
+    margin-bottom: 6mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid #000;
+  }
+
+  .print-header__name {
+    font-size: 20pt;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1mm;
+  }
+
+  .print-header p {
+    margin: 0;
+  }
+
+  .paper,
+  .paper--a {
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .wrap {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .section + .section {
+    margin-top: 5mm !important;
+  }
+
+  .section__title {
+    margin-bottom: 2mm !important;
+    font-size: 13pt !important;
+    line-height: 1.2 !important;
+  }
+
+  h3 {
+    font-size: 11pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .intro,
+  .body-3,
+  .body-2,
+  .title-2,
+  .title-3,
+  .heading-6 {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .chip {
+    background: none !important;
+    padding: 0 !important;
+    font-weight: inherit !important;
+  }
+
+  /* RoboLab: no gallery. The title, the summary, the facts and the URL. */
+  .feature {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    break-inside: avoid;
+  }
+
+  .feature__media,
+  .feature__about,
+  .feature .tag-list,
+  .feature__eyebrow {
+    display: none !important;
+  }
+
+  .feature__head,
+  .feature__side {
+    display: block !important;
+  }
+
+  .feature__side {
+    margin-top: 1.5mm;
+  }
+
+  .feature__side > * + * {
+    margin-top: 1.5mm;
+  }
+
+  .facts {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0 5mm !important;
+  }
+
+  .fact {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-end;
+    gap: 1mm !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+
+  .fact dd {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    font-weight: 600;
+  }
+
+  .fact dt {
+    font-size: 10pt !important;
+    color: #000 !important;
+  }
+
+  .feature__action {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 10pt !important;
+  }
+
+  .more__title {
+    margin: 4mm 0 2mm !important;
+  }
+
+  .project {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    margin-bottom: 2mm;
+    break-inside: avoid;
+  }
+
+  .projects {
+    display: block !important;
+  }
+
+  .project > * + * {
+    margin-top: 0.5mm;
+  }
+
+  .posts__all {
+    display: none !important;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .project__repo .icon,
+  .project__image,
+  .project__figure {
+    display: none !important;
+  }
+
+  .posts,
+  .posts-group + .posts-group,
+  .posts__all {
+    gap: 1mm !important;
+    margin-top: 2mm !important;
+  }
+
+  .posts-group__title {
+    margin-bottom: 1mm !important;
+  }
+
+  .tag {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tag:not(:last-child)::after {
+    content: ',';
+  }
+
+  .tag-list {
+    gap: 0 1mm !important;
+  }
+
+  .entry,
+  .post,
+  .skills__row,
+  .project {
+    break-inside: avoid;
+  }
+
+  .cv__grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6mm !important;
+  }
+
+  .cv__col,
+  .entries {
+    gap: 3mm !important;
+  }
+
+  /* Block flow, so the space between groups survives a page break. */
+  .cv__col {
+    display: block !important;
+  }
+
+  .cv__group + .cv__group {
+    margin-top: 5mm;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  /* Print short URLs after the project links and the curated CV links only. */
+  a[data-print-url]::after {
+    content: ' (' attr(data-print-url) ')';
+    font-size: 8.5pt;
+    color: #333;
+    overflow-wrap: anywhere;
+  }
+}

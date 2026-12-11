@@ -1,0 +1,83 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/text-styles.css';
+import '../styles/layout.css';
+import '../styles/print.css';
+import '../styles/posters.css';
+import TopBar from '../components/TopBar.astro';
+import { site } from '../data/profile';
+import posters from '../scene/posters.json';
+import { DEFAULT_SCENE, SCENES } from '../scene/registry';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Page path for the canonical URL, for example "/". */
+  path?: string;
+  noindex?: boolean;
+  /** Prefix for the in-page nav links ("" on the home page, "/" elsewhere). */
+  navBase?: string;
+  jsonLd?: object;
+}
+
+const { title = site.title, description = site.description, path = '/', noindex = false, navBase = '', jsonLd } =
+  Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+
+// Blocking head script: set the theme override, the scene and the "js" class before first paint,
+// and preload the AVIF poster for the effective scene, theme and orientation.
+const allScenes = JSON.stringify(SCENES.map((s) => s.id));
+const pickerScenes = JSON.stringify(SCENES.filter((s) => s.inPicker).map((s) => s.id));
+const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMedia(x).matches};r.classList.add('js');try{t=localStorage.getItem('theme');s=localStorage.getItem('scene')}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);try{q=new URLSearchParams(location.search).get('scene')}catch(e){}var a=${allScenes},p=${pickerScenes},c=a.indexOf(q)>-1?q:p.indexOf(s)>-1?s:'${DEFAULT_SCENE}';r.setAttribute('data-scene',c);var P=${JSON.stringify(posters)}[c];if(P){var k=t==='dark'||(t!=='light'&&m('(prefers-color-scheme: dark)'))?'dark':'light',l=d.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');l.href=P[k][m('(orientation: portrait)')?'portrait':'landscape'];d.head.appendChild(l)}})(document.documentElement,document)`;
+---
+
+<!doctype html>
+<html lang="en" data-scene={DEFAULT_SCENE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline set:html={headScript} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {/* Paper colours. theme.ts sets both to one value while the theme is overridden. */}
+    <meta name="theme-color" content="#f7f3eb" media="(prefers-color-scheme: light)" data-light="#f7f3eb" data-dark="#13161c" />
+    <meta name="theme-color" content="#13161c" media="(prefers-color-scheme: dark)" data-light="#f7f3eb" data-dark="#13161c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Prashansa Tuladhar" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prashansa Tuladhar, Python, AI and ML practitioner, over a pale dawn sky." />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="profile:first_name" content="Prashansa" />
+    <meta property="profile:last_name" content="Tuladhar" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <Font cssVariable="--font-manrope" preload />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link button-sm" href="#main">Skip to content</a>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <TopBar base={navBase} />
+    <slot />
+    <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

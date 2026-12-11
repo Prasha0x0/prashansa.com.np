@@ -1,0 +1,62 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      # Medium and GitHub are independent. A failed source keeps its last good file,
+      # and the other source still updates. The step fails when any source failed.
+      - name: Refresh Medium and GitHub data
+        id: refresh
+        continue-on-error: true
+        run: node scripts/refresh-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- src/data/generated; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generated
+          git commit -m "Refresh Medium and GitHub data"
+          git push
+
+      # GitHub turns scheduled workflows off after 60 days without repo activity.
+      # Enable them again each week, while they are still on.
+      - name: Keep scheduled workflows on
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/refresh.yml/enable"
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/links.yml/enable"
+
+      - name: Report a failed source
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::A data source failed. See the refresh step log."
+          exit 1
