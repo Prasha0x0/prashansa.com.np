@@ -30,7 +30,8 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
         {person.roleLines.map((line) => <span>{line}</span>)}
       </p>
       <p class="hero__meta body-2">
-        {person.position}&nbsp;· {person.location}<span class="clock" hidden
+        {/* Hidden for now: {person.position}&nbsp;· */}
+        {person.location}<span class="clock" hidden
           >, <time id="clock"></time></span
         >&nbsp;· {person.pronouns}
       </p>

@@ -6,7 +6,8 @@ const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/
 
 <header class="print-only print-header">
   <p class="print-header__name">{person.name}</p>
-  <p>{person.role} · {person.position}</p>
+  {/* Hidden for now: · {person.position} */}
+  <p>{person.role}</p>
   <p>{links.email} · {person.location}, {person.country}</p>
   <p>{bare(links.linkedin)} · {bare(links.github)} · {bare(site.url)}</p>
 </header>

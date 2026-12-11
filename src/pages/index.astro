@@ -9,7 +9,7 @@ import PrintHeader from '../components/PrintHeader.astro';
 import Tagline from '../components/Tagline.astro';
 import Work from '../components/Work.astro';
 import Writing from '../components/Writing.astro';
-import { certifications, education, experience, links, person, site, skills } from '../data/profile';
+import { certifications, education, links, person, site, skills } from '../data/profile';
 import { robolab } from '../data/robolab';
 
 const personId = `${site.url}/#person`;
@@ -23,7 +23,8 @@ const jsonLd = {
       url: site.url,
       email: links.email,
       jobTitle: person.role,
-      worksFor: { '@type': 'Organization', name: 'CloudPro AI', url: experience[0]?.orgUrl },
+      // Hidden for now: not shown on the site.
+      // worksFor: { '@type': 'Organization', name: 'CloudPro AI', url: 'https://www.cloudpro.ai' },
       alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.org, url: e.orgUrl })),
       hasCredential: certifications.map((c) => ({
         '@type': 'EducationalOccupationalCredential',

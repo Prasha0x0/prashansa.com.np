@@ -1,10 +1,12 @@
 ---
-import { companyPosts, formatDate, links, posts, type Post } from '../data/profile';
+// Hidden for now: add companyPosts back to this import with the group below.
+import { formatDate, links, posts, type Post } from '../data/profile';
 
 const groups: { id: string; title?: string; items: Post[] }[] = [
   { id: 'medium', items: posts },
-  { id: 'company', title: 'For CloudPro AI', items: companyPosts },
-];
+  // Hidden for now: not shown on the site.
+  // { id: 'company', title: 'For CloudPro AI', items: companyPosts },
+].filter((g) => g.items.length > 0);
 ---
 
 <section class="section" id="writing" aria-labelledby="writing-title">

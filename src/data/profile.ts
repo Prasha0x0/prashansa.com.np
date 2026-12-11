@@ -78,7 +78,8 @@ export const person = {
   role: 'Python, AI and ML practitioner',
   /** The hero role, broken where the thought breaks. */
   roleLines: ['Python, AI and ML practitioner.', 'Electronics and communication engineer.'],
-  position: 'Intern at CloudPro AI',
+  // Hidden for now: not shown on the site.
+  // position: 'Intern at CloudPro AI',
   location: 'Kathmandu',
   country: 'Nepal',
   avatarAlt: 'An illustration of a girl with long silver hair and a wide white sun hat in a sunlit forest.',
@@ -134,14 +135,15 @@ export const projects: Project[] = [
 ];
 
 export const experience: Entry[] = [
-  {
-    title: 'Intern',
-    org: 'CloudPro AI',
-    orgUrl: 'https://www.cloudpro.ai',
-    place: 'Kathmandu',
-    dates: 'Current',
-    note: 'An AI, data and cloud consulting and software company.',
-  },
+  // Hidden for now: not shown on the site.
+  // {
+  //   title: 'Intern',
+  //   org: 'CloudPro AI',
+  //   orgUrl: 'https://www.cloudpro.ai',
+  //   place: 'Kathmandu',
+  //   dates: 'Current',
+  //   note: 'An AI, data and cloud consulting and software company.',
+  // },
   {
     title: 'Participated',
     org: 'Incessant Rain Studios',
@@ -218,13 +220,14 @@ export const skills: SkillGroup[] = [
 
 export const posts: Post[] = medium.posts.map((p) => ({ ...p, source: 'Medium' as const }));
 
+// Hidden for now: not shown on the site.
 export const companyPosts: Post[] = [
-  {
-    title: 'Creating the Technical Foundation That Makes AI Insights Trustworthy and Secure',
-    url: 'https://www.cloudpro.ai/blogs/245',
-    date: '',
-    source: 'for CloudPro AI',
-  },
+  // {
+  //   title: 'Creating the Technical Foundation That Makes AI Insights Trustworthy and Secure',
+  //   url: 'https://www.cloudpro.ai/blogs/245',
+  //   date: '',
+  //   source: 'for CloudPro AI',
+  // },
 ];
 
 export const tagline = 'I like teaching small machines to see the road and find their way.';
