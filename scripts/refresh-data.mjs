@@ -13,6 +13,8 @@ const REPOS = [
   'Lane_Research',
   'DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation',
   'RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments',
+  'twitter-sentiment-analysis',
+  'cnn-cats-vs-dogs',
 ];
 const UA = 'prashansa.com.np data refresh (+https://prashansa.com.np)';
 

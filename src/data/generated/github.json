@@ -41,6 +41,24 @@
       ],
       "homepage": "",
       "pushedAt": "2026-07-25"
+    },
+    {
+      "name": "twitter-sentiment-analysis",
+      "fullName": "Prasha0x0/twitter-sentiment-analysis",
+      "url": "https://github.com/Prasha0x0/twitter-sentiment-analysis",
+      "description": "Tweet sentiment with TF-IDF and linear models, and an honest split by tweet ID (scikit-learn)",
+      "topics": [],
+      "homepage": "",
+      "pushedAt": "2026-12-11"
+    },
+    {
+      "name": "cnn-cats-vs-dogs",
+      "fullName": "Prasha0x0/cnn-cats-vs-dogs",
+      "url": "https://github.com/Prasha0x0/cnn-cats-vs-dogs",
+      "description": "Cats vs dogs: a CNN from scratch vs ResNet18 transfer learning, with Grad-CAM (PyTorch)",
+      "topics": [],
+      "homepage": "",
+      "pushedAt": "2026-12-11"
     }
   ]
 }

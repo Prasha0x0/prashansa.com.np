@@ -1,4 +1,4 @@
-// Projects made as part of Women in AI Nepal. The work is private, so the cards have no links.
+// Projects made as part of Women in AI Nepal. Cards with a repo link to their public code; the others are private.
 import gradcam from '../assets/projects/gradcam-cat.png';
 import gnn from '../assets/projects/gnn-embeddings.png';
 import SplitChart from '../components/figures/SplitChart.astro';
@@ -21,6 +21,7 @@ export const wiaProjects: Project[] = [
   {
     id: 'tweets',
     title: 'Tweet sentiment with honest evaluation',
+    repo: 'twitter-sentiment-analysis',
     summary:
       'I found near copies of the same tweets in both the training and the test set, so the first score was too high. When I fixed the split, accuracy fell from about 92% to an honest 57%.',
     stack: ['Python', 'scikit-learn', 'NLTK', 'pandas'],
@@ -32,6 +33,7 @@ export const wiaProjects: Project[] = [
   {
     id: 'gradcam',
     title: 'Cats and dogs, and where the model looks',
+    repo: 'cnn-cats-vs-dogs',
     summary:
       'I compared a CNN built from scratch with ResNet18 transfer learning. GradCAM heatmaps show where each model looks. Transfer learning reached about 94% accuracy.',
     stack: ['Python', 'PyTorch', 'torchvision'],
