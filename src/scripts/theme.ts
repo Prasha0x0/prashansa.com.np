@@ -11,10 +11,9 @@ export function effectiveTheme(): Theme {
   return media.matches ? 'dark' : 'light';
 }
 
-function store(value: Theme | null): void {
+function store(value: Theme | 'system'): void {
   try {
-    if (value) localStorage.setItem('theme', value);
-    else localStorage.removeItem('theme');
+    localStorage.setItem('theme', value);
   } catch {
     // Storage can be blocked. The choice then lasts for this page only.
   }
@@ -24,19 +23,14 @@ export function initTheme(): void {
   const toggle = document.getElementById('theme-toggle');
   const useSystem = document.getElementById('use-system');
 
-  const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
   const sync = () => {
     const dark = effectiveTheme() === 'dark';
     const override = root.dataset.theme;
     toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     if (useSystem) useSystem.hidden = !override;
-    // The browser UI colour follows the manual theme too.
-    for (const m of metas) {
-      const own = m.media.includes('dark') ? m.dataset.dark : m.dataset.light;
-      const forced = override === 'dark' ? m.dataset.dark : override === 'light' ? m.dataset.light : own;
-      if (forced) m.content = forced;
-    }
+    if (meta) meta.content = dark ? meta.dataset.dark! : meta.dataset.light!;
   };
 
   toggle?.addEventListener('click', () => {
@@ -49,7 +43,7 @@ export function initTheme(): void {
 
   useSystem?.addEventListener('click', () => {
     delete root.dataset.theme;
-    store(null);
+    store('system');
     sync();
     // The button hides itself, so keep focus nearby.
     document.getElementById('footer')?.focus();

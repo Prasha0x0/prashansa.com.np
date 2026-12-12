@@ -32,23 +32,49 @@ const ogImage = new URL('/og.png', site.url).href;
 // and preload the AVIF poster for the effective scene, theme and orientation.
 const allScenes = JSON.stringify(SCENES.map((s) => s.id));
 const pickerScenes = JSON.stringify(SCENES.filter((s) => s.inPicker).map((s) => s.id));
-const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMedia(x).matches};r.classList.add('js');try{t=localStorage.getItem('theme');s=localStorage.getItem('scene');if(localStorage.getItem('still')==='true')r.setAttribute('data-still','')}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);try{q=new URLSearchParams(location.search).get('scene')}catch(e){}var a=${allScenes},p=${pickerScenes},c=a.indexOf(q)>-1?q:p.indexOf(s)>-1?s:'${DEFAULT_SCENE}';r.setAttribute('data-scene',c);var P=${JSON.stringify(posters)}[c];if(P){var k=t==='dark'||(t!=='light'&&m('(prefers-color-scheme: dark)'))?'dark':'light',l=d.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');l.href=P[k][m('${PORTRAIT_ART}')?'portrait':'landscape'];d.head.appendChild(l)}})(document.documentElement,document)`;
+const headScript = `(function(r, d) {
+  r.classList.add('js');
+  var theme, saved, query;
+  try {
+    theme = localStorage.getItem('theme');
+    saved = localStorage.getItem('scene');
+    if (localStorage.getItem('still') === 'true') r.setAttribute('data-still', '');
+  } catch (e) {}
+  if (theme === 'system') {
+    r.removeAttribute('data-theme');
+    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } else {
+    theme = theme === 'light' ? 'light' : 'dark';
+    r.dataset.theme = theme;
+  }
+  var meta = d.querySelector('meta[name="theme-color"]');
+  meta.content = meta.dataset[theme];
+  try { query = new URLSearchParams(location.search).get('scene'); } catch (e) {}
+  var scene = ${allScenes}.includes(query) ? query : ${pickerScenes}.includes(saved) ? saved : '${DEFAULT_SCENE}';
+  r.dataset.scene = scene;
+  var poster = ${JSON.stringify(posters)}[scene][theme];
+  var link = d.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.type = 'image/avif';
+  link.setAttribute('fetchpriority', 'high');
+  link.href = poster[matchMedia('${PORTRAIT_ART}').matches ? 'portrait' : 'landscape'];
+  d.head.appendChild(link);
+})(document.documentElement, document)`;
 ---
 
 <!doctype html>
-<html lang="en" data-scene={DEFAULT_SCENE}>
+<html lang="en" data-theme="dark" data-scene={DEFAULT_SCENE}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#151c24" data-light="#fafaf6" data-dark="#151c24" />
     <script is:inline set:html={headScript} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    {/* Paper colours. theme.ts sets both to one value while the theme is overridden. */}
-    <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)" data-light="#fafaf6" data-dark="#151c24" />
-    <meta name="theme-color" content="#151c24" media="(prefers-color-scheme: dark)" data-light="#fafaf6" data-dark="#151c24" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -60,7 +86,7 @@ const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMe
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Prashansa Tuladhar, Python, AI and ML practitioner, above a Himalayan meadow." />
+    <meta property="og:image:alt" content="Prashansa Tuladhar, Python, AI and ML practitioner, over Kathmandu Valley before sunrise." />
     <meta property="og:locale" content="en_GB" />
     <meta property="profile:first_name" content="Prashansa" />
     <meta property="profile:last_name" content="Tuladhar" />

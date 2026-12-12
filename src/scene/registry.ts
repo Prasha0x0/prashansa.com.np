@@ -18,6 +18,6 @@ export const SCENES: SceneInfo[] = [
   { id: 'water', label: 'Water', inPicker: true },
 ];
 
-export const DEFAULT_SCENE = 'meadow';
+export const DEFAULT_SCENE = 'dawn';
 // The tall compositions have room to crop sky on nearly square tablets.
 export const PORTRAIT_ART = '(max-aspect-ratio: 7/6)';
