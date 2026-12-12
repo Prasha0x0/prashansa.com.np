@@ -57,6 +57,7 @@ export interface Motif {
 }
 
 export interface SceneHandle {
+  setPaused(value: boolean): void;
   dispose(): void;
 }
 

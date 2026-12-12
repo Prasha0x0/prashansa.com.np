@@ -48,7 +48,7 @@ const cards = [...projects, ...wiaProjects];
             <p class="project__summary body-6">{p.summary}</p>
             <p class="project__stack caption-2">{p.stack.join(', ')}</p>
             {r && (
-              <a class="project__repo body-5" href={r.url} data-print-url={shortUrl(r.url)}>
+              <a class="project__repo body-5" aria-label={`View code on GitHub for ${p.title}`} href={r.url} data-print-url={shortUrl(r.url)}>
                 <Icon name="github" size={18} />
                 View code on GitHub
               </a>
@@ -77,9 +77,9 @@ const cards = [...projects, ...wiaProjects];
   }
 
   .project {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--s-75);
-    align-content: start;
     padding: var(--s-200);
     border: 1px solid var(--border);
     border-radius: var(--r-2xl);
@@ -122,8 +122,16 @@ const cards = [...projects, ...wiaProjects];
     display: inline-flex;
     align-items: center;
     gap: var(--s-75);
-    justify-self: start;
-    margin-top: var(--s-50);
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--s-50);
+  }
+
+  @media screen {
+    .project:has(.project__repo:is(:hover, :focus-visible)) {
+      border-color: var(--link);
+    }
+    .project { transition: border-color var(--t-colour) var(--ease); }
   }
 
   .also {

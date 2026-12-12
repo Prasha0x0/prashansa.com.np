@@ -20,6 +20,9 @@ void main() {
   float ph = aParams.y;
   // Flowers sway a little; fireflies wander slowly.
   c.x += sin(uTime * 0.7 + ph) * mix(0.015, 0.35, uDrift);
+  // The flowers nod with the same front as the surrounding grass.
+  c.x += (1.0 - uDrift) * smoothstep(0.0, 2.0, uTime) * 0.035
+    * sin(1.7 * aPos.x + 0.83 * aPos.z - 1.9 * uTime);
   c.y += sin(uTime * 0.5 + ph * 1.7) * mix(0.004, 0.12, uDrift);
   c.z += cos(uTime * 0.4 + ph * 0.6) * 0.3 * uDrift;
   vec4 mv = modelViewMatrix * vec4(c, 1.0);

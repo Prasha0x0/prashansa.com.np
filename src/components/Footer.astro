@@ -1,6 +1,6 @@
 ---
 import { links, site, formatDate } from '../data/profile';
-import { SCENES } from '../scene/registry';
+import { DEFAULT_SCENE, SCENES } from '../scene/registry';
 
 const built = new Date().toISOString().slice(0, 10);
 const pickerScenes = SCENES.filter((s) => s.inPicker);
@@ -32,7 +32,7 @@ const swatches: Record<string, { far: string; near: string }> = {
             class="picker__button button-sm"
             type="button"
             data-scene-choice={s.id}
-            aria-pressed={s.id === 'dawn' ? 'true' : 'false'}
+            aria-pressed={s.id === DEFAULT_SCENE ? 'true' : 'false'}
           >
             <svg class={`picker__swatch picker__swatch--${s.id}`} viewBox="0 0 24 24" aria-hidden="true">
               <rect class="sw-sky" width="24" height="24" />
@@ -46,6 +46,7 @@ const swatches: Record<string, { far: string; near: string }> = {
     </div>
     )}
     <ul class="footer__meta caption-2" role="list">
+      <li><a href="#top">Back to top</a></li>
       <li>Updated <time class="tabular" datetime={built}>{formatDate(built)}</time></li>
       <li><a href={site.repo}>Source on GitHub</a></li>
       <li>No cookies, no tracking</li>

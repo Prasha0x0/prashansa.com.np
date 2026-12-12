@@ -1,0 +1,63 @@
+<!-- One ink wash over both the still and WebGL meadow. The low saddle leaves room for the sun. -->
+<svg class="ridge" aria-hidden="true" viewBox="0 0 1000 280" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="snowline" x2="0" y2="1">
+      <stop stop-color="var(--summit)" />
+      <stop offset="1" stop-color="var(--mist)" />
+    </linearGradient>
+    <linearGradient id="foothill" x2="0" y2="1">
+      <stop stop-color="var(--trees)" />
+      <stop offset="1" stop-color="var(--mist)" />
+    </linearGradient>
+  </defs>
+  <!-- Far ridge, then the main massif and its sunward faces. -->
+  <path fill="var(--summit)" opacity=".42" d="M0 232 138 187 164 191 201 169 235 160 256 140 270 143 323 112 353 135 371 138 391 159 450 154 521 195 673 171 714 143 731 148 765 126 791 127 856 83 870 90 888 79 920 93 963 70 1000 83V280H0Z"/>
+  <path fill="url(#snowline)" d="M0 239 133 217 216 187 248 183 287 163 319 161 358 139 382 135 408 107 422 110 456 78 473 71 510 30 524 41 535 42 562 78 574 81 594 101 612 97 651 138 666 142 706 170 744 164 781 180 819 159 849 156 890 123 918 116 961 81 973 84 1000 60V280H0Z"/>
+  <path fill="var(--snow)" d="M510 30 524 41 535 42 562 78 574 81 594 101 559 88 546 74 551 91 529 72 532 86 506 59 484 90 491 69 464 96 474 72Z
+    M456 78 473 71 453 98 440 104 424 129 426 111 408 122Z
+    M612 97 651 138 630 127 615 112 617 124 604 113 579 136Z
+    M961 81 973 84 1000 60 1000 82 980 94 986 83 966 106 966 92 934 111Z"/>
+  <path fill="var(--summit)" opacity=".36" d="M510 30 506 59 459 128 472 101 422 155 442 123 374 160 433 108 456 78 473 71Z M535 85 573 119 587 142 555 122Z"/>
+  <path fill="url(#foothill)" opacity=".72" d="M0 231Q70 214 115 218T227 203L291 181 319 184 367 173 414 180 481 162 509 164 542 153 562 157 645 194 691 192 753 205 805 181 852 172 891 151 922 147 970 120 1000 118V280H0Z"/>
+  <path fill="url(#foothill)" d="M0 238Q70 225 142 226T306 208Q380 188 443 212T603 225L669 206 707 203 744 195 790 203 827 197 879 175 904 175 938 165 1000 139V280H0Z"/>
+  <g fill="var(--birds)">
+    <path d="M693 63q6 -1 10 4 4 -6 12 -6 -8 2 -12 9 -4 -5 -10 -7Z"/>
+    <path d="M728 48q5 -2 8 1 3 -4 8 -4 -5 2 -8 7 -3 -4 -8 -4Z"/>
+    <path d="M749 69q5 0 7 3 4 -3 8 -2 -5 1 -8 4 -3 -4 -7 -5Z"/>
+  </g>
+</svg>
+
+<style>
+  .ridge {
+    --summit: light-dark(#a0b6cc, #364365);
+    --snow: light-dark(#fff9e9, #607197);
+    --trees: light-dark(#799f99, #203854);
+    --mist: light-dark(#f7efd9, #191b30);
+    --birds: light-dark(#667c8a, #8798ba);
+    display: none;
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: calc(var(--meadow-edge, 30%) - 2%);
+    width: 66%;
+    height: min(24vw, 32%);
+    max-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 38%),
+      linear-gradient(to top, transparent, #000 26%);
+    mask-composite: intersect;
+    opacity: .8;
+  }
+
+  :global(html[data-scene='meadow']) .ridge {
+    display: block;
+  }
+
+  @media (orientation: portrait) {
+    .ridge {
+      bottom: calc(var(--meadow-edge, 32%) - 2%);
+      width: 122%;
+      height: min(32vw, 20%);
+      opacity: .6;
+    }
+  }
+</style>

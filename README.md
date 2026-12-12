@@ -4,7 +4,7 @@ The personal site and CV of Prashansa Tuladhar. It is one static page and a 404 
 
 The site is built with Astro. All facts are in the HTML, so the page works without JavaScript. Small scripts add the theme toggle, the live Kathmandu time, the copy button, the scene picker and the tagline reveal.
 
-Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). Then the poster stays.
+The default scene is Meadow. Taps brush the grass aside, and the button at the bottom right pauses or resumes the scene. The footer remembers other scene choices on this device. The mountain silhouette in `Ridgeline.astro` sits over the poster and canvas and follows the horizon. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). Then the poster stays.
 
 ## Run it
 
@@ -15,6 +15,8 @@ npm ci
 npm run dev       # development server
 npm run verify    # astro check, build, CSP headers, internal link check
 npm run preview   # serve dist with Astro
+npx playwright install chromium
+npm run test:scene  # after verify, check the built site at 320, 390 and 1440 px
 npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 ```
 

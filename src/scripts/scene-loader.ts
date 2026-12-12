@@ -1,5 +1,6 @@
 // Loads three.js and the active motif after the page is idle, if the device should run it.
 // Without it, the poster (the background of the scene layer) stays.
+import { DEFAULT_SCENE } from '../scene/registry';
 import { MOTIFS } from '../scene/loaders';
 import type { SceneHandle } from '../scene/types';
 
@@ -7,7 +8,6 @@ type NavigatorExtras = Navigator & { connection?: { saveData?: boolean }; device
 
 function shouldRun(): boolean {
   const nav = navigator as NavigatorExtras;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (nav.connection?.saveData) return false;
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) return false;
   return true;
@@ -45,6 +45,10 @@ export function initSceneLoader(): void {
   const host = document.getElementById('scene');
   if (!host || !shouldRun()) return;
 
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.getElementById('scene-motion');
+  let paused = false;
+
   // Start after load and idle, then on the first interaction or after 3 s, whichever is first.
   // The poster covers the wait.
   const interacted = firstInteraction();
@@ -55,9 +59,19 @@ export function initSceneLoader(): void {
   let handle: SceneHandle | null = null;
   let token = 0;
 
-  const load = async (id: string) => {
-    const mine = ++token;
-    const entry = MOTIFS[id] ?? MOTIFS.dawn!;
+  const stop = () => {
+    ++token;
+    handle?.dispose();
+    handle = null;
+    if (toggle) toggle.hidden = true;
+  };
+
+  const load = async (mine: number) => {
+    await ready;
+    if (mine !== token || motion.matches) return;
+
+    const id = document.documentElement.dataset.scene ?? DEFAULT_SCENE;
+    const entry = MOTIFS[id] ?? MOTIFS[DEFAULT_SCENE]!;
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2', {
       alpha: false,
@@ -69,26 +83,44 @@ export function initSceneLoader(): void {
       // ?gl=software allows it, for the poster script and screenshots in headless browsers.
       failIfMajorPerformanceCaveat: new URLSearchParams(location.search).get('gl') !== 'software',
     });
-    if (!gl) return; // No WebGL2 or no GPU: keep the poster.
+    if (!gl) return stop();
     const [core, mod] = await Promise.all([import('../scene/core'), entry.load()]);
-    if (mine !== token) return;
+    if (mine !== token) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return;
+    }
     const next = await core.startScene({ host, canvas, gl, motif: mod.createMotif() });
     if (mine !== token) {
       next.dispose();
       return;
     }
-    const previous = handle;
+    handle?.dispose();
     handle = next;
-    if (previous) window.setTimeout(() => previous.dispose(), 700);
+    next.setPaused(paused);
+    if (toggle) toggle.hidden = false;
+    canvas.addEventListener('webglcontextlost', () => {
+      if (handle === next) stop();
+    }, { once: true });
   };
 
-  ready.then(() => load(document.documentElement.dataset.scene ?? 'dawn'));
-  window.addEventListener('scene:change', (e) => load((e as CustomEvent<string>).detail));
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-    if (e.matches) {
-      token++;
-      handle?.dispose();
-      handle = null;
-    }
+  toggle?.addEventListener('click', () => {
+    paused = !paused;
+    handle?.setPaused(paused);
+    const label = paused ? 'Resume animation' : 'Pause animation';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.classList.toggle('is-paused', paused);
   });
+
+  const sync = () => {
+    if (motion.matches) return stop();
+    const mine = ++token;
+    load(mine).catch(() => {
+      // A blocked chunk or failed renderer should leave the selected poster in place.
+      if (mine === token) stop();
+    });
+  };
+  window.addEventListener('scene:change', sync);
+  motion.addEventListener('change', sync);
+  sync();
 }

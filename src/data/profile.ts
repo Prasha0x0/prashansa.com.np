@@ -74,7 +74,7 @@ export const person = {
   name: 'Prashansa Tuladhar',
   firstName: 'Prashansa',
   pronouns: 'she/her',
-  greeting: "Hi, I'm Prashansa.",
+  greeting: 'Hi, I’m',
   role: 'Python, AI and ML practitioner',
   /** The hero role, broken where the thought breaks. */
   roleLines: ['Python, AI and ML practitioner.', 'Electronics and communication engineer.'],

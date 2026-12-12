@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, meadow-polish]
   pull_request:
 
 permissions:
@@ -28,6 +28,11 @@ jobs:
 
       # astro check, build, CSP headers, internal links and anchors.
       - run: npm run verify
+
+      - name: Check the scene on desktop and mobile
+        run: npm run test:scene
+        env:
+          CHROME_CHANNEL: chrome
 
       - name: Check links in dist (offline)
         uses: lycheeverse/lychee-action@v2

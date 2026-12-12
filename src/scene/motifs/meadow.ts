@@ -112,6 +112,7 @@ export function createMotif(): Motif {
     ...commonUniforms(),
     uHorizon: { value: LANDSCAPE_HORIZON },
     uPush: { value: [0, 0, 0] },
+    uRipple: { value: [0, 0, 0] },
     uDrift: { value: 0 },
     uNight: { value: 0 },
   };
@@ -131,6 +132,14 @@ export function createMotif(): Motif {
   const ground = new Plane(new Vector3(0, 1, 0), 0);
   const hit = new Vector3();
   const ndc = new Vector2();
+  let lastHorizon = -1;
+
+  // Project onto the middle of the visible blades, not their roots.
+  ground.constant = -0.2;
+  const locate = (x: number, y: number) => {
+    ray.setFromCamera(ndc.set(x, y), camera);
+    return ray.ray.intersectPlane(ground, hit) && -hit.z < FAR_Z && -hit.z > 0;
+  };
 
   /** Fills the instances for the field of view of a wide or a narrow screen. */
   const build = (isWide: boolean) => {
@@ -239,6 +248,10 @@ export function createMotif(): Motif {
       // Pitch the camera up so the horizon sits where the text ends.
       const horizon = LANDSCAPE_HORIZON + (portTop(input.calm.y) - LANDSCAPE_HORIZON) * layout;
       u.uHorizon!.value = horizon;
+      if (horizon !== lastHorizon) {
+        renderer?.domElement.parentElement?.style.setProperty('--meadow-edge', `${horizon * 100}%`);
+        lastHorizon = horizon;
+      }
       const tanHalf = Math.tan(((FOV / 2) * Math.PI) / 180);
       camera.aspect = input.aspect || 1;
       camera.position.set(-input.pointer.x * 0.04, EYE, 0);
@@ -249,10 +262,20 @@ export function createMotif(): Motif {
       // The pointer bends the blades it is over (mouse and pen only, so not on touch).
       const push = u.uPush!.value as number[];
       push[2] = 0;
-      if (input.parallaxPx > 0) {
-        ndc.set(input.pointer.x, -input.pointer.y);
-        ray.setFromCamera(ndc, camera);
-        if (ray.ray.intersectPlane(ground, hit) && -hit.z < FAR_Z) push.splice(0, 3, hit.x, hit.z, 1);
+      if (input.parallaxPx > 0 && locate(input.pointer.x, -input.pointer.y)) {
+        push[0] = hit.x;
+        push[1] = hit.z;
+        push[2] = 1;
+      }
+
+      // Use only the most recent touch. A single passing wave costs no extra draw calls.
+      const tap = input.taps.at(-1);
+      const ripple = u.uRipple!.value as number[];
+      ripple[2] = 0;
+      if (tap && t - tap.t < 1.25 && locate(tap.x * 2 - 1, tap.y * 2 - 1)) {
+        ripple[0] = hit.x;
+        ripple[1] = hit.z;
+        ripple[2] = t - tap.t;
       }
     },
 

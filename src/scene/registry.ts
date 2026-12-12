@@ -18,4 +18,4 @@ export const SCENES: SceneInfo[] = [
   { id: 'water', label: 'Water', inPicker: true },
 ];
 
-export const DEFAULT_SCENE = 'dawn';
+export const DEFAULT_SCENE = 'meadow';

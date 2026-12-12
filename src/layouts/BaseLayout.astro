@@ -6,6 +6,7 @@ import '../styles/text-styles.css';
 import '../styles/layout.css';
 import '../styles/print.css';
 import '../styles/posters.css';
+import Ridgeline from '../components/Ridgeline.astro';
 import TopBar from '../components/TopBar.astro';
 import { site } from '../data/profile';
 import posters from '../scene/posters.json';
@@ -72,7 +73,7 @@ const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMe
   </head>
   <body>
     <a class="skip-link button-sm" href="#main">Skip to content</a>
-    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="scene" id="scene" aria-hidden="true"><Ridgeline /></div>
     <TopBar base={navBase} />
     <slot />
     <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>

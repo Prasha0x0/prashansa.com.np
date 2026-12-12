@@ -13,6 +13,11 @@
     pointer-events: none;
   }
 
+  :root[data-scene="meadow"] .scene {
+    background-color: light-dark(#e6f6fc, #0c1324);
+    overflow: hidden;
+  }
+
   .scene canvas {
     position: absolute;
     inset: 0;
@@ -211,6 +216,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-75) var(--s-300);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.icon-link, .button, .project__repo) .icon {
+      transition: transform var(--t-colour) var(--ease);
+    }
+    :is(.icon-link, .button, .project__repo):is(:hover, :focus-visible) .icon {
+      transform: translateY(-2px);
+    }
   }
 
   .icon-link {

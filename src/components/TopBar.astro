@@ -18,7 +18,14 @@ const items = [
 
 <header class="topbar">
   <nav class="topbar__inner" aria-label="Main">
-    <a class="topbar__mark title-3" href={`${base || '/'}#top`}>{person.firstName}</a>
+    <a class="topbar__mark title-3" href={`${base}#top`}>
+      <svg class="sprig" viewBox="0 0 22 24" width="21" height="23" aria-hidden="true" fill="currentColor">
+        <path d="M10 22C10 13 7 9 1 6c.4 6.7 3.4 9.3 7.1 10.5l.4 5.5z"/>
+        <path d="M10 22C9 14 9 6 19 1c.2 7.3-4 11.6-7.7 12.8L11 22z"/>
+        <path d="M11 22c1-5 5-8.5 10-9-1 4.9-5.5 6.8-8 7.2l-1 1.8z"/>
+      </svg>
+      {person.firstName}
+    </a>
     <ul class="topbar__list" role="list">
       {
         items.map((item) => (
@@ -61,11 +68,26 @@ const items = [
   }
 
   .topbar__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
     padding: var(--s-75) var(--s-100);
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .sprig {
+    color: light-dark(#467465, #a9cbb9);
+    transform-origin: 50% 95%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sprig { transition: transform 400ms var(--ease); }
+    .topbar__mark:is(:hover, :focus-visible) .sprig { transform: rotate(12deg); }
+    .topbar__theme:hover :global(.icon) { transform: rotate(20deg); }
+    .topbar__theme :global(.icon) { transition: transform var(--t-move) var(--ease); }
   }
 
   .topbar__list {
@@ -146,6 +168,12 @@ const items = [
     .topbar__link {
       padding-inline: var(--s-75);
     }
+  }
+
+  @media (max-width: 389.98px) {
+    .sprig { display: none; }
+    .topbar__mark, .topbar__link { padding-inline: 5px; }
+    .topbar__inner { gap: 0; }
   }
 
   @media (pointer: coarse) {

@@ -112,7 +112,10 @@ export async function startScene({
     measureCalm();
   };
   resize(true);
-  const ro = new ResizeObserver(() => resize());
+  const ro = new ResizeObserver(() => {
+    resize();
+    if (paused) draw();
+  });
   ro.observe(host);
   document.fonts?.ready.then(measureCalm);
 
@@ -125,15 +128,19 @@ export async function startScene({
   const taps: Tap[] = [];
   const onPointerMove = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    target.x = (e.clientX / window.innerWidth) * 2 - 1;
-    target.y = (e.clientY / window.innerHeight) * 2 - 1;
+    target.x = (e.clientX / cssW) * 2 - 1;
+    target.y = (e.clientY / cssH) * 2 - 1;
+  };
+  const onPointerOut = (e: PointerEvent) => {
+    if (!e.relatedTarget) target.x = target.y = 0;
   };
   const onPointerDown = (e: PointerEvent) => {
-    if (!cssW || !cssH) return;
+    if (!cssW || !cssH || (e.target instanceof Element && e.target.closest('button, a, .paper, .footer'))) return;
     taps.push({ x: e.clientX / cssW, y: 1 - e.clientY / cssH, t });
     if (taps.length > MAX_TAPS) taps.shift();
   };
   window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerout', onPointerOut, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
   const input = (): MotifInput => ({
@@ -161,6 +168,7 @@ export async function startScene({
   let last = 0;
   let raf = 0;
   let running = false;
+  let paused = false;
   let shown = false;
   let slowFor = 0;
   let disposed = false;
@@ -229,7 +237,7 @@ export async function startScene({
   const windows = [...document.querySelectorAll<HTMLElement>('[data-scene-window]')];
   const inView = new Set<Element>();
   const update = () => {
-    const should = !disposed && document.visibilityState === 'visible' && (windows.length === 0 || inView.size > 0);
+    const should = !paused && !disposed && document.visibilityState === 'visible' && (windows.length === 0 || inView.size > 0);
     if (should && !running) {
       running = true;
       last = 0;
@@ -260,6 +268,7 @@ export async function startScene({
     darkMedia.removeEventListener('change', onTheme);
     document.removeEventListener('visibilitychange', update);
     window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerout', onPointerOut);
     window.removeEventListener('pointerdown', onPointerDown);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     motif.dispose();
@@ -276,5 +285,20 @@ export async function startScene({
   draw();
   update();
 
-  return { dispose: () => dispose() };
+  return {
+    setPaused(value) {
+      paused = value;
+      if (paused) {
+        canvas.classList.add('is-on');
+        if (themeStart >= 0) {
+          themeStart = -1;
+          current = clone(to);
+          motif.setTheme(current);
+          draw();
+        }
+      }
+      update();
+    },
+    dispose: () => dispose(),
+  };
 }
