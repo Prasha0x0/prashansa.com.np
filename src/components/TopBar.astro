@@ -24,7 +24,7 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
 <div id="header-marker" aria-hidden="true"></div>
 <header class="topbar">
   <nav class="topbar__inner" aria-label="Main">
-    <a class="topbar__mark" href={`${base || '/'}#top`} aria-label={person.firstName + ', back to top'}>
+    <a class="topbar__mark" href={`${base}#top`} aria-label={person.firstName + ', back to top'}>
       <Picture src={avatar} alt="" widths={[48, 96]} sizes="44px" formats={['avif', 'webp']}
         width={44} height={44} loading="eager" class="topbar__avatar" />
       <span>{person.firstName}</span>

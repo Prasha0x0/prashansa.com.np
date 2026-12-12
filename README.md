@@ -4,7 +4,7 @@ The personal site and CV of Prashansa Tuladhar. It is one static page and a 404 
 
 The site is built with Astro. All facts are in the HTML, so the page works without JavaScript. Small scripts add the theme toggle, the live Kathmandu time, the copy button, the scene picker and the tagline reveal.
 
-Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The mountain button in the header opens the landscape picker. Visitors can pause motion there, and their choice is remembered. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). Then the poster stays.
+Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The mountain button in the header opens the landscape picker. Visitors can pause motion there, and their choice is remembered. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). The painting stays visible in all cases.
 
 ## Run it
 
@@ -43,6 +43,12 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 - `src/assets/fonts/`: the Manrope variable font and a Newsreader display instance (weight 480, optical size 54), Latin subsets with their licences. The build uses this file, so it needs no network.
 - `scripts/build-headers.mjs`: writes `dist/_headers` with a CSP that has hashes of the inline scripts and styles. The build fails if the HTML has a `style` attribute or an inline event handler.
 - `scripts/check-links.mjs`: checks internal links and `#` anchors in `dist/`.
+
+### Character motion
+
+The small articulated parts in `src/scene/actors/` use the same AVIF that the browser has loaded for the background. Their outlines and pivots are in source pixels, 1672 × 941 in landscape and 840 × 1493 in portrait. If a painting changes, check its joints in both colours. The boat carries the dog and traveler, and each duck has its own neck motion. Other scenes use small gestures with pauses between them.
+
+The browser draws each part once, then animates rotation and translation with the Web Animations API. These gestures can play without WebGL. They respect the pause control, reduced motion, Save-Data and the memory threshold, and stop when the scene is covered or the tab is hidden. No separate character images or videos are downloaded.
 
 ## Posters
 

@@ -1,5 +1,6 @@
 // Motif modules, each its own chunk, loaded only when chosen.
 // Loaded only when animation is enabled.
+import type posters from './posters.json';
 import type { Motif } from './types';
 
 export interface MotifEntry {
@@ -8,7 +9,7 @@ export interface MotifEntry {
   antialias?: boolean;
 }
 
-export const MOTIFS: Record<string, MotifEntry> = {
+export const MOTIFS: Record<keyof typeof posters, MotifEntry> = {
   dawn: { load: () => import('./motifs/dawn') },
   meadow: { load: () => import('./motifs/meadow'), antialias: true },
   clouds: { load: () => import('./motifs/clouds') },

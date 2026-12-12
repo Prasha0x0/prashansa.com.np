@@ -55,16 +55,26 @@ export function initSceneLoader(): void {
   );
 
   let handle: SceneHandle | null = null;
+  let removeActors: (() => void) | undefined;
   let token = 0;
   let deferred = true;
 
-  const load = async (id: string) => {
+  const load = async (id: keyof typeof MOTIFS) => {
     const mine = ++token;
+    removeActors?.();
+    removeActors = undefined;
     handle?.dispose();
     handle = null;
     deferred = document.hidden || host.hasAttribute('data-covered');
     if (!shouldRun() || deferred) return;
-    const entry = MOTIFS[id] ?? MOTIFS[DEFAULT_SCENE]!;
+    // The articulated figures use only compositor transforms and can run
+    // independently of WebGL. Load the selected pose after the initial paint.
+    import('../scene/actors').then(({ mountActors }) => {
+      if (mine === token) removeActors = mountActors(host, id);
+    }).catch((error) => {
+      if (import.meta.env.DEV) console.warn('Keeping painted figures', error);
+    });
+    const entry = MOTIFS[id];
     const canvas = document.createElement('canvas');
     canvas.dataset.motif = id;
     const gl = canvas.getContext('webgl2', {
@@ -92,7 +102,9 @@ export function initSceneLoader(): void {
   };
 
   const refresh = () => {
-    load(document.documentElement.dataset.scene ?? DEFAULT_SCENE).catch((err) => {
+    const scene = document.documentElement.dataset.scene;
+    const id = scene && Object.hasOwn(MOTIFS, scene) ? scene as keyof typeof MOTIFS : DEFAULT_SCENE;
+    load(id).catch((err) => {
       if (import.meta.env.DEV) console.warn('Keeping the static landscape', err);
     });
   };

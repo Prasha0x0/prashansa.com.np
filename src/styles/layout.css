@@ -13,7 +13,17 @@
     pointer-events: none;
   }
 
-  .scene canvas {
+  .actors {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .actors .joint { position: absolute; }
+  .actors canvas { width: 100%; height: 100%; }
+
+  .scene canvas[data-motif] {
     position: absolute;
     inset: auto 0 0;
     width: 100%;
@@ -34,7 +44,7 @@
     .scene canvas:is([data-motif='dawn'], [data-motif='clouds']) { height: 28%; }
   }
 
-  .scene canvas.is-on {
+  .scene canvas[data-motif].is-on {
     opacity: 1;
   }
 
