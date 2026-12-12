@@ -1,6 +1,6 @@
 // Renders the scene posters, the Open Graph image and the Apple touch icon.
 //
-// Posters: each motif in src/scene/registry.ts, light and dark, landscape (1600x1000) and
+// Shader posters: each non-meadow motif in src/scene/registry.ts, light and dark, landscape (1600x1000) and
 // portrait (900x1600), from the real shaders at the start time of the live scene, through the
 // dev-only /poster page. Output: 10-bit AVIF and 8-bit WebP in public/posters/,
 // with content hashes in the file names, plus src/styles/posters.css (image-set rules) and
@@ -12,7 +12,7 @@
 
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -80,8 +80,8 @@ async function encodeAvif(png) {
 }
 
 async function renderPosters(browser, base) {
-  await rm(POSTERS_DIR, { recursive: true, force: true });
   await mkdir(POSTERS_DIR, { recursive: true });
+  const files = await readdir(POSTERS_DIR);
   const urls = {};
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error(`render-posters: page error: ${e.message}`));
@@ -91,6 +91,17 @@ async function renderPosters(browser, base) {
     for (const theme of THEMES) {
       urls[scene.id][theme] = {};
       for (const [shape, s] of Object.entries(SHAPES)) {
+        // Meadow uses the four painted backgrounds directly. Its live geometry is
+        // transparent and would be drawn twice if it were baked into the poster.
+        if (scene.id === 'meadow') {
+          const file = (ext) => {
+            const matches = files.filter((f) => f.startsWith(`meadow-${theme}-${shape}.`) && f.endsWith('.' + ext));
+            if (matches.length !== 1) throw new Error(`Expected one meadow ${theme} ${shape} ${ext}`);
+            return '/posters/' + matches[0];
+          };
+          urls[scene.id][theme][shape] = { avif: file('avif'), webp: file('webp') };
+          continue;
+        }
         // Render at twice the size with the live dither, then reduce in 16 bits per channel.
         // The dither averages out into a smooth gradient with more than 8 bits of detail,
         // which the 10-bit AVIF keeps, without visible dither or banding.
@@ -113,6 +124,11 @@ async function renderPosters(browser, base) {
         const webpName = `${name}.${hash(webp)}.webp`;
         await writeFile(new URL(avifName, POSTERS_DIR), avif.buf);
         await writeFile(new URL(webpName, POSTERS_DIR), webp);
+        for (const old of files) {
+          if (old.startsWith(name + '.') && old !== avifName && old !== webpName && /\.[0-9a-f]{10}\.(avif|webp)$/.test(old)) {
+            await unlink(new URL(old, POSTERS_DIR));
+          }
+        }
         urls[scene.id][theme][shape] = { avif: `/posters/${avifName}`, webp: `/posters/${webpName}` };
         const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
         log(`${name}: AVIF ${kb(avif.buf.length)} (quality ${avif.quality}), WebP ${kb(webp.length)}`);
@@ -143,21 +159,18 @@ function posterCss(urls) {
 }
 
 async function renderOg(browser, base) {
-  const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', bypassCSP: true });
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce', bypassCSP: true });
   const page = await ctx.newPage();
-  await page.goto(`${base}/?gl=software`, { waitUntil: 'load' });
+  await page.goto(`${base}/`, { waitUntil: 'load' });
   await page.addStyleTag({
     content: `.topbar,.hero__actions,.hero__social,.clock,main>:not(.hero),.footer{display:none!important}
-      .hero{min-height:630px!important;align-content:center!important;padding-block:0!important}
-      .hero .wrap{max-width:none!important;padding-inline:96px!important}
-      .scene canvas{transition:none!important}`,
+      .hero{min-height:630px!important;padding-block:118px 0!important}
+      .hero .wrap{max-width:none!important;padding-inline:32px!important}
+      .hero .hero__name{font-size:96px!important}`,
   });
-  // The scene starts on the first interaction, or 3 s after idle.
-  await page.mouse.move(600, 300);
-  await page.waitForSelector('#scene canvas.is-on', { timeout: 60_000 });
-  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot({ type: 'png' });
-  // Full colour: a palette PNG posterizes the avatar.
+  // Keep full colour for the textured sky.
   await writeFile(OG_FILE, await sharp(png).png({ compressionLevel: 9, effort: 10 }).toBuffer());
   await ctx.close();
   log('public/og.png written');
@@ -179,18 +192,20 @@ const server = await startServer();
 let browser;
 try {
   browser = await chromium.launch({ args: CHROMIUM_ARGS });
-  const urls = await renderPosters(browser, server.base);
-  await writeFile(CSS_FILE, posterCss(urls));
-  const preload = Object.fromEntries(
-    Object.entries(urls).map(([id, t]) => [
-      id,
-      Object.fromEntries(Object.entries(t).map(([theme, s]) => [theme, { landscape: s.landscape.avif, portrait: s.portrait.avif }])),
-    ]),
-  );
-  await writeFile(JSON_FILE, `${JSON.stringify(preload, null, 2)}\n`);
-  log('src/styles/posters.css and src/scene/posters.json written');
+  if (!process.argv.includes('--og-only')) {
+    const urls = await renderPosters(browser, server.base);
+    await writeFile(CSS_FILE, posterCss(urls));
+    const preload = Object.fromEntries(
+      Object.entries(urls).map(([id, t]) => [
+        id,
+        Object.fromEntries(Object.entries(t).map(([theme, s]) => [theme, { landscape: s.landscape.avif, portrait: s.portrait.avif }])),
+      ]),
+    );
+    await writeFile(JSON_FILE, `${JSON.stringify(preload, null, 2)}\n`);
+    log('src/styles/posters.css and src/scene/posters.json written');
+    await renderIcon(browser);
+  }
   await renderOg(browser, server.base);
-  await renderIcon(browser);
 } finally {
   await browser?.close();
   server.stop();

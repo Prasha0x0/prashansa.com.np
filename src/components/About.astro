@@ -38,6 +38,14 @@ for (let i = 0; i < raw.length; i++) {
 </section>
 
 <style>
+  @media screen and (min-width: 840px) {
+    #about {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 2.75fr);
+      gap: var(--s-400);
+    }
+  }
+
   .chip-group {
     white-space: nowrap;
   }

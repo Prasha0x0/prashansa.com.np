@@ -1,0 +1,75 @@
+<div class="swallows" aria-hidden="true">
+  {[0, 1, 2].map(() => (
+    <svg viewBox="0 0 48 32" fill="currentColor">
+      <path d="M4 12 Q16 16 28 14 Q33 11 37 14 L44 15 L36 17 Q33 20 24 18 Q15 17 4 21 L13 16Z" />
+      <path class="wing" d="M22 16 Q21 11 9 2 Q24 4 31 16Z" />
+      <path class="wing" d="M21 16 Q22 23 12 31 Q28 26 31 16Z" />
+    </svg>
+  ))}
+</div>
+
+<style>
+  .swallows { display: none; color: #294961; }
+  :global([data-scene='meadow']) .swallows { display: block; }
+  :global([data-theme='dark']) .swallows { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .swallows { display: none; }
+  }
+  svg {
+    position: absolute;
+    opacity: 0.8;
+    width: clamp(20px, 2.25vw, 42px);
+    left: 18%;
+    top: 36%;
+    rotate: -12deg;
+  }
+  svg:nth-child(2) {
+    top: 39%;
+    left: 21%;
+    width: clamp(14px, 1.6vw, 30px);
+    rotate: 6deg;
+    animation-delay: -3s;
+  }
+  svg:last-child {
+    left: auto;
+    right: 21%;
+    top: 42%;
+    width: clamp(15px, 1.55vw, 26px);
+    scale: -1 1;
+    animation-delay: -8s;
+  }
+  @media (orientation: portrait) {
+    svg { top: 65%; left: 17%; }
+    svg:nth-child(2) { top: 63%; left: 24%; }
+    svg:last-child { top: 68%; right: 16%; }
+  }
+  @media (orientation: landscape) and (max-width: 820px), (max-height: 710px) and (orientation: portrait) {
+    svg { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-still])) svg {
+      animation-name: glide;
+      animation-duration: 14s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    :global(html.js:not([data-still])) .wing {
+      transform-origin: 26px 16px;
+      animation: beat 5s ease-in-out infinite;
+    }
+    :global(html.js:not([data-still])) svg:nth-child(2) .wing { animation-delay: -1.6s; }
+    :global(html.js:not([data-still])) svg:last-child .wing { animation-delay: -3.1s; }
+  }
+  :global(#scene[data-covered]) svg, :global(#scene[data-covered]) .wing {
+    animation-play-state: paused !important;
+  }
+  @keyframes beat {
+    0%, 12%, 24%, 100% { transform: scaleY(1); }
+    6%, 18% { transform: scaleY(0.22); }
+  }
+  @keyframes glide {
+    0% { transform: translate(-2vw, 1vh) rotate(-5deg); }
+    55% { transform: translate(2vw, -1.6vh) rotate(9deg); }
+    100% { transform: translate(5vw, 0) rotate(0); }
+  }
+</style>

@@ -4,7 +4,7 @@ export interface SceneInfo {
   id: string;
   label: string;
   /**
-   * Shown in the footer picker. A motif joins the picker only after it passes the visual review
+   * Shown in the landscape picker. A motif joins the picker only after it passes the visual review
    * (calm area, contrast, no banding, light and dark, 390 and 1440 px). Until then it stays
    * reachable with ?scene=<id> only.
    */
@@ -18,4 +18,4 @@ export const SCENES: SceneInfo[] = [
   { id: 'water', label: 'Water', inPicker: true },
 ];
 
-export const DEFAULT_SCENE = 'dawn';
+export const DEFAULT_SCENE = 'meadow';

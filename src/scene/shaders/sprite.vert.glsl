@@ -1,32 +1,18 @@
-// Camera-facing quads for the flowers and the fireflies, instanced.
 precision highp float;
-
-in vec3 position;     // quad corner, -0.5 to 0.5
-in vec4 aPos;         // x, y, z, size
-in vec4 aParams;      // colour index, phase, drift, unused
-
-uniform mat4 modelViewMatrix;
-uniform mat4 projectionMatrix;
+in vec3 position;
+in vec4 aParticle;
 uniform float uTime;
-uniform float uDrift; // 0 for flowers (sway only), 1 for fireflies (float about)
-
-out vec2 vQuad;
-out float vIndex;
-out float vPhase;
-out float vDist;
+uniform float uAspect;
+uniform float uNight;
+out vec3 vGlow;
 
 void main() {
-  vec3 c = aPos.xyz;
-  float ph = aParams.y;
-  // Flowers sway a little; fireflies wander slowly.
-  c.x += sin(uTime * 0.7 + ph) * mix(0.015, 0.35, uDrift);
-  c.y += sin(uTime * 0.5 + ph * 1.7) * mix(0.004, 0.12, uDrift);
-  c.z += cos(uTime * 0.4 + ph * 0.6) * 0.3 * uDrift;
-  vec4 mv = modelViewMatrix * vec4(c, 1.0);
-  mv.xy += position.xy * aPos.w;
-  vQuad = position.xy * 2.0;
-  vIndex = aParams.x;
-  vPhase = ph;
-  vDist = -mv.z;
-  gl_Position = projectionMatrix * mv;
+  float phase = 6.28 * aParticle.z;
+  float t = uTime * (0.5 + aParticle.w * 0.55) + phase;
+  vec2 center = aParticle.xy * vec2(1.0, 0.78) + 0.09;
+  vec2 drift = vec2(sin(t) + 0.6 * cos(phase + 0.7 * t), 0.65 * cos(t + phase)) * 0.1;
+  vec2 p = drift + position.xy * mix(0.035, 0.1, uNight);
+  p.x /= uAspect;
+  gl_Position = vec4(2.0 * (center + p) - 1.0, 0.0, 1.0);
+  vGlow = vec3(position.xy * 2.0, smoothstep(-0.65, 0.95, sin(2.1 * t)));
 }

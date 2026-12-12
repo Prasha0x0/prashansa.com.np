@@ -22,6 +22,17 @@
     transition: opacity 600ms var(--ease);
   }
 
+  :root[data-scene='meadow'] .scene {
+    height: 100svh;
+    background-size: 100% 100%;
+    background-color: light-dark(#bbdafa, #081531);
+  }
+
+  .scene canvas[data-motif='meadow'] {
+    top: auto;
+    height: 26%;
+  }
+
   .scene canvas.is-on {
     opacity: 1;
   }
@@ -74,6 +85,13 @@
     margin-top: var(--s-800);
   }
 
+  @media screen {
+    .section__title {
+      font: 480 clamp(2.4rem, 4.2vw, 3.5rem)/1 var(--display);
+      letter-spacing: -0.035em;
+    }
+  }
+
   .section__title {
     margin-bottom: var(--s-300);
   }
@@ -108,7 +126,7 @@
     gap: var(--s-75);
     padding: var(--s-75) var(--s-100);
     border: 1px solid transparent;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-full);
     text-decoration: none;
     cursor: pointer;
     transition: background-color var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease),

@@ -3,15 +3,15 @@
     color-scheme: light dark;
 
     /* Surfaces and text. light-dark() follows color-scheme. */
-    --paper: light-dark(oklch(96.5% 0.012 85), oklch(20% 0.012 265));
-    --card: light-dark(oklch(98.5% 0.008 85), oklch(23% 0.014 265));
+    --paper: light-dark(#fafaf6, #151c24);
+    --card: light-dark(#fff, #19232d);
     --border: light-dark(oklch(89% 0.012 262), oklch(32% 0.015 265));
-    --ink: light-dark(oklch(24% 0.035 262), oklch(90% 0.01 260));
+    --ink: light-dark(#142f36, #f0f4f6);
     --muted: light-dark(oklch(42% 0.03 262), oklch(74% 0.015 260));
-    --link: light-dark(oklch(45% 0.11 255), oklch(80% 0.08 250));
+    --link: light-dark(#1d6169, #9fd4e2);
     /* Primary button: ink-blue fill with paper text. */
-    --button: light-dark(oklch(36% 0.08 258), oklch(84% 0.06 250));
-    --button-hover: light-dark(oklch(31% 0.08 258), oklch(89% 0.05 250));
+    --button: light-dark(#173f40, #cbe5eb);
+    --button-hover: light-dark(#24585a, #e5f4fa);
     --on-button: light-dark(oklch(98.5% 0.008 85), oklch(20% 0.012 265));
 
     /* Pastel fills. Never for text. Opaque in dark mode. */
@@ -58,6 +58,7 @@
     --t-move: 500ms;
     --t-colour: 300ms;
 
+    --display: var(--font-newsreader), Georgia, serif;
     --font: var(--font-manrope), sans-serif;
   }
 

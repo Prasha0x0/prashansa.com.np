@@ -11,12 +11,12 @@
   },
   "meadow": {
     "light": {
-      "landscape": "/posters/meadow-light-landscape.bd64b5ae2e.avif",
-      "portrait": "/posters/meadow-light-portrait.f0db28cc26.avif"
+      "landscape": "/posters/meadow-light-landscape.e89c2610dc.avif",
+      "portrait": "/posters/meadow-light-portrait.3101aa9752.avif"
     },
     "dark": {
-      "landscape": "/posters/meadow-dark-landscape.a1f1c2d48c.avif",
-      "portrait": "/posters/meadow-dark-portrait.3f7df8ab77.avif"
+      "landscape": "/posters/meadow-dark-landscape.3c60a714b4.avif",
+      "portrait": "/posters/meadow-dark-portrait.0e124259ef.avif"
     }
   },
   "clouds": {

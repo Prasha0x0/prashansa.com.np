@@ -1,6 +1,10 @@
 ---
 // Phosphor icons (regular weight), inlined at build time.
 import arrowLeft from '@phosphor-icons/core/regular/arrow-left.svg?raw';
+import arrowDown from '@phosphor-icons/core/regular/arrow-down.svg?raw';
+import mountains from '@phosphor-icons/core/regular/mountains.svg?raw';
+import caret from '@phosphor-icons/core/regular/caret-down.svg?raw';
+import pin from '@phosphor-icons/core/regular/map-pin.svg?raw';
 import copy from '@phosphor-icons/core/regular/copy.svg?raw';
 import envelope from '@phosphor-icons/core/regular/envelope-simple.svg?raw';
 import github from '@phosphor-icons/core/regular/github-logo.svg?raw';
@@ -10,7 +14,7 @@ import moon from '@phosphor-icons/core/regular/moon.svg?raw';
 import printer from '@phosphor-icons/core/regular/printer.svg?raw';
 import sun from '@phosphor-icons/core/regular/sun.svg?raw';
 
-const icons = { arrowLeft, copy, envelope, github, linkedin, medium, moon, printer, sun };
+const icons = { arrowDown, mountains, caret, pin, arrowLeft, copy, envelope, github, linkedin, medium, moon, printer, sun };
 export type IconName = keyof typeof icons;
 
 interface Props {

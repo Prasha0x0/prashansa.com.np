@@ -55,6 +55,13 @@
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @layer utilities {
   .visually-hidden {
     position: absolute !important;

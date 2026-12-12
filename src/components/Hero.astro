@@ -1,6 +1,4 @@
 ---
-import { Picture } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
 import Icon from './Icon.astro';
 import { links, person, site, social } from '../data/profile';
 
@@ -11,27 +9,13 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
 <section class="hero" id="top" aria-labelledby="hero-name" data-scene-window>
   <div class="wrap">
     <div class="hero__text" data-calm>
-      <Picture
-        src={avatar}
-        alt={person.avatarAlt}
-        widths={[96, 192]}
-        sizes="96px"
-        formats={['avif', 'webp']}
-        fallbackFormat="jpg"
-        width={96}
-        height={96}
-        loading="eager"
-        fetchpriority="high"
-        class="hero__avatar"
-      />
-      <p class="hero__greeting title-2">{person.greeting}</p>
       <h1 id="hero-name" class="hero__name h1-name">{person.name}</h1>
       <p class="hero__role role-text">
         {person.roleLines.map((line) => <span>{line}</span>)}
       </p>
       <p class="hero__meta body-2">
         {/* Hidden for now: {person.position}&nbsp;· */}
-        {person.location}<span class="clock" hidden
+        <Icon name="pin" size={18} />{person.location}<span class="clock" hidden
           >, <time id="clock"></time></span
         >&nbsp;· {person.pronouns}
       </p>
@@ -41,15 +25,14 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
         <a class="button button--primary button-md" href={`mailto:${links.email}`}>
           <Icon name="envelope" />Email me
         </a>
-        <a class="button button--secondary button-md" href="#cv">View CV</a>
+        <a class="button button--secondary button-md" href="#cv">View CV<Icon name="arrowDown" size={18} /></a>
       </div>
       <ul class="hero__social link-list" role="list">
         {
           social.map((s) => (
             <li>
-              <a class="icon-link body-2" href={s.url} rel="me">
+              <a class="icon-link body-2" href={s.url} rel="me" aria-label={s.label} title={s.label}>
                 <Icon name={s.icon} />
-                {s.label}
               </a>
             </li>
           ))
@@ -62,49 +45,25 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
 <style>
   .hero {
     position: relative;
-    z-index: 1;
-    min-height: 85svh;
-    display: grid;
-    align-content: start;
-    padding-block: var(--s-900) var(--s-600);
+    min-height: 100svh;
+    padding-block: clamp(106px, 35svh - 148px, 280px) 30svh;
+    text-align: center;
+  }
+
+  .hero .wrap {
+    max-width: none;
   }
 
   .hero__text {
-    max-width: var(--prose);
-    color: var(--ink);
-    /* A soft halo in the paper colour keeps a margin over the scene. */
-    text-shadow:
-      0 0 2px var(--paper),
-      0 0 12px var(--paper);
-  }
-
-  .hero__text :global(.hero__avatar) {
-    width: 88px;
-    height: 88px;
-    border-radius: var(--r-3xl);
-    /* A cool grey green edge that matches the illustration and stays visible on the pale and dark skies. */
-    border: 1px solid light-dark(oklch(78% 0.02 190), oklch(42% 0.02 190));
-    margin-bottom: var(--s-300);
-    object-fit: cover;
-  }
-
-  .hero__greeting {
-    margin-bottom: var(--s-75);
+    width: fit-content;
+    margin-inline: auto;
   }
 
   .hero__name {
-    margin-bottom: var(--s-200);
-    /* Ink to muted ink, left to right. */
-    background: linear-gradient(90deg, var(--ink), var(--muted));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: none;
-    width: fit-content;
-  }
-
-  .hero__role {
-    margin-bottom: var(--s-100);
+    font-size: clamp(2.75rem, min(7.1vw, 12svh), 8rem);
+    word-spacing: 0.1em;
+    line-height: 0.98;
+    margin-bottom: clamp(10px, 1.8svh, 24px);
   }
 
   .hero__role span {
@@ -113,45 +72,119 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
   }
 
   .hero__meta {
-    margin-bottom: var(--s-400);
+    margin-top: 12px;
+    font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .hero__actions {
+  .hero__meta :global(svg) {
+    display: inline;
+    vertical-align: -0.2em;
+    margin-inline-end: 4px;
+  }
+
+  .hero__actions, .hero__social {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-100);
-    margin-bottom: var(--s-300);
-    text-shadow: none;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero__actions {
+    margin-top: clamp(20px, 3.4svh, 40px);
+  }
+
+  .hero__actions .button {
+    padding: 11px clamp(16px, 2vw, 24px);
+    font-size: 0.9375rem;
+    min-height: 46px;
+    transition: transform 250ms var(--ease), background-color 250ms, box-shadow 250ms;
+  }
+
+  .hero__actions .button--secondary {
+    background: color-mix(in srgb, var(--card) 72%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+
+  .hero__social {
+    margin-top: 12px;
+    gap: 2px;
   }
 
   .hero__social a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
     color: var(--ink);
+    transition: background-color 250ms, transform 250ms var(--ease);
   }
 
-  @media (min-width: 768px) {
+  .hero__social :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero__social a:hover {
+    background: color-mix(in srgb, var(--card) 52%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__actions a:hover, .hero__social a:hover { transform: translateY(-2px); }
+    .hero__actions a:hover { box-shadow: 0 4px 12px #122f391a; }
+    .hero__actions .button:active, .hero__social a:active { transform: translateY(1px); }
+  }
+
+  @media (max-width: 640px) {
     .hero {
-      padding-block: var(--s-900);
+      padding-top: clamp(90px, 15svh, 180px);
     }
 
-    .hero__text :global(.hero__avatar) {
-      width: 96px;
-      height: 96px;
-    }
-  }
-
-  /* Landscape screens: the calm sky is on the left half, so centre the text block vertically. */
-  @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
-    .hero {
-      align-content: center;
-    }
-  }
-
-  @media (forced-colors: active) {
     .hero__name {
-      background: none;
-      color: CanvasText;
+      font-size: clamp(3.75rem, min(16.4vw, 9.6svh), 5.5rem);
+      line-height: 0.93;
     }
+
+    .hero__role { font-size: clamp(0.875rem, 4vw, 1.0625rem); }
+    .hero__meta { font-size: 0.875rem; }
+  }
+
+  @media (max-height: 760px) {
+    .hero { padding-top: max(84px, 15svh); }
+    .hero__meta { margin-top: 6px; }
+    .hero__actions { margin-top: 16px; }
+    .hero__social { margin-top: 4px; }
+  }
+
+  @media (max-height: 650px) and (orientation: landscape) {
+    .hero { padding-top: 80px; }
+    .hero__name { font-size: clamp(2rem, 7.1vw, 3.5rem); }
+    .hero__role { font-size: 0.9375rem; }
+  }
+
+  @media (max-height: 650px) and (orientation: portrait) {
+    .hero__name { font-size: clamp(2.8rem, 8.4svh, 3.4rem); }
+    .hero { padding-top: 78px; }
+  }
+
+  @media (orientation: landscape) and (max-height: 575px) {
+    .hero__social {
+      width: fit-content;
+      margin: 8px auto 0;
+      border-radius: var(--r-full);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+    }
+
+    .hero__actions, .hero__social { display: inline-flex; vertical-align: middle; }
+    .hero__actions { margin: 8px 6px 0; }
+    .hero__meta { font-size: 0.875rem; }
+    .hero { padding-top: 68px; }
+  }
+
+  @media (orientation: landscape) and (max-height: 375px) {
+    .hero__name { font-size: min(7.1vw, 2.5rem); }
+    .hero__role span { display: inline; }
+    .hero__role span + span::before { content: ' '; }
+    .hero__meta { margin: 0 auto; }
   }
 </style>

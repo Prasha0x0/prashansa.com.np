@@ -42,6 +42,14 @@ const groups: { id: string; title?: string; items: Post[] }[] = [
 </section>
 
 <style>
+  @media screen and (min-width: 840px) {
+    #writing {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 2.75fr);
+      gap: var(--s-400);
+    }
+  }
+
   .posts-group + .posts-group {
     margin-top: var(--s-500);
   }

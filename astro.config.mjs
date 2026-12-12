@@ -24,8 +24,18 @@ export default defineConfig({
     // Inline the small stylesheet so first paint needs no extra request.
     inlineStylesheets: 'always',
   },
-  // Manrope variable font (Latin subset), committed in src/assets/fonts, so the build needs no network.
+  // Both Latin fonts are local so the build needs no network.
   fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Newsreader',
+      cssVariable: '--font-newsreader',
+      display: 'swap',
+      fallbacks: ['serif'],
+      options: {
+        variants: [{ src: ['./src/assets/fonts/newsreader-latin-display.woff2'], weight: '480', style: 'normal' }],
+      },
+    },
     {
       provider: fontProviders.local(),
       name: 'Manrope',

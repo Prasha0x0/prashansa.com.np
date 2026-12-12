@@ -73,20 +73,17 @@ const cards = [...projects, ...wiaProjects];
 
   .projects {
     display: grid;
-    gap: var(--s-200);
+    gap: 0 var(--s-400);
   }
 
   .project {
     display: grid;
     gap: var(--s-75);
     align-content: start;
-    padding: var(--s-200);
-    border: 1px solid var(--border);
-    border-radius: var(--r-2xl);
-    background: var(--card);
+    padding-block: var(--s-300);
+    border-top: 1px solid var(--border);
   }
 
-  /* Nested radius: 16px card minus 16px padding is 0, so the image corners stay square. */
   .project :global(.project__image),
   .project__figure {
     display: block;
@@ -95,6 +92,7 @@ const cards = [...projects, ...wiaProjects];
     aspect-ratio: 16 / 10;
     object-fit: cover;
     border: 1px solid var(--border);
+    border-radius: var(--r-lg);
     margin-bottom: var(--s-75);
   }
 

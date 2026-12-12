@@ -4,7 +4,7 @@ The personal site and CV of Prashansa Tuladhar. It is one static page and a 404 
 
 The site is built with Astro. All facts are in the HTML, so the page works without JavaScript. Small scripts add the theme toggle, the live Kathmandu time, the copy button, the scene picker and the tagline reveal.
 
-Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). Then the poster stays.
+Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The mountain button in the header opens the landscape picker. Visitors can pause motion there, and their choice is remembered. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). Then the poster stays.
 
 ## Run it
 
@@ -39,14 +39,16 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 - `src/components/`: the page sections.
 - `src/styles/`: tokens, text styles, layout and print CSS.
 - `src/scripts/`: the small client scripts.
-- `src/scene/`: the three.js scene. `core.ts` has the shared renderer and loop. There are four motifs in `motifs/`: Dawn, Meadow, Clouds and Water. Each loads as its own chunk, only when chosen. Meadow renders instanced grass at full scale with MSAA. Water makes a ripple where you tap or click. The full screen motifs share `fullscreen.ts` and `shaders/common.glsl`. To add a motif, add a file that exports `createMotif()`, add it to `src/scene/registry.ts` and to `MOTIFS` in `src/scene/loaders.ts`, add its flat sky colour to `tokens.css`, and run `npm run posters`. The footer picker shows when two motifs or more are in it.
-- `src/assets/fonts/`: the Manrope variable font (Latin subset) and its licence. The build uses this file, so it needs no network.
+- `src/scene/`: the three.js scene. `core.ts` has the shared renderer and loop. There are four motifs in `motifs/`: Dawn, Meadow, Clouds and Water. Each loads as its own chunk, only when chosen. Meadow is the default. A transparent canvas over the lower 26% of the painting draws the instanced blades, wildflowers and drifting particles. The grass shares a wind field with the flower heads and reacts to taps and pointer movement. Water makes a ripple where you tap or click. The full screen motifs share `fullscreen.ts` and `shaders/common.glsl`. To add a motif, add a file that exports `createMotif()`, add it to `src/scene/registry.ts` and to `MOTIFS` in `src/scene/loaders.ts`, add its flat sky colour to `tokens.css`, and run `npm run posters`. Add a swatch to the picker in `src/components/TopBar.astro`.
+- `src/assets/fonts/`: the Manrope variable font and a Newsreader display instance (weight 480, optical size 54), Latin subsets with their licences. The build uses this file, so it needs no network.
 - `scripts/build-headers.mjs`: writes `dist/_headers` with a CSP that has hashes of the inline scripts and styles. The build fails if the HTML has a `style` attribute or an inline event handler.
 - `scripts/check-links.mjs`: checks internal links and `#` anchors in `dist/`.
 
 ## Posters
 
-`npm run posters` (`scripts/render-posters.mjs`) renders each motif from its real shader, in light and dark, landscape (1600x1000) and portrait (900x1600). It uses the same seed and start time as the live scene, so the poster matches the first live frame. The render page is `/poster`. It exists in the development server only.
+`npm run posters` (`scripts/render-posters.mjs`) renders Dawn, Clouds and Water from their shaders, in light and dark, landscape (1600x1000) and portrait (900x1600). It uses the same seed and start time as the live scene, so the poster matches the first live frame. The render page is `/poster`. It exists in the development server only.
+
+The Meadow artwork is already in `public/posters/`. There is one AVIF and one WebP for each theme and orientation. These are the source backgrounds, so the script preserves them and indexes their filenames. Keep the first ten hexadecimal digits of the file's SHA-256 hash before the extension when replacing one. To regenerate just the share image run `npm run posters -- --og-only`.
 
 The script writes:
 
@@ -145,4 +147,4 @@ The code is under the 0BSD licence (see `LICENSE`).
 
 The licence covers the code only. The text, the CV content, the avatar illustration and the other images are not covered. All rights to them stay with their owners.
 
-The Manrope font is under the SIL Open Font License (`src/assets/fonts/OFL.txt`). The Phosphor icons are under the MIT licence. three.js is under the MIT licence.
+Manrope and Newsreader use the SIL Open Font License (see `src/assets/fonts/`). The Phosphor icons are under the MIT licence. three.js is under the MIT licence.

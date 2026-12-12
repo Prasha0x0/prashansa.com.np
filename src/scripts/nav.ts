@@ -1,5 +1,10 @@
-// Marks the nav item of the section that crosses a line near the top of the viewport.
+// Dock the navigation on scroll and mark the current section.
 export function initNav(): void {
+  const bar = document.querySelector('.topbar');
+  const dock = () => bar?.classList.toggle('is-scrolled', window.scrollY > 32);
+  dock();
+  window.addEventListener('scroll', dock, { passive: true });
+
   const links = new Map<string, HTMLElement>();
   document.querySelectorAll<HTMLElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));
   const sections = [...links.keys()]
@@ -7,10 +12,21 @@ export function initNav(): void {
     .filter((el): el is HTMLElement => !!el);
   if (!sections.length || !('IntersectionObserver' in window)) return;
 
+  const sky = document.getElementById('scene');
+  const visible = new Set<Element>();
+  const watchSky = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    sky?.toggleAttribute('data-covered', !visible.size);
+  });
+  document.querySelectorAll('[data-scene-window]').forEach((el) => watchSky.observe(el));
+
   const active = new Set<string>();
   const update = () => {
-    // The last section in document order that crosses the line wins.
-    const current = sections.filter((s) => active.has(s.id)).pop()?.id;
+    // Keep the first section below the header active.
+    const current = sections.find((s) => active.has(s.id))?.id;
     links.forEach((a, id) => {
       if (id === current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
@@ -25,7 +41,7 @@ export function initNav(): void {
       }
       update();
     },
-    { rootMargin: '-30% 0px -65% 0px' },
+    { rootMargin: '-90px 0px 0px 0px' },
   );
   sections.forEach((s) => io.observe(s));
 }

@@ -3,8 +3,8 @@
   "short_name": "Prashansa",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f6f3ec",
-  "theme_color": "#f6f3ec",
+  "background_color": "#fafaf6",
+  "theme_color": "#fafaf6",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }

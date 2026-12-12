@@ -31,7 +31,7 @@ const easeOut = (t: number) => 1 - (1 - t) ** 4;
 const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 function makeRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): WebGLRenderer {
-  const renderer = new WebGLRenderer({ canvas, context: gl, antialias: false, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({ canvas, context: gl, alpha: !!gl.getContextAttributes()?.alpha, powerPreference: 'low-power' });
   // Shader error checks read the compile status at once, which blocks until the driver is done.
   renderer.debug.checkShaderErrors = import.meta.env.DEV;
   return renderer;
@@ -104,11 +104,12 @@ export async function startScene({
     const h = host.clientHeight;
     if (!w || !h) return;
     // On touch screens the toolbar changes the height only. Ignore that.
-    if (!force && coarse && w === cssW && h !== cssH) return;
+    if (!force && coarse && w === cssW && h !== cssH && motif.id !== 'meadow') return;
     cssW = w;
     cssH = h;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr) * scale);
-    renderer.setSize(w, h, false);
+    // The meadow only draws into a transparent strip at the foot of the painting.
+    renderer.setSize(w, motif.id === 'meadow' ? canvas.clientHeight : h, false);
     measureCalm();
   };
   resize(true);

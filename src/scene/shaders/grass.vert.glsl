@@ -1,56 +1,37 @@
-// Grass blades, instanced. Each blade sways in a wind noise field and bends away from the pointer.
 precision highp float;
-
-in vec3 position;     // x: -1 to 1 across the blade, y: 0 at the root to 1 at the tip
-in vec4 aBase;        // root x, root z, height, width
-in vec4 aParams;      // facing angle, lean, colour mix, phase
-
-uniform mat4 modelViewMatrix;
-uniform mat4 projectionMatrix;
+in vec3 position;
+in vec4 aRoot;   // x, y, height, half-width
+in vec4 aTraits; // lean, colour, phase, flower variety
 uniform float uTime;
-uniform vec3 uPush;   // pointer on the ground: x, z, strength
-
-out float vT;
-out float vDist;
-out float vMix;
-
-float vhash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-
-float vnoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(vhash(i), vhash(i + vec2(1.0, 0.0)), u.x), mix(vhash(i + vec2(0.0, 1.0)), vhash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
+uniform float uAspect;
+uniform vec3 uPush;
+out vec4 vDetail;
 
 void main() {
-  float t = position.y;
-  float h = aBase.z;
-  vec3 side = vec3(cos(aParams.x), 0.0, sin(aParams.x));
-  vec3 p = vec3(aBase.x, 0.0, aBase.y) + side * position.x * aBase.w * (1.0 - t * 0.85) + vec3(0.0, t * h, 0.0);
+  #ifdef BLOSSOM
+    float t = 1.0;
+  #else
+    float t = position.y;
+  #endif
+  // A broad travelling gust with a quicker flutter at each tip.
+  float phase = aRoot.x * 17.0 - uTime * 1.35;
+  float wind = 0.16 * sin(phase + 2.0 * aRoot.y) + 0.09 * sin(phase * 2.2 + aTraits.z * 0.35);
+  float bend = aTraits.x + wind + 0.045 * sin(3.1 * uTime + aTraits.z);
+  vec2 delta = (aRoot.xy - uPush.xy) * vec2(uAspect, 1.0);
+  delta.y += aRoot.z * 0.6;
+  bend += uPush.z * tanh(delta.x * 13.0) * (1.0 - smoothstep(0.0, 0.65, length(delta)));
 
-  // Wind: slow noise plus a gentle gust that travels across the field.
-  float wind = vnoise(aBase.xy * 0.35 + vec2(uTime * 0.35, uTime * 0.12)) - 0.5;
-  float gust = sin(uTime * 0.7 + aBase.x * 0.4 + aBase.y * 0.25 + aParams.w) * 0.5;
-  float bend = aParams.y + wind * 1.2 + gust * 0.35;
-  vec2 off = normalize(vec2(1.0, 0.35)) * bend * 0.35;
-
-  // Bend away from the pointer.
-  vec2 away = aBase.xy - uPush.xy;
-  float pd = length(away);
-  off += pd < 0.8 ? away / max(pd, 1e-3) * (1.0 - pd / 0.8) * uPush.z * 0.6 : vec2(0.0);
-
-  vec2 o = off * t * t * h;
-  p.xz += o;
-  p.y -= dot(o, o) * 0.6;
-
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  vT = t;
-  vDist = -mv.z;
-  vMix = aParams.z;
-  gl_Position = projectionMatrix * mv;
+  vec2 p = vec2(bend * t, 1.0 - 0.32 * bend * bend * t) * t * aRoot.z;
+  #ifdef BLOSSOM
+    vec2 q = position.xy * vec2(1.0, 0.62 + 0.24 * aTraits.y);
+    float angle = aTraits.x * 0.6 - bend * 0.5;
+    float c = cos(angle), s = sin(angle);
+    p += mat2(c,s,-s,c) * q * (0.044 + 0.19 * aRoot.z);
+    vDetail = vec4(position.xy * 2.0, aTraits.w, aTraits.z);
+  #else
+    p.x += position.x * aRoot.w * (1.0 - 0.92 * t);
+    vDetail = vec4(t, aTraits.y, wind, aRoot.z);
+  #endif
+  p.x /= uAspect;
+  gl_Position = vec4(2.0 * (aRoot.xy + p) - 1.0, 0.0, 1.0);
 }

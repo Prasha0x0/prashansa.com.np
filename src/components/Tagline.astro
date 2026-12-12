@@ -29,10 +29,14 @@ const words = tagline.split(' ');
     display: grid;
     align-content: center;
     padding-block: var(--s-800);
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
   }
 
   .tagline__text {
-    max-width: var(--prose);
+    max-width: 840px;
+    margin-inline: auto;
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 3.75rem);
     color: var(--ink);
     text-wrap: balance;
     text-shadow:
@@ -43,18 +47,18 @@ const words = tagline.split(' ');
   /* Word reveal. Only with JS and motion allowed; otherwise the text is full colour.
      The muted state keeps 3:1 contrast or more (large text), so it is softer than 30% opacity. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .tagline__word {
+    :global(html.js:not([data-still])) .tagline__word {
       color: color-mix(in oklch, var(--ink) 55%, var(--paper));
       transition: color var(--t-colour) var(--ease);
     }
 
-    :global(html.js) .tagline__word.is-on {
+    :global(html.js:not([data-still])) .tagline__word.is-on {
       color: var(--ink);
     }
   }
 
   @media (forced-colors: active) {
-    :global(html.js) .tagline__word {
+    :global(html.js:not([data-still])) .tagline__word {
       color: CanvasText;
     }
   }

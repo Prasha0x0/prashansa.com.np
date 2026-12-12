@@ -21,11 +21,13 @@ import { person } from '../data/profile';
   .lost {
     min-height: 100svh;
     display: grid;
-    align-content: center;
-    padding-block: var(--s-900);
+    align-content: start;
+    padding-block: max(110px, 20svh);
+    text-align: center;
   }
 
   .lost__text {
+    margin-inline: auto;
     max-width: var(--prose);
     display: grid;
     gap: var(--s-300);
@@ -37,11 +39,5 @@ import { person } from '../data/profile';
 
   .lost__text a {
     color: var(--ink);
-  }
-
-  @media (orientation: portrait) {
-    .lost {
-      align-content: start;
-    }
   }
 </style>

@@ -1,4 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import { DEFAULT_SCENE, SCENES } from '../scene/registry';
 import Icon from './Icon.astro';
 import { person } from '../data/profile';
 
@@ -9,16 +12,36 @@ interface Props {
 
 const { base = '' } = Astro.props;
 const items = [
+  { id: 'about', label: 'About', wide: true },
   { id: 'work', label: 'Work' },
   { id: 'cv', label: 'CV' },
   { id: 'writing', label: 'Writing', wide: true },
   { id: 'contact', label: 'Contact' },
 ];
+const pickerScenes = SCENES.filter((s) => s.inPicker);
+
+// A tiny preview of each motif: a far and a near shape over the sky.
+const swatches: Record<string, { far: string; near: string }> = {
+  dawn: { far: 'M0 15 L5 11 L9 13 L15 7 L24 14 V24 H0 Z', near: 'M0 19 L7 16 L13 19 L24 17 V24 H0 Z' },
+  meadow: {
+    far: 'M0 16 H24 V24 H0 Z',
+    near: 'M0 24 L1 15 L3 24 L4 13 L6 24 L8 16 L9 24 L11 14 L13 24 L14 15 L16 24 L18 13 L19 24 L21 16 L23 24 L24 15 V24 Z',
+  },
+  clouds: {
+    far: 'M0 15 Q4 11 8 14 Q12 10 17 13 Q21 11 24 13 V24 H0 Z',
+    near: 'M0 19 Q5 15 10 18 Q15 15 19 18 Q22 16 24 18 V24 H0 Z',
+  },
+  water: { far: 'M0 14 H24 V15 H0 Z', near: 'M0 15 H24 V24 H0 Z' },
+};
 ---
 
 <header class="topbar">
   <nav class="topbar__inner" aria-label="Main">
-    <a class="topbar__mark title-3" href={`${base || '/'}#top`}>{person.firstName}</a>
+    <a class="topbar__mark" href={`${base || '/'}#top`} aria-label={person.firstName + ', back to top'}>
+      <Picture src={avatar} alt="" widths={[48, 96]} sizes="44px" formats={['avif', 'webp']}
+        width={44} height={44} loading="eager" class="topbar__avatar" />
+      <span>{person.firstName}</span>
+    </a>
     <ul class="topbar__list" role="list">
       {
         items.map((item) => (
@@ -30,90 +53,204 @@ const items = [
         ))
       }
     </ul>
-    <button class="topbar__theme js-only" type="button" id="theme-toggle" aria-label="Switch to dark theme">
-      <Icon name="moon" class="when-light" />
-      <Icon name="sun" class="when-dark" />
-    </button>
+    <div class="topbar__controls js-only">
+      <button type="button" class="topbar__scene" id="choose-scene" popovertarget="scenes" aria-label="Choose landscape" title="Choose landscape">
+        <Icon name="mountains" /><Icon name="caret" size={18} />
+      </button>
+      <div id="scenes" class="picker" popover="auto" role="group" aria-label="Landscape">
+        {
+          pickerScenes.map((s) => (
+            <button
+              class="picker__button button-sm"
+              type="button"
+              data-scene-choice={s.id}
+              aria-pressed={s.id === DEFAULT_SCENE ? 'true' : 'false'}
+            >
+              <svg class={`picker__swatch picker__swatch--${s.id}`} viewBox="0 0 24 24" aria-hidden="true">
+                <rect class="sw-sky" width="24" height="24" />
+                <path class="sw-far" d={swatches[s.id]?.far} />
+                <path class="sw-near" d={swatches[s.id]?.near} />
+              </svg>
+              {s.label}
+            </button>
+          ))
+        }
+        <button type="button" class="motion button-sm" id="motion">Pause motion</button>
+      </div>
+      <button class="topbar__theme" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <Icon name="moon" class="when-light" />
+        <Icon name="sun" class="when-dark" />
+      </button>
+    </div>
   </nav>
 </header>
 
 <style>
   .topbar {
     position: fixed;
-    inset: var(--s-75) var(--s-75) auto;
+    inset: 0 0 auto;
     z-index: 10;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
+    padding: clamp(12px, 3svh, 36px) 5vw;
+    transition: background-color 280ms, padding-block 280ms var(--ease), box-shadow 280ms;
+  }
+
+  .topbar.is-scrolled, :global(html:not(.js)) .topbar {
+    background: var(--paper);
+    padding-block: 8px;
+    box-shadow: 0 1px var(--border);
   }
 
   .topbar__inner {
-    pointer-events: auto;
+    max-width: 1280px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .topbar__mark, .topbar__list, .topbar__controls, .topbar__controls > button {
     display: flex;
     align-items: center;
-    gap: var(--s-50);
-    padding: var(--s-50);
-    border: 1px solid var(--border);
-    border-radius: var(--r-2xl);
-    /* Near-solid surface, no backdrop blur. */
-    background: color-mix(in oklch, var(--paper) 94%, transparent);
-    max-width: 100%;
   }
 
   .topbar__mark {
-    padding: var(--s-75) var(--s-100);
-    color: var(--ink);
+    justify-self: start;
+    gap: 12px;
+    color: inherit;
+    font: 480 1.875rem/1 var(--display);
+    letter-spacing: -0.04em;
     text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
   }
 
-  .topbar__list {
-    display: flex;
-    align-items: center;
-    gap: 0;
+  .topbar__mark span { padding-top: 5px; }
+  .topbar__mark :global(.topbar__avatar) {
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--card) 75%, transparent);
+    object-fit: cover;
+    transition: transform 400ms var(--ease);
   }
+
+  .topbar__list { gap: clamp(12px, 2.4vw, 40px); }
 
   .topbar__link {
+    position: relative;
     display: block;
-    padding: var(--s-75) var(--s-100);
-    border-radius: var(--r-xl);
-    color: var(--ink);
+    padding: 12px 2px;
+    color: inherit;
     text-decoration: none;
-    white-space: nowrap;
-    transition: background-color var(--t-colour) var(--ease);
+    font-size: 0.9375rem;
   }
 
-  .topbar__link:hover {
-    background: var(--sky);
+  .topbar__link::after {
+    content: '';
+    position: absolute;
+    inset: auto 2px 7px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease);
   }
 
-  .topbar__link[aria-current='true'] {
-    background: var(--sky);
-  }
-
-  .topbar__theme {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-xl);
+  .topbar__link:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  .topbar__controls { justify-self: end; gap: 8px; }
+  .topbar__controls > button {
+    height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 6px;
+    border: none;
+    border-radius: var(--r-full);
+    cursor: pointer;
     background: transparent;
+    transition: background 200ms;
+  }
+
+  .topbar__controls > button:hover, .topbar__scene:has(+ :popover-open) {
+    background: color-mix(in srgb, var(--card) 55%, transparent);
+  }
+
+  .topbar__controls > button :global(svg) { width: 23px; height: 23px; }
+  .topbar__scene :global(svg:last-child) { width: 13px; }
+  .topbar__controls > .topbar__theme { background: color-mix(in srgb, var(--card) 40%, transparent); }
+
+  .picker {
+    position: fixed;
+    inset: 86px max(5vw, calc(50vw - 640px)) auto auto;
+    margin: 0;
+    width: min(320px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 8px 28px #152e3f1a;
+  }
+
+  .picker { display: none; }
+  @supports not selector(:popover-open) {
+    .topbar__controls > .topbar__scene { display: none; }
+  }
+  .picker:popover-open { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .is-scrolled .picker { top: 64px; }
+  .motion {
+    grid-column: 1/-1;
+    background: none;
+    border: none;
+    min-height: 40px;
+    cursor: pointer;
+  }
+
+  .motion:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  .picker__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    min-height: 44px;
+    padding: var(--s-50) var(--s-100) var(--s-50) var(--s-50);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--card);
     color: var(--ink);
     cursor: pointer;
-    transition: background-color var(--t-colour) var(--ease);
+    transition: background-color var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease);
   }
 
-  .topbar__theme:hover {
+  .picker__button:hover {
     background: var(--sky);
   }
 
-  .topbar__theme:active,
-  .topbar__link:active {
+  .picker__button:active {
     transform: translateY(1px);
   }
+
+  .picker__button[aria-pressed='true'] {
+    border-color: var(--link);
+    background: var(--sky);
+  }
+
+  .picker__swatch {
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    /* Nested radius: 12px outer minus 4px gap. */
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+  }
+
+
+  .picker__swatch--dawn .sw-sky { fill: var(--sky-dawn); }
+  .picker__swatch--dawn .sw-far { fill: var(--dawn-far); }
+  .picker__swatch--dawn .sw-near { fill: var(--dawn-near); }
+  .picker__swatch .sw-sky { fill: var(--sky-dawn); }
+  .picker__swatch--meadow .sw-far { fill: light-dark(oklch(86% 0.06 130), oklch(24% 0.04 170)); }
+  .picker__swatch--meadow .sw-near { fill: light-dark(oklch(70% 0.06 155), oklch(16% 0.03 200)); }
+  .picker__swatch--clouds .sw-far { fill: light-dark(oklch(90% 0.03 285), oklch(30% 0.035 265)); }
+  .picker__swatch--clouds .sw-near { fill: light-dark(oklch(98% 0.012 80), oklch(40% 0.035 255)); }
+  .picker__swatch--water .sw-far { fill: light-dark(oklch(84% 0.03 245), oklch(27% 0.035 270)); }
+  .picker__swatch--water .sw-near { fill: light-dark(oklch(76% 0.06 230), oklch(16% 0.03 262)); }
 
   .topbar__theme :global(.when-dark) {
     display: none;
@@ -137,32 +274,28 @@ const items = [
     }
   }
 
-  @media (max-width: 479.98px) {
-    .topbar__wide {
-      display: none;
-    }
 
-    .topbar__mark,
-    .topbar__link {
-      padding-inline: var(--s-75);
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar__mark:hover :global(img) { transform: rotate(-6deg) scale(1.06); }
+    .topbar__theme:hover :global(svg) { transform: rotate(18deg); }
+    .topbar__theme :global(svg) { transition: transform 300ms var(--ease); }
   }
 
-  @media (pointer: coarse) {
-    .topbar__mark,
-    .topbar__link {
-      padding-block: var(--s-100);
-    }
-
-    .topbar__theme {
-      width: 44px;
-      height: 44px;
-    }
+  @media (max-width: 850px) {
+    .topbar__mark span { display: none; }
+    .topbar__controls { gap: 0; }
+    .topbar__scene :global(svg:last-child) { display: none; }
+    .topbar__inner { grid-template-columns: auto 1fr auto; }
+    .topbar__list { justify-content: center; }
+    .topbar { padding-inline: 16px; }
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .topbar__inner {
-      background: var(--paper);
-    }
+  @media (max-width: 520px), (max-height: 480px) {
+    .topbar { padding: 10px 8px; }
+    .topbar__wide { display: none; }
+    .topbar__list { gap: clamp(6px, 3vw, 16px); }
+    .topbar__link { font-size: 0.875rem; }
+    .topbar__mark :global(.topbar__avatar) { width: 36px; height: 36px; }
+    .picker { top: 64px; }
   }
 </style>
