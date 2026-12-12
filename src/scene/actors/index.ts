@@ -1,3 +1,4 @@
+import { PORTRAIT_ART } from '../registry';
 import posters from '../posters.json';
 import { effectiveTheme } from '../../scripts/theme';
 import { percent, type Box, type Joint } from './rig';
@@ -63,7 +64,7 @@ function cut(image: HTMLImageElement, joint: Joint, parent: Box, animations: Ani
 }
 
 export function mountActors(host: HTMLElement, id: keyof typeof poses): () => void {
-  const orientation = matchMedia('(orientation: portrait)');
+  const orientation = matchMedia(PORTRAIT_ART);
   const scheme = matchMedia('(prefers-color-scheme: dark)');
   const layer = document.createElement('div');
   layer.className = 'actors';

@@ -10,7 +10,7 @@ import Swallows from '../components/Swallows.astro';
 import TopBar from '../components/TopBar.astro';
 import { site } from '../data/profile';
 import posters from '../scene/posters.json';
-import { DEFAULT_SCENE, SCENES } from '../scene/registry';
+import { DEFAULT_SCENE, PORTRAIT_ART, SCENES } from '../scene/registry';
 
 interface Props {
   title?: string;
@@ -32,7 +32,7 @@ const ogImage = new URL('/og.png', site.url).href;
 // and preload the AVIF poster for the effective scene, theme and orientation.
 const allScenes = JSON.stringify(SCENES.map((s) => s.id));
 const pickerScenes = JSON.stringify(SCENES.filter((s) => s.inPicker).map((s) => s.id));
-const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMedia(x).matches};r.classList.add('js');try{t=localStorage.getItem('theme');s=localStorage.getItem('scene');if(localStorage.getItem('still')==='true')r.setAttribute('data-still','')}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);try{q=new URLSearchParams(location.search).get('scene')}catch(e){}var a=${allScenes},p=${pickerScenes},c=a.indexOf(q)>-1?q:p.indexOf(s)>-1?s:'${DEFAULT_SCENE}';r.setAttribute('data-scene',c);var P=${JSON.stringify(posters)}[c];if(P){var k=t==='dark'||(t!=='light'&&m('(prefers-color-scheme: dark)'))?'dark':'light',l=d.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');l.href=P[k][m('(orientation: portrait)')?'portrait':'landscape'];d.head.appendChild(l)}})(document.documentElement,document)`;
+const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMedia(x).matches};r.classList.add('js');try{t=localStorage.getItem('theme');s=localStorage.getItem('scene');if(localStorage.getItem('still')==='true')r.setAttribute('data-still','')}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);try{q=new URLSearchParams(location.search).get('scene')}catch(e){}var a=${allScenes},p=${pickerScenes},c=a.indexOf(q)>-1?q:p.indexOf(s)>-1?s:'${DEFAULT_SCENE}';r.setAttribute('data-scene',c);var P=${JSON.stringify(posters)}[c];if(P){var k=t==='dark'||(t!=='light'&&m('(prefers-color-scheme: dark)'))?'dark':'light',l=d.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');l.href=P[k][m('${PORTRAIT_ART}')?'portrait':'landscape'];d.head.appendChild(l)}})(document.documentElement,document)`;
 ---
 
 <!doctype html>
@@ -49,11 +49,11 @@ const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMe
     {/* Paper colours. theme.ts sets both to one value while the theme is overridden. */}
     <meta name="theme-color" content="#fafaf6" media="(prefers-color-scheme: light)" data-light="#fafaf6" data-dark="#151c24" />
     <meta name="theme-color" content="#151c24" media="(prefers-color-scheme: dark)" data-light="#fafaf6" data-dark="#151c24" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Prashansa Tuladhar" />
+    <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -74,7 +74,9 @@ const headScript = `(function(r,d){var t,s,q,m=function(x){return window.matchMe
   </head>
   <body>
     <a class="skip-link button-sm" href="#main">Skip to content</a>
-    <div class="scene" id="scene" aria-hidden="true"><Swallows /></div>
+    <div class="scene-frame" aria-hidden="true">
+      <div class="scene" id="scene"><Swallows /></div>
+    </div>
     <TopBar base={navBase} />
     <slot />
     <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>

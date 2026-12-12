@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.b{fill:#d2e7f7}.p{stroke:#1b2232}@media (prefers-color-scheme:dark){.b{fill:#232d45}.p{stroke:#dfe3ea}}</style><rect class="b" width="32" height="32" rx="8"/><path class="p" d="M12 24V8h5.5a5 5 0 0 1 0 10H12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 114 114" role="img" aria-labelledby="title">
+  <title id="title">Prashansa’s Portfolio</title>
+  <defs>
+    <linearGradient id="forest" x2="1" y2=".7">
+      <stop stop-color="#e6f6c5"/>
+      <stop offset=".52" stop-color="#78ac8b"/>
+      <stop offset="1" stop-color="#254854"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".9" y2=".3">
+      <stop stop-color="#f7f6df"/>
+      <stop offset="1" stop-color="#93a8b6"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="16" width="114" height="114" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#forest)" d="M16 0h114v114H16z"/>
+    <path fill="#d5eee0" d="M16 34Q71 47 93 114H16Z"/>
+    <path fill="#fffce5" d="m16 0 25 39L29 0M20 43l22 71H31Z"/>
+    <path fill="#234053" d="M20 29Q68 18 118 41L47 55Q23 60 11 56Z"/>
+    <g stroke="#273e50" stroke-width="2.1" stroke-linejoin="round">
+      <path fill="#8499ab" d="M53 28q-6 26-4 86h85Q111 85 106 42Z"/>
+      <path fill="#e5b79f" d="M61 69q15 10 10 23l15-3-5-36Z"/>
+      <path fill="#f4d7b9" d="M51 33q-6 5-2 19l-7 9 5 5 2 5 6 7q6 2 19-14c9-2 12-16 6-18Z"/>
+      <path fill="url(#silver)" d="M42 26q-9 20 4 31l-3-13q2 8 10 11l-3-16q4 7 11 10 3 16-1 39-2 15 8 14-5-4 0-29l2-18q6 0 12-9l9 9q-2-21-15-24Z"/>
+      <path fill="#2b4959" d="M52 114q15-27 34-27 22 0 29 27Z"/>
+
+      <path fill="url(#silver)" d="M83 41q-11 50 12 54l-10-18q10 17 26 26l6 15h14Q112 88 105 41Z"/>
+    </g>
+    <path fill="#a9bdc8" d="M50 114q9-23 27-30L64 101l16-8-14 21Z"/>
+    <path fill="#61788e" d="M96 47q4 26 15 45-15-15-21-46M106 60q8 24 19 46l-12-13Z"/>
+    <path fill="#1b3442" d="M49 50q7-7 12-1l-3-.4q2 5-1 7-4-1-4-6Z"/>
+    <path fill="#64cdb9" d="M55 51q2 4 3 0-1 7-3 0"/>
+    <circle fill="white" cx="56" cy="49.5" r="1"/>
+    <path fill="none" stroke="#835745" stroke-width="1.4" d="M48 69h5"/>
+    <path fill="#243e4e" d="M88 41 82 59l4 2 4-12 4 28 4-3-6-32Z"/>
+    <path fill="url(#silver)" stroke="#243e4e" stroke-width="2.2" d="M36 32Q47-3 81 2q29 4 32 35l22 7v10L12 30Z"/>
+    <path fill="#224552" d="M37 32l4-8q18 0 44 9l27-2 2 10Z"/>
+    <path fill="#fdf9da" d="M16 27q48 4 66 12L13 31ZM58 9Q66 3 78 4L64 9Zm19 11-5-7q6 0 10 8ZM107 41l16 3 4 4-18-3Z"/>
+    <path fill="#175052" d="M100 31q-13-5-6-12l6 9q7-11 13-3-4 7-9 8l5 6-9-2q-11 12-17 0l10-4Z"/>
+    <g fill="#75b795" stroke="#244c4d" stroke-width="1.7">
+      <circle cx="100" cy="28" r="5.3"/>
+      <circle cx="94" cy="34" r="5"/>
+      <circle cx="106" cy="35" r="5.5"/>
+    </g>
+    <path fill="#edf6bb" d="m91 33 3-3 2 4Zm6-6 4-2v4Zm6 7 3-3 2 4Z"/>
+  </g>
+</svg>

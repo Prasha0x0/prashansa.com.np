@@ -15,7 +15,7 @@ void main() {
   #endif
   // A broad travelling gust with a quicker flutter at each tip.
   float phase = aRoot.x * 17.0 - uTime * 1.35;
-  float wind = 0.16 * sin(phase + 2.0 * aRoot.y) + 0.09 * sin(phase * 2.2 + aTraits.z * 0.35);
+  float wind = 0.13 * sin(phase + 2.0 * aRoot.y) + 0.064 * sin(phase * 2.2 + aTraits.z * 0.35);
   float bend = aTraits.x + wind + 0.045 * sin(3.1 * uTime + aTraits.z);
   vec2 delta = (aRoot.xy - uPush.xy) * vec2(uAspect, 1.0);
   delta.y += aRoot.z * 0.6;
@@ -26,7 +26,7 @@ void main() {
     vec2 q = position.xy * vec2(1.0, 0.62 + 0.24 * aTraits.y);
     float angle = aTraits.x * 0.6 - bend * 0.5;
     float c = cos(angle), s = sin(angle);
-    p += mat2(c,s,-s,c) * q * (0.044 + 0.19 * aRoot.z);
+    p += mat2(c,s,-s,c) * q * (0.031 + 0.155 * aRoot.z);
     vDetail = vec4(position.xy * 2.0, aTraits.w, aTraits.z);
   #else
     p.x += position.x * aRoot.w * (1.0 - 0.92 * t);

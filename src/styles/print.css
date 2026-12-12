@@ -36,7 +36,7 @@
     text-shadow: none !important;
   }
 
-  .scene,
+  .scene-frame,
   .topbar,
   .skip-link,
   .hero,
@@ -106,12 +106,6 @@
   .heading-6 {
     font-size: 10pt !important;
     line-height: 1.35 !important;
-  }
-
-  .chip {
-    background: none !important;
-    padding: 0 !important;
-    font-weight: inherit !important;
   }
 
   /* RoboLab: no gallery. The title, the summary, the facts and the URL. */

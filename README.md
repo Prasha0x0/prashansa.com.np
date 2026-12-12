@@ -46,9 +46,13 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 
 ### Character motion
 
-The small articulated parts in `src/scene/actors/` use the same AVIF that the browser has loaded for the background. Their outlines and pivots are in source pixels, 1672 × 941 in landscape and 840 × 1493 in portrait. If a painting changes, check its joints in both colours. The boat carries the dog and traveler, and each duck has its own neck motion. Other scenes use small gestures with pauses between them.
+The small articulated parts in `src/scene/actors/` use the same AVIF that the browser has loaded for the background. Their outlines and pivots are in source pixels, 1672 × 941 in landscape and 840 × 1493 in portrait. The tall composition also covers nearly square windows. The crop applies to the entire scene so joints, lamps and water remain aligned. If a painting changes, check its joints in both colours. The boat carries the dog and traveler, and each duck has its own neck motion. Other scenes use small gestures with pauses between them.
 
 The browser draws each part once, then animates rotation and translation with the Web Animations API. These gestures can play without WebGL. They respect the pause control, reduced motion, Save-Data and the memory threshold, and stop when the scene is covered or the tab is hidden. No separate character images or videos are downloaded.
+
+## Site icons
+
+The tab icon is a simplified vector drawing of the profile picture in `public/favicon.svg`. Run `npm run posters` to regenerate the Apple touch icon from that SVG.
 
 ## Posters
 

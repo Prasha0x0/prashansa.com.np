@@ -10,8 +10,13 @@ void main() {
   float r = length(vDetail.xy);
   float a = atan(vDetail.y, vDetail.x) + vDetail.w;
   float type = vDetail.z;
-  float petal = 0.75 + 0.23 * cos(a * (type < 0.45 ? 10.0 : 5.0));
+  // Slightly uneven lengths, open at different angles to the sun.
+  float petals = type < 0.45 ? 9.0 : 5.0;
+  float edge = cos(petals * a + 0.4 * sin(3.0 * a));
+  float petal = 0.74 + 0.16 * edge + 0.07 * sin(3.0 * a + vDetail.w);
   vec3 col = type < 0.45 ? uFlowerA : type < 0.68 ? uFlowerB : uFlowerC;
   col = mix(uFlowerCore, col, smoothstep(0.19, 0.32, r));
-  outColor = vec4(col, 0.94 * (1.0 - smoothstep(petal - 0.14, petal, r)));
+  col *= 0.93 + 0.065 * vDetail.y + 0.05 * edge * r;
+  float feather = max(0.09, fwidth(r));
+  outColor = vec4(col, 0.83 * (1.0 - smoothstep(petal - feather, petal + feather, r)));
 }

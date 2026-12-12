@@ -90,7 +90,7 @@ export function createMotif(): Motif {
   const populate = (small: boolean) => {
     const random = mulberry32(seed);
     const count = small ? 420 : 1300;
-    const blooms = small ? 15 : 44;
+    const blooms = small ? 9 : 24;
     const roots = new Float32Array(count * 4);
     const traits = new Float32Array(count * 4);
     for (let i = 0; i < count; i++) {
@@ -112,7 +112,7 @@ export function createMotif(): Motif {
       geometry.setAttribute('aTraits', new InstancedBufferAttribute(traits, 4));
       geometry.instanceCount = geometry === grass.geometry ? count : blooms;
     }
-    const particles = new Float32Array((small ? 14 : 36) * 4);
+    const particles = new Float32Array((small ? 9 : 21) * 4);
     for (let i = 0; i < particles.length; i++) particles[i] = random();
     motes.geometry.setAttribute('aParticle', new InstancedBufferAttribute(particles, 4));
     motes.geometry.instanceCount = particles.length / 4;

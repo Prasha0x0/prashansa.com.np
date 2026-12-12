@@ -1,145 +1,83 @@
 <div class="swallows" aria-hidden="true">
-  {[0, 1, 2].map(() => (
-    <svg viewBox="0 0 48 32" fill="currentColor">
-      <path d="M4 12 Q16 16 28 14 Q33 11 37 14 L44 15 L36 17 Q33 20 24 18 Q15 17 4 21 L13 16Z" />
-      <path class="wing" d="M22 16 Q21 11 9 2 Q24 4 31 16Z" />
-      <path class="wing" d="M21 16 Q22 23 12 31 Q28 26 31 16Z" />
+  {[0, 1].map(() => (
+    <svg viewBox="0 0 52 36" fill="currentColor">
+      <path class="wing far" d="M23 18Q22 11 8 2Q24 5 32 18Z" />
+      <path d="M1 11Q14 17 27 16Q34 12 39 16L48 18L39 19Q33 23 22 20Q13 19 2 25L13 18Z"/>
+      <path class="wing near" d="M23 18Q21 27 7 35Q24 32 32 18Z" />
     </svg>
   ))}
 </div>
 
-<div class="butterfly" aria-hidden="true">
-  <svg viewBox="0 0 40 32" fill="#ef8c22" stroke="#542f22">
-    <path d="M20 16C9 1 1 1 2 9S8 19 11 19C4 28 15 33 20 21Z" />
-    <path d="M20 16C31 1 39 1 38 9S32 19 29 19C36 28 25 33 20 21Z" />
-    <path d="M20 26V13L16 9M20 14L24 9" fill="none" stroke-width="1.6" />
-    <path d="M5 8L14 14M35 8L26 14" stroke="#fff4b9" stroke-width="2" />
-  </svg>
-</div>
-<div class="meteor" aria-hidden="true"></div>
-
 <style>
-  .swallows { color: #294961; }
-  :global([data-scene='dawn']) .swallows { color: #693b42; }
-  :global([data-scene='clouds']) .swallows { color: #315884; }
+  /* The birds bank towards the valley and disappear into the haze before looping. */
+  .swallows {
+    position: absolute;
+    inset: 0;
+    color: #294961;
+  }
+  :global([data-scene='dawn']) .swallows { scale: -1 1; color: #673e46; }
+  :global([data-scene='water']) .swallows,
   :global([data-theme='dark']) .swallows { display: none; }
+  :global([data-scene='clouds']) .swallows {
+    scale: -1 1;
+    color: #34577c;
+  }
+  :global([data-scene='clouds']) svg + svg { display: none; }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) .swallows { display: none; }
   }
-  .swallows svg {
+
+  svg {
     position: absolute;
-    opacity: 0.8;
-    width: clamp(20px, 2.25vw, 42px);
+    width: clamp(20px, 2.15vw, 38px);
     left: 18%;
-    top: 36%;
-    rotate: -12deg;
+    top: 37%;
+    opacity: 0.76;
+    rotate: -10deg;
   }
-  .swallows svg:nth-child(2) {
-    top: 39%;
-    left: 21%;
-    width: clamp(14px, 1.6vw, 30px);
-    rotate: 6deg;
-    animation-delay: -3s;
+  svg + svg {
+    left: 14%;
+    top: 40%;
+    width: clamp(16px, 1.7vw, 31px);
   }
-  .swallows svg:last-child {
-    left: auto;
-    right: 21%;
-    top: 42%;
-    width: clamp(15px, 1.55vw, 26px);
-    scale: -1 1;
-    animation-delay: -8s;
+  @media (max-aspect-ratio: 7/6) {
+    svg { top: 64%; }
+    svg + svg { top: 67%; }
   }
-  @media (orientation: landscape) {
-    :global([data-scene='dawn']) svg { top: 42%; }
-    :global([data-scene='dawn']) svg:nth-child(2) { top: 45%; }
-    :global([data-scene='clouds']) svg { top: 46%; }
-    :global([data-scene='clouds']) svg:nth-child(2) { top: 43%; }
+  @media (max-width: 990px) and (aspect-ratio > 7/6),
+         (max-aspect-ratio: 7/6) and (max-height: 760px) {
+    .swallows { display: none; }
   }
-  @media (orientation: portrait) {
-    .swallows svg { top: 65%; left: 17%; }
-    .swallows svg:nth-child(2) { top: 63%; left: 24%; }
-    .swallows svg:last-child { top: 65%; right: 16%; }
-  }
-  @media (orientation: landscape) and (max-width: 990px), (max-height: 760px) and (orientation: portrait) {
-    svg { display: none; }
-  }
+
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not([data-still])) .swallows svg {
-      animation-name: glide;
-      animation-duration: 14s;
-      animation-iteration-count: infinite;
-      animation-direction: alternate;
+    :global(html.js:not([data-still])) svg {
+      animation: fly 24s linear -4s infinite;
+      rotate: none;
+    }
+    :global(html.js:not([data-still])) svg + svg {
+      animation-delay: -3.7s;
+      animation-duration: 24.6s;
     }
     :global(html.js:not([data-still])) .wing {
-      transform-origin: 26px 16px;
-      animation: beat 5s ease-in-out infinite;
+      transform-origin: 27px 18px;
+      animation: beat 3.3s ease-in-out infinite;
     }
-    :global(html.js:not([data-still])) svg:nth-child(2) .wing { animation-delay: -1.6s; }
-    :global(html.js:not([data-still])) svg:last-child .wing { animation-delay: -3.1s; }
+    :global(html.js:not([data-still])) .far { animation-delay: -45ms; }
+    :global(html.js:not([data-still])) svg + svg .wing { animation-duration: 4.1s; }
+    :global(#scene[data-covered]) :is(svg, .wing) { animation-play-state: paused; }
   }
-  :global(#scene[data-covered]) svg, :global(#scene[data-covered]) .wing {
-    animation-play-state: paused !important;
-  }
-  .butterfly, .meteor { display: none; position: absolute; }
-  .butterfly {
-    width: clamp(14px, 1.5vw, 25px);
-    bottom: 14%;
-    left: 16%;
-  }
-  .meteor {
-    top: 13%;
-    right: 4%;
-    width: 7vw;
-    height: 1px;
-    background: linear-gradient(90deg, #fff, transparent);
-    transform: rotate(-31deg);
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js[data-scene='meadow']:not([data-still])) .butterfly {
-      display: block;
-      animation: wander 13s ease-in-out infinite;
-    }
-    .butterfly svg { animation: flutter 340ms alternate infinite ease-in-out; }
-    :global(html.js[data-theme='dark']:not([data-still])) .meteor {
-      display: block;
-      animation: streak 24s linear infinite 3s;
-    }
-    :global(html[data-theme='dark']) .butterfly { visibility: hidden; }
-    @media (prefers-color-scheme: dark) {
-      :global(html.js:not([data-theme='light'], [data-still])) .meteor {
-        display: block;
-        animation: streak 24s linear infinite 3s;
-      }
-      :global(html:not([data-theme='light'])) .butterfly { visibility: hidden; }
-    }
-  }
-  :global(#scene[data-covered]) .butterfly, :global(#scene[data-covered]) .meteor {
-    animation-play-state: paused !important;
-  }
-  @keyframes wander {
-    0%, 100% { transform: translate(0, 0) rotate(-24deg); }
-    21% { transform: translate(5vw, -5vh) rotate(20deg); }
-    36% { transform: translate(8vw, -3vh) rotate(33deg); }
-    64% { transform: translate(3vw, -9vh) rotate(-26deg); }
-    87% { transform: translate(-3vw, -2vh) rotate(19deg); }
-  }
-  @keyframes flutter {
-    from { transform: scaleX(1) rotate(14deg); }
-    to { transform: scaleX(0.24) rotate(-8deg); }
-  }
-  @keyframes streak {
-    0% { transform: rotate(-31deg) translateX(0); opacity: 0; }
-    1.3% { opacity: 0.85; }
-    4%, 100% { transform: rotate(-31deg) translateX(-13vw); opacity: 0; }
+
+  @keyframes fly {
+    0%  { transform: translate(-25vw, 5svh) rotate(-14deg); opacity: 0; }
+    9%  { transform: translate(-10vw, 0) rotate(-9deg); opacity: 0.76; }
+    17% { transform: translate(0, -1.5svh) rotate(3deg) scale(0.92); }
+    27% { transform: translate(7vw, 1svh) rotate(18deg) scale(0.72); opacity: 0.66; }
+    39% { transform: translate(12vw, 4svh) rotate(6deg) scale(0.41); opacity: 0.42; }
+    50%, 100% { transform: translate(15vw, 4.4svh) scale(0.12); opacity: 0; }
   }
   @keyframes beat {
-    0%, 12%, 24%, 100% { transform: scaleY(1); }
-    6%, 18% { transform: scaleY(0.22); }
-  }
-  @keyframes glide {
-    0% { transform: translate(-2vw, 1vh) rotate(-5deg); }
-    55% { transform: translate(2vw, -1.6vh) rotate(9deg); }
-    100% { transform: translate(5vw, 0) rotate(0); }
+    0%, 9%, 18%, 74%, 84%, 100% { transform: scaleY(1); }
+    4%, 13%, 79% { transform: scaleY(0.13); }
+    26%, 64% { transform: scaleY(0.86); }
   }
 </style>

@@ -4,20 +4,23 @@ import { breath, glance, type Joint } from './rig';
 function duck(x: number, y: number, index: number, small: boolean): Joint {
   const w = small ? 20 : 26;
   const h = small ? 9 : 13;
+  const lift = (small ? 0.9 : 1.35) * (index === 1 ? 0.76 : 1);
   return {
-    name: 'duck-' + index, seconds: 5.7, phase: index * 0.19, pivot: [x, y],
-    poses: [[0,0], [0.23,2,1,-1.6], [0.49,-1,2,0.4], [0.8,1,-0.4,-0.8], [1,0]],
+    name: 'duck-' + index, seconds: 5.4 + index * 0.38, phase: index * 0.19, pivot: [x, y],
+    poses: [[0,0], [0.23,1.4,0.75,-lift], [0.49,-0.8,1.5,0.32], [0.8,0.6,-0.25,-lift*0.56], [1,0]],
     outline: [x-w,y-4, x+3,y-6, x+5,y-h-4, x+w,y-h-4, x+w,y-3, x+6,y+6, x-w+6,y+5],
     children: [{
       name: 'neck', seconds: 8 + index * 1.9, phase: index * 0.33,
-      pivot: [x+6,y], poses: glance(index === 1 ? -10 : 13),
+      pivot: [x+6,y], poses: index === 1
+        ? [[0,0], [0.43,0], [0.5,12], [0.55,8], [0.64,-3], [0.74,0], [1,0]]
+        : glance(index === 0 ? 10 : -8),
       outline: [x+2,y, x+3,y-h, x+9,y-h-4, x+w,y-h+1, x+w,y-4, x+12,y-1],
     }],
   };
 }
 
 export function rig(p: boolean, night: boolean): Joint[] {
-  const lift = p ? 1.6 : 2.4;
+  const lift = p ? 1.3 : 1.85;
   return [
     {
       name: 'boat', seconds: 9.2, margin: 6,

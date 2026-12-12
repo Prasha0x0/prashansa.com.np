@@ -21,8 +21,8 @@ export const breath = (lift: number): Pose[] => [
 ];
 
 export const glance = (angle: number): Pose[] => [
-  [0, 0], [0.09, angle], [0.18, angle * 0.87], [0.29, 0], [0.63, 0],
-  [0.7, -angle * 0.48], [0.84, 0], [1, 0],
+  [0, 0], [0.065, angle], [0.105, angle * 0.91], [0.22, angle * 0.91],
+  [0.30, 0], [0.67, 0], [0.735, -angle * 0.34], [0.81, 0], [1, 0],
 ];
 
 export const wag = (angle: number): Pose[] => [

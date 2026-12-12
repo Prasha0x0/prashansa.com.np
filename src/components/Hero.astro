@@ -66,10 +66,9 @@ import { links, person, social } from '../data/profile';
     text-wrap: balance;
   }
 
-  :global(html.js) .clock {
+  :global(html.js) .clock[hidden] {
     display: inline-block;
-    min-width: 5em;
-    text-align: left;
+    width: 4.6em;
   }
 
   .hero__meta {
@@ -177,9 +176,16 @@ import { links, person, social } from '../data/profile';
     }
 
     .hero__actions, .hero__social { display: inline-flex; vertical-align: middle; }
-    .hero__actions { margin: 8px 6px 0; }
+    .hero__actions { margin: 8px 12px 0 0; }
     .hero__meta { font-size: 0.875rem; }
     .hero { padding-top: 68px; }
+  }
+
+  @media (min-aspect-ratio: 2/1) and (min-height: 576px) {
+    .hero { padding-top: max(84px, 13svh); }
+    .hero__role { font-size: clamp(1rem, 2.45svh, 1.35rem); }
+    .hero__actions { margin-top: 2.3svh; }
+    .hero__social { margin-top: 4px; }
   }
 
   @media (orientation: landscape) and (max-height: 375px) {

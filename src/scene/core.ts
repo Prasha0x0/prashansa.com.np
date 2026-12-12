@@ -63,7 +63,13 @@ export async function startScene({
   const maxDpr = motif.maxDpr ?? 1.5;
   let cssW = 0;
   let cssH = 0;
+  let left = 0;
+  let top = 0;
   const resize = (force = false) => {
+    // Keep pointer and tap coordinates in painted space, including cropped margins.
+    const rect = host.getBoundingClientRect();
+    left = rect.left;
+    top = rect.top;
     const w = host.clientWidth;
     const h = host.clientHeight;
     if (!w || !h) return;
@@ -77,6 +83,7 @@ export async function startScene({
   resize(true);
   const ro = new ResizeObserver(() => resize());
   ro.observe(host);
+  if (host.parentElement) ro.observe(host.parentElement);
 
   let t = startTime;
 
@@ -87,12 +94,12 @@ export async function startScene({
   const taps: Tap[] = [];
   const onPointerMove = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    target.x = (e.clientX / cssW) * 2 - 1;
-    target.y = (e.clientY / cssH) * 2 - 1;
+    target.x = ((e.clientX - left) / cssW) * 2 - 1;
+    target.y = ((e.clientY - top) / cssH) * 2 - 1;
   };
   const onPointerDown = (e: PointerEvent) => {
     if (!cssW || !cssH) return;
-    taps.push({ x: e.clientX / cssW, y: 1 - e.clientY / cssH, t });
+    taps.push({ x: (e.clientX - left) / cssW, y: 1 - (e.clientY - top) / cssH, t });
     if (taps.length > MAX_TAPS) taps.shift();
   };
   window.addEventListener('pointermove', onPointerMove, { passive: true });

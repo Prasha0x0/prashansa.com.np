@@ -19,3 +19,5 @@ export const SCENES: SceneInfo[] = [
 ];
 
 export const DEFAULT_SCENE = 'meadow';
+// The tall compositions have room to crop sky on nearly square tablets.
+export const PORTRAIT_ART = '(max-aspect-ratio: 7/6)';

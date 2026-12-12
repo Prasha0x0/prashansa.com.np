@@ -6,7 +6,7 @@ import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { SCENES } from '../src/scene/registry.ts';
+import { PORTRAIT_ART, SCENES } from '../src/scene/registry.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const POSTERS_DIR = new URL('../public/posters/', import.meta.url);
@@ -119,8 +119,8 @@ function posterCss(urls) {
       `${s} .scene {\n    ${image(t.light.landscape)}\n}`,
       `${s}[data-theme='dark'] .scene {\n    ${image(t.dark.landscape)}\n}`,
       `@media (prefers-color-scheme: dark) {\n  ${s}:not([data-theme='light']) .scene {\n    ${image(t.dark.landscape)}\n  }\n}`,
-      `@media (orientation: portrait) {\n  ${s} .scene {\n    ${image(t.light.portrait)}\n  }\n\n  ${s}[data-theme='dark'] .scene {\n    ${image(t.dark.portrait)}\n  }\n}`,
-      `@media (orientation: portrait) and (prefers-color-scheme: dark) {\n  ${s}:not([data-theme='light']) .scene {\n    ${image(t.dark.portrait)}\n  }\n}`,
+      `@media ${PORTRAIT_ART} {\n  ${s} .scene {\n    ${image(t.light.portrait)}\n  }\n\n  ${s}[data-theme='dark'] .scene {\n    ${image(t.dark.portrait)}\n  }\n}`,
+      `@media ${PORTRAIT_ART} and (prefers-color-scheme: dark) {\n  ${s}:not([data-theme='light']) .scene {\n    ${image(t.dark.portrait)}\n  }\n}`,
       '',
     );
   }
@@ -145,15 +145,11 @@ async function renderOg(browser, base) {
   log('public/og.png written');
 }
 
-async function renderIcon(browser) {
-  // The favicon design (public/favicon.svg) in its light colours, square, for iOS.
-  const page = await browser.newPage({ viewport: { width: 180, height: 180 } });
-  await page.setContent(
-    `<html><body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="180" height="180"><rect fill="#d2e7f7" width="32" height="32"/><path stroke="#1b2232" d="M12 24V8h5.5a5 5 0 0 1 0 10H12" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></body></html>`,
-  );
-  const png = await page.screenshot({ type: 'png' });
-  await writeFile(ICON_FILE, await sharp(png).png({ palette: true, effort: 10 }).toBuffer());
-  await page.close();
+async function renderIcon() {
+  const svg = await readFile(new URL('../public/favicon.svg', import.meta.url));
+  const png = await sharp(svg, { density: 288 }).resize(180, 180)
+    .flatten({ background: '#254854' }).png({ compressionLevel: 9 }).toBuffer();
+  await writeFile(ICON_FILE, png);
   log('public/apple-touch-icon.png written');
 }
 
@@ -164,7 +160,7 @@ if (!process.argv.includes('--index-only')) {
   let browser;
   try {
     browser = await chromium.launch();
-    if (!ogOnly) await renderIcon(browser);
+    if (!ogOnly) await renderIcon();
     await renderOg(browser, server.base);
   } finally {
     await browser?.close();

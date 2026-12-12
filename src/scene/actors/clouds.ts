@@ -9,6 +9,15 @@ const breeze = (angle: number): Pose[] => [
 export function rig(p: boolean): Joint[] {
   return [
     {
+      name: 'balloon', seconds: 26, phase: 0.08, margin: 6,
+      pivot: p ? [53,1020] : [176,362],
+      // The basket hangs below the envelope. Keep the drift inside the clear sky.
+      outline: p
+        ? [33,1019, 37,1008, 48,1002, 60,1002, 70,1009, 72,1022, 59,1043, 58,1057, 48,1057, 47,1044]
+        : [124,360, 132,333, 154,316, 178,312, 207,320, 225,342, 230,368, 215,396, 191,420, 190,454, 165,454, 163,424, 134,391],
+      poses: [[0,0], [0.29,0.82,1,p ? -3 : -5], [0.62,-0.45,2,-1], [0.84,-0.75,-1,2], [1,0]],
+    },
+    {
       name: 'hem', seconds: 6.7, poses: breeze(2.4), margin: 5,
       pivot: p ? [673,1279] : [1358,690],
       outline: p
@@ -22,7 +31,7 @@ export function rig(p: boolean): Joint[] {
         ? [654,1269, 660,1238, 664,1234, 654,1217, 661,1211, 673,1210, 681,1218, 682,1231, 687,1267, 679,1270]
         : [1308,664, 1322,605, 1334,598, 1312,564, 1316,556, 1344,549, 1361,557, 1374,578, 1359,591, 1378,666, 1356,671],
       children: [{
-        name: 'ribbon', seconds: 6.7, poses: breeze(3.8), phase: 0.05, margin: 6,
+        name: 'ribbon', seconds: 6.7, poses: breeze(3.1), phase: 0.05, margin: 6,
         pivot: p ? [682,1225] : [1367,580],
         outline: p
           ? [679,1221, 694,1225, 714,1219, 722,1223, 716,1241, 695,1236, 680,1229]

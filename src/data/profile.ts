@@ -62,7 +62,7 @@ export interface Post {
 
 export const site = {
   url: 'https://prashansa.com.np',
-  title: 'Prashansa Tuladhar · Python, AI and ML',
+  title: 'Prashansa’s Portfolio',
   description:
     "I'm Prashansa Tuladhar, a Python, AI and ML practitioner in Kathmandu. Here are my computer vision and reinforcement learning projects, my CV, my writing and my email.",
   repo: 'https://github.com/Prasha0x0/prashansa.com.np',
@@ -99,11 +99,11 @@ export const social: (Link & { icon: 'github' | 'linkedin' | 'medium' })[] = [
   { label: 'Medium', url: links.medium, icon: 'medium' },
 ];
 
-/** The intro paragraph. Words in `chips` are shown as small inline chips. */
-export const about = {
-  text: "I studied electrical, electronics and communication engineering at Kathmandu Engineering College from 2022 to 2026. Most of my projects are in computer vision and autonomous navigation. On my own, I built a small Raspberry Pi car that steers by camera. With a team, I worked on a lane detector for shadowed and dark roads that needs no GPU and no training. In another team project, we built a simulated robot that learns with a DQN to get past moving enemies. I use Python for all of it, with OpenCV and PyTorch. Lately I have been learning quantum computing with Qiskit. When I'm away from code, I read and write literature.",
-  chips: ['Python', 'OpenCV', 'PyTorch', 'Qiskit'],
-};
+export const about = [
+  "I studied electrical, electronics and communication engineering at Kathmandu Engineering College from 2022 to 2026. Most of my projects are in computer vision and autonomous navigation.",
+  "On my own, I built a small Raspberry Pi car that steers by camera. With a team, I worked on a lane detector for shadowed and dark roads that needs no GPU and no training. In another team project, we built a simulated robot that learns with a DQN to get past moving enemies.",
+  "I use Python for all of it, with OpenCV and PyTorch. Lately I have been learning quantum computing with Qiskit. When I'm away from code, I read and write literature.",
+];
 
 export const projects: Project[] = [
   {

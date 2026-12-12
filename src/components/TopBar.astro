@@ -15,7 +15,7 @@ const items = [
   { id: 'about', label: 'About', wide: true },
   { id: 'work', label: 'Work' },
   { id: 'cv', label: 'CV' },
-  { id: 'writing', label: 'Writing', wide: true },
+  { id: 'writing', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
 ];
 const pickerScenes = SCENES.filter((s) => s.inPicker);
@@ -145,9 +145,12 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
 
   .topbar__link:is(:hover, [aria-current])::after { transform: scaleX(1); }
   .topbar__controls { justify-self: end; gap: 8px; }
-  :global([data-scene='water']) .topbar:not(.is-scrolled) .topbar__controls {
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    border-radius: var(--r-full);
+  @media (aspect-ratio > 7/6) {
+    :global([data-scene='water']) .topbar:not(.is-scrolled) .topbar__controls,
+    :global([data-scene='clouds']) .topbar:not(.is-scrolled) .topbar__controls {
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      border-radius: var(--r-full);
+    }
   }
   .topbar__controls > button {
     height: 44px;
@@ -215,6 +218,11 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
     transition: background-color var(--t-colour) var(--ease), border-color var(--t-colour) var(--ease);
   }
 
+  @media (max-height: 385px) and (orientation: landscape) {
+    .picker { width: min(520px, calc(100vw - 32px)); }
+    .picker:popover-open { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
   .picker__button:hover {
     background: var(--sky);
   }
@@ -258,7 +266,7 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
 
 
   @media (prefers-reduced-motion: no-preference) {
-    .topbar__mark:hover :global(img) { transform: rotate(-6deg) scale(1.06); }
+    .topbar__mark:hover :global(img) { transform: scale(1.05); }
     .topbar__theme:hover :global(svg) { transform: rotate(18deg); }
     .topbar__theme :global(svg) { transition: transform 300ms var(--ease); }
   }
@@ -270,6 +278,10 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
     .topbar__inner { grid-template-columns: auto 1fr auto; }
     .topbar__list { justify-content: center; }
     .topbar { padding-inline: 16px; }
+  }
+
+  @media (max-width: 364px) {
+    li:has([data-nav='writing']) { display: none; }
   }
 
   @media (max-width: 520px), (max-height: 480px) {

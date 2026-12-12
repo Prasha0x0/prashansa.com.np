@@ -1,16 +1,77 @@
 @layer layout {
   /* Layer 0: the fixed scene. The poster is its background image; the canvas fades in over it. */
-  .scene {
+  .scene-frame {
     position: fixed;
     inset: 0 0 auto;
     height: 100svh;
+    overflow: hidden;
     z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Frame the entire painting including the registered joints and shader strip.
+     Crop sky on tablets and a little of the side margins on smaller laptops. */
+  .scene {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    width: clamp(100%, 159svh, 113%);
+    height: clamp(100%, 51vw, 114%);
     /* The flat sky colour shows only until the poster image arrives. posters.css sets the image. */
     background-color: var(--sky-dawn);
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: center bottom;
     pointer-events: none;
+  }
+
+  /* At wide crops the painted crescent can land behind the navigation.
+     Reposition just this small patch of sky, using the same cached painting.
+     The percentages below are the moon centres in the source artwork. */
+  :root[data-scene='meadow'] .scene {
+    --moon-x: 12.7%;
+    --moon-y: 14.2%;
+    --sky-offset: 9%;
+  }
+  :root[data-scene='clouds'] .scene {
+    --moon-x: 86%;
+    --moon-y: 11%;
+    --sky-offset: -8%;
+  }
+  @media (max-aspect-ratio: 7/6) {
+    :root[data-scene='clouds'] .scene { --moon-x: 95.1%; --moon-y: 38.4%; --moon-shift: -5.5%; }
+  }
+  @media (min-aspect-ratio: 2/1), (min-aspect-ratio: 3/4) and (max-aspect-ratio: 7/6),
+         (aspect-ratio > 7/6) and (max-height: 680px) {
+    :root[data-scene='clouds'] .scene { --reframe: ''; }
+  }
+  @media (min-aspect-ratio: 2/1), (aspect-ratio > 7/6) and (max-height: 525px) {
+    :root[data-scene='meadow'] .scene { --reframe: ''; }
+  }
+  :root[data-theme='dark'] .scene { --crescent: var(--reframe, none); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .scene { --crescent: var(--reframe, none); }
+  }
+  .scene::before, .scene::after {
+    content: var(--crescent, none);
+    position: absolute;
+    width: 10%;
+    height: 16%;
+    left: calc(var(--moon-x) - 5%);
+    background-image: inherit;
+    background-size: 1000% 625%;
+    background-position: calc((var(--sample-x) - 5%) / 0.9) calc((var(--moon-y) - 8%) / 0.84);
+    mask-image: radial-gradient(ellipse closest-side, black 46%, transparent 100%);
+  }
+  .scene::before {
+    --sample-x: calc(var(--moon-x) + var(--sky-offset));
+    top: calc(var(--moon-y) - 8%);
+  }
+  .scene::after {
+    --sample-x: var(--moon-x);
+    left: calc(var(--moon-x) - 5% + var(--moon-shift, 0%));
+    top: calc(100% - 100svh + max(86px, 15svh) - 8%);
   }
 
   .actors {
@@ -39,7 +100,13 @@
   .scene canvas[data-motif='meadow'] { height: 26%; }
   .scene canvas[data-motif='water'] { height: 29%; }
 
-  @media (orientation: portrait) {
+  /* Keep in sync with PORTRAIT_ART. */
+  @media (max-aspect-ratio: 7/6) {
+    .scene {
+      width: clamp(100%, 54svh, 106%);
+      height: clamp(100%, 165vw, 163%);
+    }
+
     .scene canvas[data-motif='water'] { height: 16%; }
     .scene canvas:is([data-motif='dawn'], [data-motif='clouds']) { height: 28%; }
   }
@@ -172,20 +239,6 @@
       min-height: 44px;
     }
   }
-
-  .chip {
-    display: inline-block;
-    padding: 0 var(--s-50);
-    border-radius: var(--r-md);
-    background: var(--sky);
-    color: var(--ink);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .chip-group:nth-of-type(4n + 2) .chip { background: var(--lilac); }
-  .chip-group:nth-of-type(4n + 3) .chip { background: var(--sage); }
-  .chip-group:nth-of-type(4n + 4) .chip { background: var(--peach); }
 
   .tag-list {
     display: flex;

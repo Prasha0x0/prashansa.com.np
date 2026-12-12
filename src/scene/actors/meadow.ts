@@ -31,7 +31,7 @@ export function rig(p: boolean): Joint[] {
         : [760,846, 766,837, 777,836, 783,849, 779,857, 766,860],
     },
     {
-      name: 'tail', seconds: 6.8, poses: wag(p ? 19 : 16), phase: 0.09, margin: 5,
+      name: 'tail', seconds: 6.8, poses: wag(p ? 15 : 13), phase: 0.09, margin: 5,
       pivot: p ? [432,1366] : [796,858],
       outline: p
         ? [428,1363, 433,1357, 437,1358, 436,1364, 433,1369]
