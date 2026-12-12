@@ -26,7 +26,7 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 | `check` | Runs `astro check` (types and Astro files). |
 | `verify` | Runs `check`, `build`, `scripts/build-headers.mjs` and `scripts/check-links.mjs`. Workers Builds runs this command. |
 | `refresh` | Gets the Medium posts and the GitHub repo data into `src/data/generated/`. The two sources are independent: if one fails, its last good file stays and the other still updates. |
-| `posters` | Renders the scene posters, `public/og.png` and `public/apple-touch-icon.png`. See below. |
+| `posters` | Indexes scene artwork and renders `public/og.png` and `public/apple-touch-icon.png`. See below. |
 
 ## Where things are
 
@@ -39,20 +39,20 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 - `src/components/`: the page sections.
 - `src/styles/`: tokens, text styles, layout and print CSS.
 - `src/scripts/`: the small client scripts.
-- `src/scene/`: the three.js scene. `core.ts` has the shared renderer and loop. There are four motifs in `motifs/`: Dawn, Meadow, Clouds and Water. Each loads as its own chunk, only when chosen. Meadow is the default. A transparent canvas over the lower 26% of the painting draws the instanced blades, wildflowers and drifting particles. The grass shares a wind field with the flower heads and reacts to taps and pointer movement. Water makes a ripple where you tap or click. The full screen motifs share `fullscreen.ts` and `shaders/common.glsl`. To add a motif, add a file that exports `createMotif()`, add it to `src/scene/registry.ts` and to `MOTIFS` in `src/scene/loaders.ts`, add its flat sky colour to `tokens.css`, and run `npm run posters`. Add a swatch to the picker in `src/components/TopBar.astro`.
+- `src/scene/`: the three.js scene. `core.ts` has the shared renderer and loop. There are four motifs in `motifs/`: Dawn, Meadow, Clouds and Water. Each loads as its own chunk, only when chosen. Meadow is the default. A transparent canvas over the lower 26% of the painting draws the instanced blades, wildflowers and drifting particles. The grass shares a wind field with the flower heads and reacts to taps and pointer movement. Water makes a ripple where you tap or click. Dawn adds drifting valley mist and flickering lamps. Clouds adds two layers of moving wisps. These two scenes and Water share `fullscreen.ts` and `shaders/common.glsl`. To add a motif, add a file that exports `createMotif()`, add it to `src/scene/registry.ts` and to `MOTIFS` in `src/scene/loaders.ts`, add its flat sky colour to `tokens.css`, and run `npm run posters`. The script also generates a preview of each scene for the picker.
 - `src/assets/fonts/`: the Manrope variable font and a Newsreader display instance (weight 480, optical size 54), Latin subsets with their licences. The build uses this file, so it needs no network.
 - `scripts/build-headers.mjs`: writes `dist/_headers` with a CSP that has hashes of the inline scripts and styles. The build fails if the HTML has a `style` attribute or an inline event handler.
 - `scripts/check-links.mjs`: checks internal links and `#` anchors in `dist/`.
 
 ## Posters
 
-`npm run posters` (`scripts/render-posters.mjs`) renders Dawn, Clouds and Water from their shaders, in light and dark, landscape (1600x1000) and portrait (900x1600). It uses the same seed and start time as the live scene, so the poster matches the first live frame. The render page is `/poster`. It exists in the development server only.
+Each scene has four paintings in `public/posters/`, one per theme and orientation. Each is served as AVIF with a WebP fallback. The paintings stay visible while the transparent three.js effects run. Only the selected background loads. Use the filename pattern `scene-theme-orientation.hash.ext`, where the hash is the first ten hexadecimal digits of the file's SHA-256. The files are cached for a year.
 
-The Meadow artwork is already in `public/posters/`. There is one AVIF and one WebP for each theme and orientation. These are the source backgrounds, so the script preserves them and indexes their filenames. Keep the first ten hexadecimal digits of the file's SHA-256 hash before the extension when replacing one. To regenerate just the share image run `npm run posters -- --og-only`.
+Run `npm run posters` after replacing artwork. Use `-- --index-only` to check the artwork and regenerate only the CSS and preload manifest, or `-- --og-only` to update just the share image.
 
-The script writes:
+The script writes
 
-- `public/posters/*.avif` (10 bit, target 15 KB or less) and `*.webp` (8 bit fallback). The script renders at twice the size and reduces the image in 16 bits per channel, so the soft gradients show no bands and no visible dither. The file names have a content hash, so they are cached for a year.
+- `public/posters/picker-*.webp`: small preview sheets, loaded when the landscape picker opens.
 - `src/styles/posters.css`: the `image-set()` rules for each scene, theme and orientation. Do not edit it by hand.
 - `src/scene/posters.json`: the AVIF URLs. The head script preloads the one that matches the reader.
 - `public/og.png` (1200x630) and `public/apple-touch-icon.png` (180x180).

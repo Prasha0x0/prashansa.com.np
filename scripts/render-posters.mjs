@@ -1,18 +1,8 @@
-// Renders the scene posters, the Open Graph image and the Apple touch icon.
-//
-// Shader posters: each non-meadow motif in src/scene/registry.ts, light and dark, landscape (1600x1000) and
-// portrait (900x1600), from the real shaders at the start time of the live scene, through the
-// dev-only /poster page. Output: 10-bit AVIF and 8-bit WebP in public/posters/,
-// with content hashes in the file names, plus src/styles/posters.css (image-set rules) and
-// src/scene/posters.json (the URLs the head script preloads).
-//
-// Usage: npm run posters
-// It starts `astro dev` on port 4399, or uses POSTER_BASE (for example http://127.0.0.1:4321).
-// It needs Playwright's Chromium: npx playwright install chromium
-
+// Index the hand-composed backgrounds and refresh the share and touch images.
+// Use --index-only to refresh the CSS and preload manifest without a browser.
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
+import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -24,19 +14,6 @@ const CSS_FILE = new URL('../src/styles/posters.css', import.meta.url);
 const JSON_FILE = new URL('../src/scene/posters.json', import.meta.url);
 const OG_FILE = new URL('../public/og.png', import.meta.url);
 const ICON_FILE = new URL('../public/apple-touch-icon.png', import.meta.url);
-
-const AVIF_TARGET = 15 * 1024;
-// The calm area matches a typical layout, so the first live frame lines up with the poster:
-// the text column on a 1440 to 1600 px wide screen (cx), and the bottom of the hero text
-// on a 390x844 phone (cy). The live scene measures these from the page.
-const SHAPES = {
-  landscape: { w: 1600, h: 1000, cx: 0.63, cy: 0.33 },
-  portrait: { w: 900, h: 1600, cx: 0.96, cy: 0.36 },
-};
-const THEMES = ['light', 'dark'];
-const SUPERSAMPLE = 2;
-// Software WebGL in headless Chromium.
-const CHROMIUM_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
 const log = (msg) => console.log(`render-posters: ${msg}`);
 
@@ -66,78 +43,70 @@ async function startServer() {
   return { base, stop: () => child.kill() };
 }
 
-const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
-
-async function encodeAvif(png) {
-  // Start high (low quality bands the soft gradients) and lower the quality until the file
-  // meets the target, but not below 40.
-  let best;
-  for (let quality = 82; quality >= 40; quality -= 6) {
-    best = await sharp(png).avif({ quality, bitdepth: 10, effort: 9, chromaSubsampling: '4:2:0' }).toBuffer();
-    if (best.length <= AVIF_TARGET) return { buf: best, quality };
-  }
-  return { buf: best, quality: 40 };
-}
-
-async function renderPosters(browser, base) {
-  await mkdir(POSTERS_DIR, { recursive: true });
+async function indexPosters() {
   const files = await readdir(POSTERS_DIR);
   const urls = {};
-  const page = await browser.newPage();
-  page.on('pageerror', (e) => console.error(`render-posters: page error: ${e.message}`));
-
-  for (const scene of SCENES) {
-    urls[scene.id] = {};
-    for (const theme of THEMES) {
-      urls[scene.id][theme] = {};
-      for (const [shape, s] of Object.entries(SHAPES)) {
-        // Meadow uses the four painted backgrounds directly. Its live geometry is
-        // transparent and would be drawn twice if it were baked into the poster.
-        if (scene.id === 'meadow') {
-          const file = (ext) => {
-            const matches = files.filter((f) => f.startsWith(`meadow-${theme}-${shape}.`) && f.endsWith('.' + ext));
-            if (matches.length !== 1) throw new Error(`Expected one meadow ${theme} ${shape} ${ext}`);
-            return '/posters/' + matches[0];
-          };
-          urls[scene.id][theme][shape] = { avif: file('avif'), webp: file('webp') };
-          continue;
+  for (const { id } of SCENES) {
+    urls[id] = {};
+    for (const theme of ['light', 'dark']) {
+      urls[id][theme] = {};
+      for (const shape of ['portrait', 'landscape']) {
+        const key = [id, theme, shape].join('-');
+        const sources = {};
+        for (const ext of ['avif', 'webp']) {
+          const matches = files.filter((f) => f.startsWith(key + '.') && f.endsWith('.' + ext));
+          if (matches.length !== 1) throw new Error(`Expected one ${key} ${ext}`);
+          const data = await readFile(new URL(matches[0], POSTERS_DIR));
+          const hash = createHash('sha256').update(data).digest('hex').slice(0, 10);
+          if (matches[0] !== `${key}.${hash}.${ext}`) throw new Error('Incorrect hash for ' + matches[0]);
+          sources[ext] = '/posters/' + matches[0];
         }
-        // Render at twice the size with the live dither, then reduce in 16 bits per channel.
-        // The dither averages out into a smooth gradient with more than 8 bits of detail,
-        // which the 10-bit AVIF keeps, without visible dither or banding.
-        const w = s.w * SUPERSAMPLE;
-        const h = s.h * SUPERSAMPLE;
-        await page.setViewportSize({ width: w, height: h });
-        const q = new URLSearchParams({ scene: scene.id, theme, w, h, cx: s.cx, cy: s.cy });
-        await page.goto(`${base}/poster/?${q}`, { waitUntil: 'load' });
-        await page.waitForFunction(() => window.__posterReady || window.__posterError, null, { timeout: 120_000 });
-        const error = await page.evaluate(() => window.__posterError);
-        if (error) throw new Error(`${scene.id} ${theme} ${shape}: ${error}`);
-        const big = await page.locator('canvas').screenshot({ type: 'png' });
-        const deep = await sharp(big).toColourspace('rgb16').png().toBuffer();
-        const png = await sharp(deep).resize(s.w, s.h, { kernel: 'cubic' }).png().toBuffer();
-
-        const name = `${scene.id}-${theme}-${shape}`;
-        const avif = await encodeAvif(png);
-        const webp = await sharp(png).webp({ quality: 82, effort: 6, smartSubsample: true }).toBuffer();
-        const avifName = `${name}.${hash(avif.buf)}.avif`;
-        const webpName = `${name}.${hash(webp)}.webp`;
-        await writeFile(new URL(avifName, POSTERS_DIR), avif.buf);
-        await writeFile(new URL(webpName, POSTERS_DIR), webp);
-        for (const old of files) {
-          if (old.startsWith(name + '.') && old !== avifName && old !== webpName && /\.[0-9a-f]{10}\.(avif|webp)$/.test(old)) {
-            await unlink(new URL(old, POSTERS_DIR));
-          }
-        }
-        urls[scene.id][theme][shape] = { avif: `/posters/${avifName}`, webp: `/posters/${webpName}` };
-        const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
-        log(`${name}: AVIF ${kb(avif.buf.length)} (quality ${avif.quality}), WebP ${kb(webp.length)}`);
-        if (avif.buf.length > AVIF_TARGET) log(`warning: ${name}.avif is over the ${kb(AVIF_TARGET)} target`);
+        urls[id][theme][shape] = sources;
       }
     }
   }
-  await page.close();
-  return urls;
+  await writeFile(CSS_FILE, posterCss(urls) + await pickerCss(urls, files));
+  const preload = Object.fromEntries(
+    Object.entries(urls).map(([id, t]) => [
+      id,
+      Object.fromEntries(Object.entries(t).map(([theme, s]) => [theme, { landscape: s.landscape.avif, portrait: s.portrait.avif }])),
+    ]),
+  );
+  await writeFile(JSON_FILE, JSON.stringify(preload, null, 2) + '\n');
+  log('src/styles/posters.css and src/scene/posters.json written');
+}
+
+// One tiny contact sheet per theme, requested only when the picker opens.
+async function pickerCss(urls, files) {
+  const css = [`.picker__swatch { background-size: 100% ${100 * SCENES.length}%; }`];
+  for (const theme of ['light', 'dark']) {
+    const width = 272;
+    const height = 112;
+    const strips = [];
+    for (const { id } of SCENES) {
+      const source = new URL('..' + urls[id][theme].landscape.avif, POSTERS_DIR);
+      const input = await sharp(fileURLToPath(source)).resize(width, height, { position: 'bottom' }).png().toBuffer();
+      strips.push({ input, left: 0, top: strips.length * height });
+    }
+    const data = await sharp({ create: { width, height: height * strips.length, channels: 3, background: '#fff' } })
+      .composite(strips).webp({ quality: 78 }).toBuffer();
+    const hash = createHash('sha256').update(data).digest('hex').slice(0, 10);
+    const name = `picker-${theme}.${hash}.webp`;
+    await writeFile(new URL(name, POSTERS_DIR), data);
+    for (const f of files) {
+      if (/^picker-(light|dark)\.[a-f0-9]{10}\.webp$/.test(f) && f.startsWith('picker-' + theme) && f !== name) {
+        await unlink(new URL(f, POSTERS_DIR));
+      }
+    }
+    const rule = `.picker:popover-open .picker__swatch { background-image: url('/posters/${name}'); }`;
+    if (theme === 'light') css.push(rule);
+    else css.push(`:root[data-theme='dark'] ${rule}`,
+      `@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) ${rule} }`);
+  }
+  SCENES.forEach(({ id }, i) => {
+    css.push(`[data-scene-choice='${id}'] .picker__swatch { background-position: center ${100 * i / (SCENES.length - 1)}%; }`);
+  });
+  return css.join('\n') + '\n';
 }
 
 function posterCss(urls) {
@@ -188,25 +157,17 @@ async function renderIcon(browser) {
   log('public/apple-touch-icon.png written');
 }
 
-const server = await startServer();
-let browser;
-try {
-  browser = await chromium.launch({ args: CHROMIUM_ARGS });
-  if (!process.argv.includes('--og-only')) {
-    const urls = await renderPosters(browser, server.base);
-    await writeFile(CSS_FILE, posterCss(urls));
-    const preload = Object.fromEntries(
-      Object.entries(urls).map(([id, t]) => [
-        id,
-        Object.fromEntries(Object.entries(t).map(([theme, s]) => [theme, { landscape: s.landscape.avif, portrait: s.portrait.avif }])),
-      ]),
-    );
-    await writeFile(JSON_FILE, `${JSON.stringify(preload, null, 2)}\n`);
-    log('src/styles/posters.css and src/scene/posters.json written');
-    await renderIcon(browser);
+const ogOnly = process.argv.includes('--og-only');
+if (!ogOnly) await indexPosters();
+if (!process.argv.includes('--index-only')) {
+  const server = await startServer();
+  let browser;
+  try {
+    browser = await chromium.launch();
+    if (!ogOnly) await renderIcon(browser);
+    await renderOg(browser, server.base);
+  } finally {
+    await browser?.close();
+    server.stop();
   }
-  await renderOg(browser, server.base);
-} finally {
-  await browser?.close();
-  server.stop();
 }

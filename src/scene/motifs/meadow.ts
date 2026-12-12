@@ -98,8 +98,10 @@ export function createMotif(): Motif {
       const bank = random() ** 0.6;
       const x = 0.44 + side * (0.11 + (side < 0 ? 0.35 : 0.47) * bank);
       const depth = random();
-      const y = -0.08 + 0.26 * bank * depth;
-      const height = (0.08 + 0.47 * random() ** 2) * (0.28 + 0.72 * bank) * (small ? 0.67 : 1);
+      // Leave the sheep, dog and path clear of foreground stems.
+      const grazing = x > 0.76 && x < 0.9;
+      const y = -0.08 + (grazing ? 0.14 : 0.26) * bank * depth;
+      const height = (0.08 + 0.47 * random() ** 2) * (0.28 + 0.72 * bank) * (small ? 0.67 : 1) * (grazing ? 0.68 : 1);
       const width = (0.003 + 0.01 * random()) * (1 - depth * 0.45);
       roots.set([x, y, height, width], i * 4);
       const leaf = i >= blooms;
@@ -144,7 +146,7 @@ export function createMotif(): Motif {
       } else {
         push[0] = (1 + input.pointer.x) / 2;
         push[1] = (1 - input.pointer.y) / (2 * stripHeight);
-        push[2] = input.parallaxPx ? 0.55 : 0;
+        push[2] = 0.55;
       }
     },
     dispose() {

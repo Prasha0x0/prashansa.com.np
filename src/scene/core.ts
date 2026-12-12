@@ -2,15 +2,13 @@
 // window pointer and taps, theme palette easing, context loss and the seeded random generator.
 // Motifs plug in through the Motif interface (types.ts).
 import { WebGLRenderer } from 'three';
-import { mulberry32 } from './color';
-import { MAX_TAPS, type MotifInput, type Palette, type PosterOptions, type SceneHandle, type StartOptions, type Tap } from './types';
+import { MAX_TAPS, type MotifInput, type Palette, type SceneHandle, type StartOptions, type Tap } from './types';
 
 const FRAME_MS = 1000 / 30;
 const THEME_MS = 800;
 const SLOW_WORK_MS = 12;
 const SLOW_FOR_MS = 2000;
 const LOW_SCALE = 0.5;
-const PARALLAX_PX = 8;
 const DEFAULT_SEED = 20261210;
 
 const clone = (p: Palette): Palette => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, [...v]]));
@@ -37,27 +35,6 @@ function makeRenderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): We
   return renderer;
 }
 
-/** One still frame for the poster script (dev only). Same seed and start time as the live scene. */
-export async function renderPoster(o: PosterOptions): Promise<void> {
-  const renderer = makeRenderer(o.canvas, o.gl);
-  const seed = o.seed ?? DEFAULT_SEED;
-  const { scene, camera } = o.motif.create({ renderer, rng: mulberry32(seed), seed, poster: true });
-  renderer.setPixelRatio(1);
-  renderer.setSize(o.width, o.height, false);
-  o.motif.setTheme(o.motif.palettes[o.theme]);
-  await renderer.compileAsync(scene, camera);
-  o.motif.update(o.startTime ?? 0, 0, {
-    pointer: { x: 0, y: 0 },
-    parallaxPx: 0,
-    width: o.width,
-    height: o.height,
-    aspect: o.width / o.height,
-    calm: o.calm,
-    taps: [],
-  });
-  renderer.render(scene, camera);
-}
-
 export async function startScene({
   host,
   canvas,
@@ -68,13 +45,12 @@ export async function startScene({
 }: StartOptions): Promise<SceneHandle> {
   const root = document.documentElement;
   const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
 
   // The three.js chunk was just parsed. Yield before the renderer and the shaders.
   await nextTask();
   const renderer = makeRenderer(canvas, gl);
   await nextTask();
-  const { scene, camera } = motif.create({ renderer, rng: mulberry32(seed), seed, poster: false });
+  const { scene, camera } = motif.create({ seed });
   // Compile in the background (KHR_parallel_shader_compile where the browser has it).
   await renderer.compileAsync(scene, camera);
   await nextTask();
@@ -87,35 +63,20 @@ export async function startScene({
   const maxDpr = motif.maxDpr ?? 1.5;
   let cssW = 0;
   let cssH = 0;
-  const calm = { x: 0.6, y: 0.3 };
-
-  const measureCalm = () => {
-    const els = [...document.querySelectorAll<HTMLElement>('[data-calm]')];
-    if (!els.length || !cssW || !cssH) return;
-    let right = 0;
-    for (const el of els) right = Math.max(right, el.getBoundingClientRect().right);
-    const first = els[0]!.getBoundingClientRect();
-    calm.x = Math.min(1, right / cssW);
-    calm.y = Math.max(0, 1 - (first.bottom + window.scrollY) / cssH);
-  };
-
   const resize = (force = false) => {
     const w = host.clientWidth;
     const h = host.clientHeight;
     if (!w || !h) return;
-    // On touch screens the toolbar changes the height only. Ignore that.
-    if (!force && coarse && w === cssW && h !== cssH && motif.id !== 'meadow') return;
+    if (!force && w === cssW && h === cssH) return;
     cssW = w;
     cssH = h;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr) * scale);
-    // The meadow only draws into a transparent strip at the foot of the painting.
-    renderer.setSize(w, motif.id === 'meadow' ? canvas.clientHeight : h, false);
-    measureCalm();
+    // Resize the drawing buffer once, without writing inline styles.
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * scale;
+    renderer.setDrawingBufferSize(w, canvas.clientHeight, dpr);
   };
   resize(true);
   const ro = new ResizeObserver(() => resize());
   ro.observe(host);
-  document.fonts?.ready.then(measureCalm);
 
   let t = startTime;
 
@@ -126,8 +87,8 @@ export async function startScene({
   const taps: Tap[] = [];
   const onPointerMove = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    target.x = (e.clientX / window.innerWidth) * 2 - 1;
-    target.y = (e.clientY / window.innerHeight) * 2 - 1;
+    target.x = (e.clientX / cssW) * 2 - 1;
+    target.y = (e.clientY / cssH) * 2 - 1;
   };
   const onPointerDown = (e: PointerEvent) => {
     if (!cssW || !cssH) return;
@@ -137,15 +98,7 @@ export async function startScene({
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
-  const input = (): MotifInput => ({
-    pointer,
-    parallaxPx: coarse ? 0 : PARALLAX_PX,
-    width: cssW,
-    height: cssH,
-    aspect: cssW / cssH,
-    calm,
-    taps,
-  });
+  const input: MotifInput = { pointer, aspect: cssW / cssH, taps };
 
   // Theme: ease the palette uniforms to the new colours.
   const themeName = (): 'light' | 'dark' => {
@@ -167,7 +120,8 @@ export async function startScene({
   let disposed = false;
 
   const draw = () => {
-    motif.update(t, 0, input());
+    input.aspect = cssW / cssH;
+    motif.update(t, 0, input);
     renderer.render(scene, camera);
   };
 
@@ -206,7 +160,8 @@ export async function startScene({
     const k = 1 - Math.exp(-dt * 2.5);
     pointer.x += (target.x - pointer.x) * k;
     pointer.y += (target.y - pointer.y) * k;
-    motif.update(t, dt, input());
+    input.aspect = cssW / cssH;
+    motif.update(t, dt, input);
     renderer.render(scene, camera);
     const work = performance.now() - workStart;
 

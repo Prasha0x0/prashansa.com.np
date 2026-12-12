@@ -1,22 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
-/**
- * The /poster page renders one still frame of a motif for scripts/render-posters.mjs.
- * It exists in the dev server only, never in the production build.
- * @type {import('astro').AstroIntegration}
- */
-const devPosterRoute = {
-  name: 'dev-poster-route',
-  hooks: {
-    'astro:config:setup': ({ command, injectRoute }) => {
-      if (command === 'dev') injectRoute({ pattern: '/poster', entrypoint: './src/poster/poster.astro' });
-    },
-  },
-};
-
 export default defineConfig({
-  integrations: [devPosterRoute],
   site: 'https://prashansa.com.np',
   output: 'static',
   trailingSlash: 'ignore',

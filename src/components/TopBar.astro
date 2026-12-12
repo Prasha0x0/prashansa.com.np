@@ -19,22 +19,9 @@ const items = [
   { id: 'contact', label: 'Contact' },
 ];
 const pickerScenes = SCENES.filter((s) => s.inPicker);
-
-// A tiny preview of each motif: a far and a near shape over the sky.
-const swatches: Record<string, { far: string; near: string }> = {
-  dawn: { far: 'M0 15 L5 11 L9 13 L15 7 L24 14 V24 H0 Z', near: 'M0 19 L7 16 L13 19 L24 17 V24 H0 Z' },
-  meadow: {
-    far: 'M0 16 H24 V24 H0 Z',
-    near: 'M0 24 L1 15 L3 24 L4 13 L6 24 L8 16 L9 24 L11 14 L13 24 L14 15 L16 24 L18 13 L19 24 L21 16 L23 24 L24 15 V24 Z',
-  },
-  clouds: {
-    far: 'M0 15 Q4 11 8 14 Q12 10 17 13 Q21 11 24 13 V24 H0 Z',
-    near: 'M0 19 Q5 15 10 18 Q15 15 19 18 Q22 16 24 18 V24 H0 Z',
-  },
-  water: { far: 'M0 14 H24 V15 H0 Z', near: 'M0 15 H24 V24 H0 Z' },
-};
 ---
 
+<div id="header-marker" aria-hidden="true"></div>
 <header class="topbar">
   <nav class="topbar__inner" aria-label="Main">
     <a class="topbar__mark" href={`${base || '/'}#top`} aria-label={person.firstName + ', back to top'}>
@@ -66,11 +53,7 @@ const swatches: Record<string, { far: string; near: string }> = {
               data-scene-choice={s.id}
               aria-pressed={s.id === DEFAULT_SCENE ? 'true' : 'false'}
             >
-              <svg class={`picker__swatch picker__swatch--${s.id}`} viewBox="0 0 24 24" aria-hidden="true">
-                <rect class="sw-sky" width="24" height="24" />
-                <path class="sw-far" d={swatches[s.id]?.far} />
-                <path class="sw-near" d={swatches[s.id]?.near} />
-              </svg>
+              <span class="picker__swatch" aria-hidden="true"></span>
               {s.label}
             </button>
           ))
@@ -86,6 +69,14 @@ const swatches: Record<string, { far: string; near: string }> = {
 </header>
 
 <style>
+  #header-marker {
+    position: absolute;
+    top: 0;
+    height: 32px;
+    width: 1px;
+    pointer-events: none;
+  }
+
   .topbar {
     position: fixed;
     inset: 0 0 auto;
@@ -154,6 +145,10 @@ const swatches: Record<string, { far: string; near: string }> = {
 
   .topbar__link:is(:hover, [aria-current])::after { transform: scaleX(1); }
   .topbar__controls { justify-self: end; gap: 8px; }
+  :global([data-scene='water']) .topbar:not(.is-scrolled) .topbar__controls {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    border-radius: var(--r-full);
+  }
   .topbar__controls > button {
     height: 44px;
     min-width: 44px;
@@ -176,10 +171,12 @@ const swatches: Record<string, { far: string; near: string }> = {
   .topbar__controls > .topbar__theme { background: color-mix(in srgb, var(--card) 40%, transparent); }
 
   .picker {
+    display: none;
     position: fixed;
     inset: 86px max(5vw, calc(50vw - 640px)) auto auto;
     margin: 0;
-    width: min(320px, calc(100vw - 32px));
+    width: min(350px, calc(100vw - 32px));
+    max-height: calc(100svh - 96px);
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: var(--r-2xl);
@@ -188,7 +185,6 @@ const swatches: Record<string, { far: string; near: string }> = {
     box-shadow: 0 8px 28px #152e3f1a;
   }
 
-  .picker { display: none; }
   @supports not selector(:popover-open) {
     .topbar__controls > .topbar__scene { display: none; }
   }
@@ -209,7 +205,8 @@ const swatches: Record<string, { far: string; near: string }> = {
     align-items: center;
     gap: var(--s-75);
     min-height: 44px;
-    padding: var(--s-50) var(--s-100) var(--s-50) var(--s-50);
+    flex-direction: column;
+    padding: var(--s-50) var(--s-50) var(--s-75);
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
     background: var(--card);
@@ -232,25 +229,10 @@ const swatches: Record<string, { far: string; near: string }> = {
   }
 
   .picker__swatch {
-    width: 24px;
-    height: 24px;
-    overflow: hidden;
-    /* Nested radius: 12px outer minus 4px gap. */
+    width: 100%;
+    height: clamp(38px, 9svh, 64px);
     border-radius: var(--r-lg);
-    border: 1px solid var(--border);
   }
-
-
-  .picker__swatch--dawn .sw-sky { fill: var(--sky-dawn); }
-  .picker__swatch--dawn .sw-far { fill: var(--dawn-far); }
-  .picker__swatch--dawn .sw-near { fill: var(--dawn-near); }
-  .picker__swatch .sw-sky { fill: var(--sky-dawn); }
-  .picker__swatch--meadow .sw-far { fill: light-dark(oklch(86% 0.06 130), oklch(24% 0.04 170)); }
-  .picker__swatch--meadow .sw-near { fill: light-dark(oklch(70% 0.06 155), oklch(16% 0.03 200)); }
-  .picker__swatch--clouds .sw-far { fill: light-dark(oklch(90% 0.03 285), oklch(30% 0.035 265)); }
-  .picker__swatch--clouds .sw-near { fill: light-dark(oklch(98% 0.012 80), oklch(40% 0.035 255)); }
-  .picker__swatch--water .sw-far { fill: light-dark(oklch(84% 0.03 245), oklch(27% 0.035 270)); }
-  .picker__swatch--water .sw-near { fill: light-dark(oklch(76% 0.06 230), oklch(16% 0.03 262)); }
 
   .topbar__theme :global(.when-dark) {
     display: none;

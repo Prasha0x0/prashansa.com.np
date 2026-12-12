@@ -1,62 +1,20 @@
-// Helpers shared by the motifs: a full-screen triangle, palette uniforms and the common
-// per-frame uniforms (size, time, layout, calm area, parallax).
+// Shared transparent effects over a painted landscape.
 import {
   BufferAttribute,
   BufferGeometry,
   GLSL3,
   Mesh,
   RawShaderMaterial,
-  Vector2,
+  Camera,
+  Scene,
+  Vector4,
   type IUniform,
-  type WebGLRenderer,
 } from 'three';
 import common from './shaders/common.glsl?raw';
 import vertexShader from './shaders/fullscreen.vert.glsl?raw';
-import type { MotifInput, Palette } from './types';
+import { MAX_TAPS, type Motif, type Palette } from './types';
 
 export type Uniforms = Record<string, IUniform>;
-
-export const smooth = (a: number, b: number, x: number) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-
-/** 0 on landscape screens, 1 on portrait screens, smooth in between. Same as in the shaders. */
-export const layoutOf = (aspect: number) => 1 - smooth(0.85, 1.15, aspect);
-
-/** Top of the land on portrait screens, in uv. Same as horizonY() in common.glsl. */
-export const portTop = (calmY: number) => Math.min(0.32, Math.max(0.18, calmY - 0.03));
-
-/** Fragment shader source with the shared helpers in front. */
-export const withCommon = (body: string) => `precision highp float;\n${common}\n${body}`;
-
-/** The common uniforms every full-screen motif shader declares. */
-export function commonUniforms() {
-  return {
-    uRes: { value: [1, 1] },
-    uTime: { value: 0 },
-    uSeed: { value: 0 },
-    uParallax: { value: [0, 0] },
-    uLayout: { value: 0 },
-    uCalm: { value: [0.6, 0.3] },
-  };
-}
-
-const size = new Vector2();
-
-export function updateCommon(u: Uniforms, renderer: WebGLRenderer | null, t: number, input: MotifInput): void {
-  if (renderer) {
-    renderer.getDrawingBufferSize(size);
-    u.uRes!.value = [size.x, size.y];
-  }
-  u.uTime!.value = t;
-  u.uLayout!.value = layoutOf(input.aspect);
-  u.uCalm!.value = [input.calm.x, input.calm.y];
-  u.uParallax!.value = [
-    (-input.pointer.x * input.parallaxPx) / Math.max(1, input.width),
-    (input.pointer.y * input.parallaxPx * 0.5) / Math.max(1, input.height),
-  ];
-}
 
 /** Sets uniform uFooBar from palette key fooBar. One-element entries become scalars. */
 export function applyPalette(u: Uniforms, p: Palette): void {
@@ -67,7 +25,7 @@ export function applyPalette(u: Uniforms, p: Palette): void {
 }
 
 /** One triangle that covers the screen, with a raw GLSL 3 shader. */
-export function fullscreenMesh(fragmentShader: string, uniforms: Uniforms): Mesh<BufferGeometry, RawShaderMaterial> {
+function fullscreenMesh(fragmentShader: string, uniforms: Uniforms): Mesh<BufferGeometry, RawShaderMaterial> {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   const material = new RawShaderMaterial({
@@ -75,10 +33,61 @@ export function fullscreenMesh(fragmentShader: string, uniforms: Uniforms): Mesh
     vertexShader,
     fragmentShader,
     uniforms,
+    transparent: true,
     depthTest: false,
     depthWrite: false,
   });
   const mesh = new Mesh(geometry, material);
   mesh.frustumCulled = false;
   return mesh;
+}
+
+// One triangle over the lower portion of the painting. The static art needs
+// neither a WebGL texture upload nor a second network request.
+export function overlay(id: 'dawn' | 'clouds' | 'water', fragment: string): Motif {
+  const camera = new Camera();
+  const scene = new Scene();
+  const uniforms = {
+    uTime: { value: 0 },
+    uNight: { value: 0 },
+    uAspect: { value: 1 },
+    uPortrait: { value: false },
+    uSeed: { value: 12.4 },
+    uWind: { value: 0 },
+    uTaps: { value: Array.from({ length: MAX_TAPS }, () => new Vector4()) },
+    uCount: { value: 0 },
+  };
+  const mesh = fullscreenMesh(`precision highp float;\n${common}\n${fragment}`, uniforms);
+  scene.add(mesh);
+
+  return {
+    id,
+    palettes: { light: { night: [0] }, dark: { night: [1] } },
+    renderScale: id === 'water' ? 0.88 : 0.64,
+    maxDpr: 1.35,
+    create() { return { scene, camera }; },
+    setTheme(palette) { applyPalette(uniforms, palette); },
+    update(t, _dt, input) {
+      const portrait = input.aspect <= 1;
+      uniforms.uTime.value = t;
+      uniforms.uWind.value = input.pointer.x * 0.09;
+      uniforms.uPortrait.value = portrait;
+      uniforms.uAspect.value = input.aspect;
+      if (id !== 'water') return;
+
+      // Project taps into the lake strip, dropping expired rings from the shader loop.
+      const lake = portrait ? 0.16 : 0.29;
+      let count = 0;
+      for (const tap of input.taps) {
+        const age = t - tap.t;
+        if (age >= 3 || tap.y > lake) continue;
+        uniforms.uTaps.value[count++]!.set(tap.x, tap.y / lake, age, 1 - age / 3);
+      }
+      uniforms.uCount.value = count;
+    },
+    dispose() {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    },
+  };
 }

@@ -1,5 +1,5 @@
 // Motif modules, each its own chunk, loaded only when chosen.
-// Used by the scene loader and the dev-only poster page.
+// Loaded only when animation is enabled.
 import type { Motif } from './types';
 
 export interface MotifEntry {

@@ -1,42 +1,42 @@
 {
   "dawn": {
     "light": {
-      "landscape": "/posters/dawn-light-landscape.17dbf8d3a0.avif",
-      "portrait": "/posters/dawn-light-portrait.6d78ccb0a4.avif"
+      "landscape": "/posters/dawn-light-landscape.b4030e69c0.avif",
+      "portrait": "/posters/dawn-light-portrait.5d5645cddd.avif"
     },
     "dark": {
-      "landscape": "/posters/dawn-dark-landscape.7121acfb1c.avif",
-      "portrait": "/posters/dawn-dark-portrait.6b162a6135.avif"
+      "landscape": "/posters/dawn-dark-landscape.5729cdbaec.avif",
+      "portrait": "/posters/dawn-dark-portrait.b32988d3b4.avif"
     }
   },
   "meadow": {
     "light": {
-      "landscape": "/posters/meadow-light-landscape.e89c2610dc.avif",
-      "portrait": "/posters/meadow-light-portrait.3101aa9752.avif"
+      "landscape": "/posters/meadow-light-landscape.9831b6483f.avif",
+      "portrait": "/posters/meadow-light-portrait.0656f38840.avif"
     },
     "dark": {
-      "landscape": "/posters/meadow-dark-landscape.3c60a714b4.avif",
-      "portrait": "/posters/meadow-dark-portrait.0e124259ef.avif"
+      "landscape": "/posters/meadow-dark-landscape.7fd2a8c480.avif",
+      "portrait": "/posters/meadow-dark-portrait.0f78a2f6da.avif"
     }
   },
   "clouds": {
     "light": {
-      "landscape": "/posters/clouds-light-landscape.da84a6f75a.avif",
-      "portrait": "/posters/clouds-light-portrait.e16d0b4fd9.avif"
+      "landscape": "/posters/clouds-light-landscape.57b6593658.avif",
+      "portrait": "/posters/clouds-light-portrait.5fb59a342b.avif"
     },
     "dark": {
-      "landscape": "/posters/clouds-dark-landscape.7d9906ded6.avif",
-      "portrait": "/posters/clouds-dark-portrait.2cf052da2a.avif"
+      "landscape": "/posters/clouds-dark-landscape.52429b2be8.avif",
+      "portrait": "/posters/clouds-dark-portrait.911747df11.avif"
     }
   },
   "water": {
     "light": {
-      "landscape": "/posters/water-light-landscape.7455f92ad4.avif",
-      "portrait": "/posters/water-light-portrait.b7dca8d7df.avif"
+      "landscape": "/posters/water-light-landscape.e96a6e584a.avif",
+      "portrait": "/posters/water-light-portrait.7f73a6516b.avif"
     },
     "dark": {
-      "landscape": "/posters/water-dark-landscape.8de3ae9ac8.avif",
-      "portrait": "/posters/water-dark-portrait.1a5dfbb83f.avif"
+      "landscape": "/posters/water-dark-landscape.0a57a68d8b.avif",
+      "portrait": "/posters/water-dark-portrait.8b2004081e.avif"
     }
   }
 }

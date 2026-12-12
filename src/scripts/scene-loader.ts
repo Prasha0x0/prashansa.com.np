@@ -56,23 +56,25 @@ export function initSceneLoader(): void {
 
   let handle: SceneHandle | null = null;
   let token = 0;
+  let deferred = true;
 
   const load = async (id: string) => {
     const mine = ++token;
     handle?.dispose();
     handle = null;
-    if (!shouldRun()) return;
+    deferred = document.hidden || host.hasAttribute('data-covered');
+    if (!shouldRun() || deferred) return;
     const entry = MOTIFS[id] ?? MOTIFS[DEFAULT_SCENE]!;
     const canvas = document.createElement('canvas');
     canvas.dataset.motif = id;
     const gl = canvas.getContext('webgl2', {
-      alpha: id === 'meadow',
+      alpha: true,
       antialias: !!entry.antialias,
       depth: false,
       stencil: false,
       powerPreference: 'low-power',
       // No scene on software rendering: it costs a lot of CPU and battery.
-      // ?gl=software allows it, for the poster script and screenshots in headless browsers.
+      // ?gl=software allows it, for testing and screenshots in headless browsers.
       failIfMajorPerformanceCaveat: new URLSearchParams(location.search).get('gl') !== 'software',
     });
     if (!gl) return; // No WebGL2 or no GPU: keep the poster.
@@ -94,7 +96,17 @@ export function initSceneLoader(): void {
       if (import.meta.env.DEV) console.warn('Keeping the static landscape', err);
     });
   };
-  ready.then(() => { if (!token) refresh(); });
+  // Avoid starting a renderer for a deep link into the CV or a hidden tab.
+  let prepared = false;
+  const resume = () => {
+    if (prepared && deferred && !handle && !document.hidden && !host.hasAttribute('data-covered')) refresh();
+  };
+  ready.then(() => {
+    prepared = true;
+    resume();
+  });
+  document.addEventListener('visibilitychange', resume);
+  new MutationObserver(resume).observe(host, { attributes: true, attributeFilter: ['data-covered'] });
   window.addEventListener('scene:change', refresh);
   window.addEventListener('scene:motion', refresh);
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', refresh);

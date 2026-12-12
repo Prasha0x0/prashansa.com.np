@@ -1,9 +1,12 @@
 // Dock the navigation on scroll and mark the current section.
 export function initNav(): void {
   const bar = document.querySelector('.topbar');
-  const dock = () => bar?.classList.toggle('is-scrolled', window.scrollY > 32);
-  dock();
-  window.addEventListener('scroll', dock, { passive: true });
+  const marker = document.getElementById('header-marker');
+  if (marker && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      bar?.classList.toggle('is-scrolled', !entry?.isIntersecting);
+    }).observe(marker);
+  }
 
   const links = new Map<string, HTMLElement>();
   document.querySelectorAll<HTMLElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));

@@ -87,7 +87,8 @@ const primary = variant === 'primary';
                 data-alt={s.alt}
                 data-caption={s.caption}
               >
-                <img src={s.thumb} alt="" width="112" height="61" loading="lazy" decoding="async" />
+                <template><img src={s.thumb} alt="" width="112" height="61" decoding="async" /></template>
+                <noscript><img src={s.thumb} alt="" width="112" height="61" loading="lazy" decoding="async" /></noscript>
               </a>
             </li>
           ))}
@@ -260,6 +261,8 @@ const primary = variant === 'primary';
 
   .thumb {
     display: block;
+    width: 116px;
+    height: 65px;
     padding: 0;
     border: 2px solid transparent;
     border-radius: var(--r-lg);

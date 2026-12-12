@@ -1,9 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { links, person, site, social } from '../data/profile';
-
-// Same output as src/scripts/clock.ts: "8:14 pm" as text, "20:14" as the datetime attribute.
-const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.textContent=new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:z}).format(d).replace(/\\s/g,'\\u00a0');t.dateTime=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}).format(d);t.parentElement.hidden=false}catch(e){}})(document.getElementById('clock'))`;
+import { links, person, social } from '../data/profile';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-name" data-scene-window>
@@ -19,8 +16,6 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
           >, <time id="clock"></time></span
         >&nbsp;· {person.pronouns}
       </p>
-      {/* Set the time before first paint, so the meta line does not move later. clock.ts keeps it current. */}
-      <script is:inline set:html={clockScript} />
       <div class="hero__actions">
         <a class="button button--primary button-md" href={`mailto:${links.email}`}>
           <Icon name="envelope" />Email me
@@ -69,6 +64,12 @@ const clockScript = `(function(t){try{var d=new Date(),z='${site.timeZone}';t.te
   .hero__role span {
     display: block;
     text-wrap: balance;
+  }
+
+  :global(html.js) .clock {
+    display: inline-block;
+    min-width: 5em;
+    text-align: left;
   }
 
   .hero__meta {

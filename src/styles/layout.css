@@ -3,34 +3,35 @@
   .scene {
     position: fixed;
     inset: 0 0 auto;
-    height: 100lvh;
+    height: 100svh;
     z-index: 0;
     /* The flat sky colour shows only until the poster image arrives. posters.css sets the image. */
     background-color: var(--sky-dawn);
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: 100% 100%;
     background-position: center bottom;
     pointer-events: none;
   }
 
   .scene canvas {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
     width: 100%;
-    height: 100%;
+    height: 44%;
     opacity: 0;
     transition: opacity 600ms var(--ease);
   }
 
-  :root[data-scene='meadow'] .scene {
-    height: 100svh;
-    background-size: 100% 100%;
-    background-color: light-dark(#bbdafa, #081531);
-  }
+  :root[data-scene='meadow'] .scene { background-color: light-dark(#bbdafa, #081531); }
+  :root[data-scene='dawn'] .scene { background-color: light-dark(#ffc8ac, #141638); }
+  :root[data-scene='water'] .scene { background-color: light-dark(#c7ede1, #0d2338); }
 
-  .scene canvas[data-motif='meadow'] {
-    top: auto;
-    height: 26%;
+  .scene canvas[data-motif='meadow'] { height: 26%; }
+  .scene canvas[data-motif='water'] { height: 29%; }
+
+  @media (orientation: portrait) {
+    .scene canvas[data-motif='water'] { height: 16%; }
+    .scene canvas:is([data-motif='dawn'], [data-motif='clouds']) { height: 28%; }
   }
 
   .scene canvas.is-on {

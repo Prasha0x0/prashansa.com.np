@@ -2,6 +2,9 @@
 // image (screenshots) or the visible figure (slides), and the caption.
 // Arrow keys, Home and End move along the strip. No autoplay.
 function initOne(root: HTMLElement): void {
+  for (const template of root.querySelectorAll('template')) {
+    template.replaceWith(template.content);
+  }
   const main = root.querySelector('[data-main]');
   const img = main?.querySelector('img');
   const [avif, webp] = main ? [...main.querySelectorAll('source')] : [];
@@ -65,5 +68,16 @@ function initOne(root: HTMLElement): void {
 }
 
 export function initGallery(): void {
-  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(initOne);
+  const galleries = document.querySelectorAll<HTMLElement>('[data-gallery]');
+  if (!('IntersectionObserver' in window)) return galleries.forEach(initOne);
+
+  // Leave ordinary links usable until the gallery approaches the viewport.
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      initOne(entry.target as HTMLElement);
+    }
+  }, { rootMargin: '480px 0px' });
+  galleries.forEach((gallery) => observer.observe(gallery));
 }
