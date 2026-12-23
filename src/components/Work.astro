@@ -47,6 +47,11 @@ const cards = [...projects, ...wiaProjects];
             {p.team && <p class="project__team caption-1">Team project</p>}
             <p class="project__summary body-6">{p.summary}</p>
             <p class="project__stack caption-2">{p.stack.join(', ')}</p>
+            {p.site && (
+              <a class="project__site body-5" href={p.site.url} data-print-url={shortUrl(p.site.url)}>
+                <strong>{p.site.label}</strong>
+              </a>
+            )}
             {r && (
               <a class="project__repo body-5" href={r.url} data-print-url={shortUrl(r.url)}>
                 <Icon name="github" size={18} />
@@ -116,6 +121,7 @@ const cards = [...projects, ...wiaProjects];
     color: var(--muted);
   }
 
+  .project__site,
   .project__repo {
     display: inline-flex;
     align-items: center;

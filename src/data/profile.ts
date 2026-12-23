@@ -40,6 +40,8 @@ export interface SkillGroup {
 export interface Project {
   id: string;
   title: string;
+  /** Live project site, shown as the first link on the card. */
+  site?: Link;
   /** Public GitHub repo name. Private work has none, so the card has no link. */
   repo?: string;
   /** One or two sentences for the compact card. */

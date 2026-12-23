@@ -33,13 +33,14 @@ export const wiaProjects: Project[] = [
   {
     id: 'gradcam',
     title: 'Cats and dogs, and where the model looks',
-    repo: 'cnn-cats-vs-dogs',
+    site: { label: 'Explore the cats and dogs showcase', url: 'https://cnn-cats-dogs.prashansa.com.np/' },
+    repo: 'cnn-cats-dogs.prashansa.com.np',
     summary:
-      'I compared a CNN built from scratch with ResNet18 transfer learning. GradCAM heatmaps show where each model looks. Transfer learning reached about 94% accuracy.',
+      'On the same 600 test photos, the CNN I trained from scratch got 451 right (75.2%) and ResNet18 got 566 right (94.3%). Grad-CAM heatmaps show where ResNet18 looks. The site has a story, a talk, a paper and a lab.',
     stack: ['Python', 'PyTorch', 'torchvision'],
     image: {
       src: gradcam,
-      alt: 'A cat photo next to its GradCAM heatmap, which is brightest on the face of the cat.',
+      alt: 'A cat photo next to its Grad-CAM heatmap, which is brightest on the face of the cat.',
       width: 604,
       height: 286,
     },
