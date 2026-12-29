@@ -305,7 +305,7 @@
         "value": "46 of 51"
       },
       {
-        "label": "On held-out hands, equal-hand mean",
+        "label": "on hands left out of training, equal-hand mean",
         "value": "78.1%"
       },
       {
@@ -328,7 +328,7 @@
       "paper": "https://asl.prashansa.com.np/paper/",
       "colab": "https://colab.research.google.com/github/Prasha0x0/asl.prashansa.com.np/blob/main/notebooks/asl_colab.ipynb"
     },
-    "alt": "A photographed hand with its thumb and index finger forming the letter L, rendered as points on a dark background.",
+    "alt": "A large photographed hand makes the letter L at the center, with rows of square neural-network feature maps behind it on all sides.",
     "loop": true
   }
 ]
