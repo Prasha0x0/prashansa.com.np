@@ -33,6 +33,7 @@ const more = (p: Showcase) =>
         <li class="lead" id={`work-${p.slug}`}>
           <ProjectMedia project={p} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" />
           <div class="lead__text">
+            <p class="subject caption-1">{p.subject}</p>
             <h3 class="lead__title">
               <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
             </h3>
@@ -65,6 +66,7 @@ const more = (p: Showcase) =>
         <li class="row" id={`work-${p.slug}`}>
           <ProjectMedia project={p} widths={[320, 640]} sizes="(min-width: 768px) 240px, calc(100vw - 48px)" />
           <div class="row__text">
+            <p class="subject caption-1">{p.subject}</p>
             <h3 class="heading-6">
               <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
             </h3>
@@ -122,6 +124,11 @@ const more = (p: Showcase) =>
   .row__text p,
   .earlier p {
     color: var(--ink);
+  }
+
+  .lead__text .subject,
+  .row__text .subject {
+    color: var(--muted);
   }
 
   .leads {

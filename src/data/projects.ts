@@ -19,6 +19,8 @@ export interface ShowcaseLinks {
 
 export interface Showcase {
   slug: string;
+  /** What it is, in two to four plain words. The titles of the sites are often a question. */
+  subject: string;
   title: string;
   tagline: string;
   summary: string;
@@ -32,10 +34,28 @@ export interface Showcase {
 
 const posters = import.meta.glob<ImageMetadata>('../assets/projects/*.webp', { eager: true, import: 'default' });
 
+const subjects: Record<string, string> = {
+  dress: 'Image generation',
+  robolab: 'Robot simulator',
+  'twitter-sentiment': 'Tweet sentiment',
+  'gcn-cora': 'Graph neural networks',
+  'nepali-sentiment': 'Nepali sentiment',
+  pustak: 'Book recommender',
+  'vin-ocr': 'Plate reading, OCR',
+  'cnn-cats-dogs': 'Image classification',
+  asl: 'Sign language letters',
+  penguins: 'Species and clusters',
+  pixeltext: 'Text recognition, OCR',
+  'breast-cancer': 'Model comparison',
+  rag: 'Question retrieval',
+};
+
 export const showcases: Showcase[] = generated.map((p) => {
   const poster = posters[`../assets/projects/${p.slug}.webp`];
   if (!poster) throw new Error(`No poster for ${p.slug}. Run scripts/import-projects.mjs.`);
-  return { ...p, poster };
+  const subject = subjects[p.slug];
+  if (!subject) throw new Error(`No subject for ${p.slug} in src/data/projects.ts.`);
+  return { ...p, poster, subject };
 });
 
 /** The projects that open the section with a large picture. The others are rows. */
