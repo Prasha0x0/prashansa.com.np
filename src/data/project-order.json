@@ -1,15 +1,15 @@
 [
   "dress",
   "robolab",
-  "pustak",
-  "cnn-cats-dogs",
-  "vin-ocr",
-  "asl",
-  "gcn-cora",
   "twitter-sentiment",
+  "gcn-cora",
   "nepali-sentiment",
-  "rag",
+  "pustak",
+  "vin-ocr",
+  "cnn-cats-dogs",
+  "asl",
   "penguins",
   "pixeltext",
-  "breast-cancer"
+  "breast-cancer",
+  "rag"
 ]

@@ -6,6 +6,7 @@
 // The order of the site is src/data/project-order.json. This script writes
 //   src/data/generated/projects.json, src/assets/projects/<slug>.webp and public/loops/<slug>.mp4.
 // It stops on a missing or invalid field, so a half finished card cannot reach the site.
+// A project without a card is left out until its card is there.
 
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -21,6 +22,7 @@ if (!cards) {
 const LINKS = ['site', 'repo', 'lab', 'paper', 'talk', 'colab'];
 const MAX_LOOP = 2.5 * 1024 * 1024;
 const problems = [];
+const waiting = []; // In the order, but without a card yet. They are left out.
 
 const exists = async (path) => (await stat(path).catch(() => null))?.isFile() ?? false;
 
@@ -39,7 +41,7 @@ await mkdir(join(root, 'public/loops'), { recursive: true });
 for (const slug of order) {
   const dir = join(cards, slug);
   if (!(await exists(join(dir, 'card.json')))) {
-    problems.push(`${slug}: no card.json in ${dir}`);
+    waiting.push(slug);
     continue;
   }
   const card = JSON.parse(await readFile(join(dir, 'card.json'), 'utf8'));
@@ -88,4 +90,4 @@ if (problems.length) {
   process.exit(1);
 }
 await writeFile(join(root, 'src/data/generated/projects.json'), `${JSON.stringify(out, null, 2)}\n`);
-console.log(`import-projects: ${out.length} projects`);
+console.log(`import-projects: ${out.length} projects${waiting.length ? `, no card yet: ${waiting.join(', ')}` : ''}`);
