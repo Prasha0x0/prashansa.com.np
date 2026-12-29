@@ -186,7 +186,7 @@
     "slug": "rag",
     "title": "Ask Nepal",
     "tagline": "Ask in Nepali and see where the nearest facts sit on the relief.",
-    "summary": "I checked a collection of Nepal questions and compared word search with multilingual retrieval. Follow three matches across the landscape and see how a close match can still leave a question unanswered.",
+    "summary": "I compared word search with multilingual retrieval on a collection of Nepal questions. Follow three matches across the landscape and see how a close match can still leave a question unanswered.",
     "facts": [
       {
         "label": "Small E5 top result, held-out Nepali",
