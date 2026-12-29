@@ -330,5 +330,41 @@
     },
     "alt": "A large photographed hand makes the letter L at the center, with rows of square neural-network feature maps behind it on all sides.",
     "loop": true
+  },
+  {
+    "slug": "pixeltext",
+    "title": "PixelText",
+    "tagline": "Watch Nepali letters rise from a tea menu, then read your own picture in the browser.",
+    "summary": "I compared how a text reader handles English and Nepali. On synthetic Nepali lines, selecting both languages increased word error. Try a picture and inspect the confidence behind each word, including the ones that came out wrong.",
+    "facts": [
+      {
+        "label": "Synthetic Nepali mean word error, Nepali only",
+        "value": "1.5%"
+      },
+      {
+        "label": "Same lines, Nepali and English",
+        "value": "5.0%"
+      },
+      {
+        "label": "Correct at 90% confidence, synthetic Nepali",
+        "value": "15 of 15"
+      }
+    ],
+    "stack": [
+      "Tesseract.js",
+      "EasyOCR",
+      "WebAssembly",
+      "TypeScript",
+      "three.js"
+    ],
+    "links": {
+      "site": "https://pixeltext.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/pixeltext.prashansa.com.np",
+      "lab": "https://pixeltext.prashansa.com.np/lab/",
+      "paper": "https://pixeltext.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/pixeltext.prashansa.com.np/blob/main/notebooks/pixeltext.ipynb"
+    },
+    "alt": "Raised Devanagari letters cast shadows as a beam crosses the paper menu.",
+    "loop": true
   }
 ]
