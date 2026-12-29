@@ -79,14 +79,14 @@ export const earlier: EarlierProject[] = [
     title: 'DriveAI',
     repo: 'DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation',
     summary:
-      'A Raspberry Pi car that keeps its lane by camera, while a laptop runs YOLOv8n object detection and a heartbeat keeps the link safe.',
+      'I built a Raspberry Pi car that uses a camera to stay in its lane. A laptop runs YOLOv8n to spot objects, and a heartbeat keeps the link safe.',
   },
   {
     id: 'lane',
     title: 'Lane detection under changing light',
     repo: 'Lane_Research',
     summary:
-      'Classical lane detection for shadowed and dark roads, tested on the CULane dataset. It needs no GPU and no training.',
+      'We tested classical lane detection on shadowed and dark roads using CULane. It runs without a GPU or training.',
     team: true,
   },
   {
@@ -94,7 +94,7 @@ export const earlier: EarlierProject[] = [
     title: 'Robot navigation with a DQN',
     repo: 'RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments',
     summary:
-      'A simulated robot learns with a DQN to reach its goal past moving enemies. It sees its surroundings through 36 rays, like a LIDAR.',
+      'We used a DQN to teach a simulated robot to get past moving enemies and reach its goal. It uses 36 rays to sense its surroundings, like lidar.',
     team: true,
   },
 ];

@@ -1,0 +1,334 @@
+[
+  {
+    "slug": "dress",
+    "title": "Nepali Traditional Dress",
+    "tagline": "Explore three Nepali garments in 3D and see how a model draws them.",
+    "summary": "I take you through Haku Patasi, Gunyu Cholo and Bakkhu in 3D. Follow a portrait from noise to cloth, then try judging generated pictures against a garment checklist.",
+    "facts": [
+      {
+        "label": "Mean dress score, Klein with descriptions",
+        "value": "4.52 out of 5"
+      },
+      {
+        "label": "Mean dress score, pre-Klein app (LoRA v2)",
+        "value": "2.74 out of 5"
+      },
+      {
+        "label": "Images in the first comparison",
+        "value": "216"
+      }
+    ],
+    "stack": [
+      "PyTorch",
+      "Diffusers",
+      "Transformers",
+      "PEFT",
+      "Python",
+      "Astro",
+      "Three.js",
+      "Blender"
+    ],
+    "links": {
+      "site": "https://dress.prashansa.com.np",
+      "repo": "https://github.com/Prasha0x0/nepali-dress-lora",
+      "lab": "https://dress.prashansa.com.np/lab/",
+      "paper": "https://dress.prashansa.com.np/paper/",
+      "talk": "https://dress.prashansa.com.np/talk/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/nepali-dress-lora/blob/main/nepali_dress_lora.ipynb"
+    },
+    "alt": "A figure wearing a patterned blue Bakkhu and a striped apron stands on a snowy platform beneath prayer flags, with sharp mountain peaks behind.",
+    "loop": true
+  },
+  {
+    "slug": "robolab",
+    "title": "RoboLab",
+    "tagline": "Drive a simulated rover and follow its sensor readings into a dataset.",
+    "summary": "Steer a four-wheel rover through an obstacle track or furnished apartment. Watch four range sensors fan out in the opening film, then explore the onboard camera, depth returns and matching telemetry in recorded drives.",
+    "facts": [
+      {
+        "label": "Range sensors",
+        "value": "4"
+      },
+      {
+        "label": "Recorded camera frames",
+        "value": "29"
+      },
+      {
+        "label": "Telemetry columns",
+        "value": "119"
+      }
+    ],
+    "stack": [
+      "Astro",
+      "Three.js",
+      "Rapier",
+      "Vite"
+    ],
+    "links": {
+      "site": "https://robolab.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/robolab.prashansa.com.np",
+      "lab": "https://robolab.prashansa.com.np/lab/",
+      "paper": "https://robolab.prashansa.com.np/paper/"
+    },
+    "alt": "A four-wheel rover casts fans of yellow and pale-blue range rays across a painted obstacle track.",
+    "loop": true
+  },
+  {
+    "slug": "twitter-sentiment",
+    "title": "Who saw the answer key?",
+    "tagline": "Move the split lever and watch reworded tweets cross an examination hall.",
+    "summary": "I gave the same classifier two exams. In one, rewordings of a training tweet could turn up on the test. In the other, each family stayed together. Follow a red mark across the aisle, move the lever, then try a sentence with the local sentiment model.",
+    "facts": [
+      {
+        "label": "Grouped-ID SVM test accuracy",
+        "value": "55.35%"
+      },
+      {
+        "label": "Shuffled-row test accuracy, same SVM",
+        "value": "89.98%"
+      },
+      {
+        "label": "Shuffled test rows with training siblings",
+        "value": "14,690 / 14,724"
+      }
+    ],
+    "stack": [
+      "scikit-learn",
+      "TF-IDF",
+      "Python",
+      "three.js",
+      "Astro",
+      "TypeScript"
+    ],
+    "links": {
+      "site": "https://twitter-sentiment.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/twitter-sentiment-analysis",
+      "lab": "https://twitter-sentiment.prashansa.com.np/lab/",
+      "paper": "https://twitter-sentiment.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/twitter-sentiment-analysis/blob/main/notebooks/splits.ipynb"
+    },
+    "alt": "White exam slips lie on two banks of wooden desks. Red strokes cross the centre aisle. A brass accuracy dial sits beside the split lever.",
+    "loop": true
+  },
+  {
+    "slug": "gcn-cora",
+    "title": "What the citations know",
+    "tagline": "Follow a missed paper through two citation steps, then chart your own route.",
+    "summary": "I compared words alone with words and citations across 20 model seeds on Cora’s public split. The brass finder follows paper 1790 as its prediction changes. In the atlas you can walk the same links, inspect the four models’ answers and measure the shortest route between papers.",
+    "facts": [
+      {
+        "label": "GCN mean test accuracy, public split",
+        "value": "82.5%"
+      },
+      {
+        "label": "Words-only mean test accuracy, public split",
+        "value": "58.5%"
+      },
+      {
+        "label": "Hidden test links in top ten from either end",
+        "value": "189 of 527"
+      }
+    ],
+    "stack": [
+      "PyTorch Geometric",
+      "PyTorch",
+      "scikit-learn",
+      "Astro",
+      "three.js"
+    ],
+    "links": {
+      "site": "https://gcn-cora.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/gcn-cora.prashansa.com.np",
+      "lab": "https://gcn-cora.prashansa.com.np/lab/",
+      "paper": "https://gcn-cora.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/gcn-cora.prashansa.com.np/blob/main/notebooks/cora.ipynb"
+    },
+    "alt": "A circular brass finder frames a paper and two branching rings of citation neighbours against a midnight sky.",
+    "loop": true
+  },
+  {
+    "slug": "nepali-sentiment",
+    "title": "What stays after a word?",
+    "tagline": "Follow a Nepali sentence through a letterpress, then test your own words.",
+    "summary": "I traced the memory of four recurrent networks as they read Nepali. Follow the contours left by each word, see which labels clear their cutoffs, and try your own sentence privately. The evidence compares the saved checkpoints with two baselines on public masked text.",
+    "facts": [
+      {
+        "label": "TF-IDF macro F1 · public masked test",
+        "value": "0.700"
+      },
+      {
+        "label": "GRU macro F1 · public masked test",
+        "value": "0.666"
+      },
+      {
+        "label": "All labels macro F1 · public masked test",
+        "value": "0.630"
+      }
+    ],
+    "stack": [
+      "PyTorch",
+      "scikit-learn",
+      "TypeScript",
+      "three.js",
+      "Astro"
+    ],
+    "links": {
+      "site": "https://nepali-sentiment.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/nepali-sentiment.prashansa.com.np",
+      "lab": "https://nepali-sentiment.prashansa.com.np/lab/",
+      "paper": "https://nepali-sentiment.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/nepali-sentiment.prashansa.com.np/blob/main/notebooks/train.ipynb"
+    },
+    "alt": "Five bands of fine bronze and teal contours spread across the bed of a letterpress. The middle pair shows the two directions of the Bi-LSTM.",
+    "loop": true
+  },
+  {
+    "slug": "pustak",
+    "title": "Pustak",
+    "tagline": "Find your next book from a shelf you already love.",
+    "summary": "I built Pustak to find books from a shelf a reader already knows. Explore 100,000 works, import a reading list and see which books contributed to each pick. The catalogue and scorer run in your browser.",
+    "facts": [
+      {
+        "label": "Goodreads cold-book recall@50, tuned text",
+        "value": "11.88%"
+      },
+      {
+        "label": "Same test, base text encoder",
+        "value": "0.77%"
+      },
+      {
+        "label": "Readers in the cold-book comparison",
+        "value": "5,191"
+      }
+    ],
+    "stack": [
+      "scikit-learn",
+      "Polars",
+      "NumPy",
+      "Python",
+      "TypeScript",
+      "three.js",
+      "Astro",
+      "IndexedDB",
+      "Cloudflare Workers"
+    ],
+    "links": {
+      "site": "https://pustak.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/reads.prashansa.com.np",
+      "lab": "https://pustak.prashansa.com.np/lab/",
+      "paper": "https://pustak.prashansa.com.np/paper/"
+    },
+    "alt": "Two wooden shelves hold clothbound books in front of the glowing blue and amber hills of an open atlas.",
+    "loop": true
+  },
+  {
+    "slug": "vin-ocr",
+    "title": "Plate Reader",
+    "tagline": "Follow an identifier from a stamped steel plate to its check digit.",
+    "summary": "I built a reader for vehicle, boat and equipment plates. Follow one invented identifier through the published engine, then change a character to see how the check digit responds.",
+    "facts": [
+      {
+        "label": "Exact outcomes incl. abstentions · 1,769 MB",
+        "value": "69.9%"
+      },
+      {
+        "label": "Earlier reader · same frozen test",
+        "value": "70.5%"
+      },
+      {
+        "label": "Median warm time · local Lambda stand-in",
+        "value": "396 ms"
+      }
+    ],
+    "stack": [
+      "PP-OCRv6",
+      "ONNX Runtime",
+      "Rust",
+      "WebAssembly",
+      "Astro",
+      "three.js"
+    ],
+    "links": {
+      "site": "https://vin-ocr.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/vin-ocr-demo",
+      "lab": "https://vin-ocr.prashansa.com.np/lab/",
+      "paper": "https://vin-ocr.prashansa.com.np/paper/"
+    },
+    "alt": "Raking light across an invented identifier stamped into brushed metal and held by four rivets.",
+    "loop": true
+  },
+  {
+    "slug": "cnn-cats-dogs",
+    "title": "Cats and dogs",
+    "tagline": "Follow a dog photo through two ways of teaching a computer to spot a pet.",
+    "summary": "I compared a small network trained from scratch with a ResNet18 that started with ImageNet weights. Follow a dog photo through the layers in a point-cloud film, then look closely at a dog that ResNet18 called a cat.",
+    "facts": [
+      {
+        "label": "ResNet18 accuracy on 600 test photos",
+        "value": "94.3 %"
+      },
+      {
+        "label": "CNN from scratch on the same 600 photos",
+        "value": "75.2 %"
+      },
+      {
+        "label": "Shared test photos, one split and one seed",
+        "value": "600"
+      }
+    ],
+    "stack": [
+      "PyTorch",
+      "Torchvision",
+      "Python",
+      "Astro",
+      "Three.js"
+    ],
+    "links": {
+      "site": "https://cnn-cats-dogs.prashansa.com.np",
+      "repo": "https://github.com/Prasha0x0/cnn-cats-dogs.prashansa.com.np",
+      "lab": "https://cnn-cats-dogs.prashansa.com.np/lab/",
+      "paper": "https://cnn-cats-dogs.prashansa.com.np/paper/",
+      "talk": "https://cnn-cats-dogs.prashansa.com.np/talk/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/cnn-cats-dogs.prashansa.com.np/blob/main/cnn_cats_dogs.ipynb"
+    },
+    "alt": "An orange tabby and a brown-and-white dog with a teal collar sit side by side on a cream background, both drawn from tiny colored dots.",
+    "loop": true
+  },
+  {
+    "slug": "asl",
+    "title": "ASL letters",
+    "tagline": "Follow a handshape through an image classifier that runs on your device.",
+    "summary": "Follow three photographed handshapes and see how a small network reads L. In the lab, try a sample crop, a file or your camera and see the real model’s responses. The project compares a random split with tests on held-out hands.",
+    "facts": [
+      {
+        "label": "my own photos read after fine-tuning, 0 before",
+        "value": "46 of 51"
+      },
+      {
+        "label": "On held-out hands, equal-hand mean",
+        "value": "78.1%"
+      },
+      {
+        "label": "Random split, saved MyArch",
+        "value": "318 of 378"
+      }
+    ],
+    "stack": [
+      "PyTorch",
+      "ONNX Runtime",
+      "MediaPipe",
+      "Astro",
+      "three.js",
+      "WebAssembly"
+    ],
+    "links": {
+      "site": "https://asl.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/asl.prashansa.com.np",
+      "lab": "https://asl.prashansa.com.np/lab/",
+      "paper": "https://asl.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/asl.prashansa.com.np/blob/main/notebooks/asl_colab.ipynb"
+    },
+    "alt": "A photographed hand with its thumb and index finger forming the letter L, rendered as points on a dark background.",
+    "loop": true
+  }
+]

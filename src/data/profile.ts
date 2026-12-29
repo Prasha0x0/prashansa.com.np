@@ -47,7 +47,7 @@ export const site = {
   url: 'https://prashansa.com.np',
   title: 'Prashansa’s Portfolio',
   description:
-    "I'm Prashansa Tuladhar, a Python, AI and ML practitioner in Kathmandu. Here are my machine learning projects, each with its own site, my CV, my writing and my email.",
+    'I’m Prashansa Tuladhar, a Python, AI and ML practitioner in Kathmandu, and you’ll find a site for each of my machine learning projects, plus my CV, writing and email.',
   repo: 'https://github.com/Prasha0x0/prashansa.com.np',
   locale: 'en-GB',
   timeZone: 'Asia/Kathmandu',
