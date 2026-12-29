@@ -22,7 +22,7 @@ const more = (p: Showcase) =>
   <div class="work__head">
     <h2 id="work-title" class="section__title heading-4">Work</h2>
     <p class="body-3">
-      Each project has its own site with something to try. You can also
+      Each project has its own site with something to try. You can also{' '}
       <a href={hub} data-print-url={shortUrl(hub)}>go through all of them as slides</a>.
     </p>
   </div>
@@ -162,9 +162,9 @@ const more = (p: Showcase) =>
   }
 
   .lead__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-100) var(--s-300);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-100) var(--s-200);
     padding-top: var(--s-100);
     border-top: 1px solid var(--border);
   }
@@ -172,7 +172,7 @@ const more = (p: Showcase) =>
   .lead__facts div {
     display: flex;
     flex-direction: column-reverse;
-    max-width: 15ch;
+    justify-content: flex-end;
   }
 
   .lead__facts dt,
@@ -273,7 +273,11 @@ const more = (p: Showcase) =>
     }
 
     /* The picture changes sides, so the eye walks down the page. */
-    .lead:nth-child(even) > :first-child {
+    .lead:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+
+    .lead:nth-child(even) > :global(.media) {
       order: 2;
     }
   }
