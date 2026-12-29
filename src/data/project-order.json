@@ -4,12 +4,12 @@
   "twitter-sentiment",
   "gcn-cora",
   "nepali-sentiment",
+  "rag",
   "pustak",
   "vin-ocr",
   "cnn-cats-dogs",
   "asl",
   "penguins",
   "pixeltext",
-  "breast-cancer",
-  "rag"
+  "breast-cancer"
 ]

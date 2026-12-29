@@ -183,6 +183,41 @@
     "loop": true
   },
   {
+    "slug": "rag",
+    "title": "Ask Nepal",
+    "tagline": "Ask in Nepali and see where the nearest facts sit on the relief.",
+    "summary": "I checked a collection of Nepal questions and compared word search with multilingual retrieval. Follow three matches across the landscape and see how a close match can still leave a question unanswered.",
+    "facts": [
+      {
+        "label": "Small E5 top result, held-out Nepali",
+        "value": "26 of 30"
+      },
+      {
+        "label": "BM25 top result, same Nepali questions",
+        "value": "0 of 30"
+      },
+      {
+        "label": "Answers corrected",
+        "value": "84 of 200"
+      }
+    ],
+    "stack": [
+      "Multilingual E5",
+      "ONNX Runtime",
+      "Python",
+      "three.js"
+    ],
+    "links": {
+      "site": "https://rag.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/rag.prashansa.com.np",
+      "lab": "https://rag.prashansa.com.np/lab/",
+      "paper": "https://rag.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/rag.prashansa.com.np/blob/main/notebooks/rag.ipynb"
+    },
+    "alt": "Golden lamps rise above the mountains of Nepal, tethered to their locations.",
+    "loop": true
+  },
+  {
     "slug": "pustak",
     "title": "Pustak",
     "tagline": "Find your next book from a shelf you already love.",
