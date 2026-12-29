@@ -43,7 +43,6 @@
   .tagline,
   .contact,
   .footer,
-  .project__art,
   .button,
   .picker,
   #live {
@@ -108,86 +107,52 @@
     line-height: 1.35 !important;
   }
 
-  /* RoboLab: no gallery. The title, the summary, the facts and the URL. */
-  .feature {
-    display: block !important;
-    padding: 0 !important;
-    border: 0 !important;
-    break-inside: avoid;
-  }
-
-  .feature__media,
-  .feature__about,
-  .feature .tag-list,
-  .feature__eyebrow {
+  /* Projects: the title, the tagline, the facts and the URL. No pictures. */
+  .work__head,
+  .media,
+  .row .links,
+  .lead .links,
+  .lead__facts {
     display: none !important;
   }
 
-  .feature__head,
-  .feature__side {
+  .leads,
+  .rows,
+  .earlier,
+  .lead,
+  .row {
     display: block !important;
-  }
-
-  .feature__side {
-    margin-top: 1.5mm;
-  }
-
-  .feature__side > * + * {
-    margin-top: 1.5mm;
-  }
-
-  .facts {
-    display: flex !important;
-    flex-wrap: wrap;
-    gap: 0 5mm !important;
-  }
-
-  .fact {
-    display: flex !important;
-    flex-direction: row-reverse !important;
-    justify-content: flex-end;
-    gap: 1mm !important;
-    padding: 0 !important;
-    background: none !important;
-  }
-
-  .fact dd {
-    font-size: 10pt !important;
-    line-height: 1.35 !important;
-    font-weight: 600;
-  }
-
-  .fact dt {
-    font-size: 10pt !important;
-    color: #000 !important;
-  }
-
-  .feature__action {
-    display: inline !important;
+    margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
-    background: none !important;
-    font-size: 10pt !important;
   }
 
-  .more__title {
-    margin: 4mm 0 2mm !important;
-  }
-
-  .project {
-    display: block !important;
-    padding: 0 !important;
-    border: 0 !important;
-    margin-bottom: 2mm;
+  .lead,
+  .row,
+  .earlier li {
+    margin-bottom: 2mm !important;
     break-inside: avoid;
   }
 
-  .projects {
-    display: block !important;
+  .lead__title {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
   }
 
-  .project > * + * {
-    margin-top: 0.5mm;
+  .row__fact {
+    display: inline-flex !important;
+    gap: 0 1mm !important;
+  }
+
+  .row__fact strong,
+  .row__fact span {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    color: #000 !important;
+  }
+
+  .earlier__title {
+    margin: 4mm 0 2mm !important;
   }
 
   .posts__all {
@@ -200,9 +165,7 @@
     break-after: avoid;
   }
 
-  .project__repo .icon,
-  .project__image,
-  .project__figure {
+  .earlier__repo .icon {
     display: none !important;
   }
 
@@ -217,23 +180,9 @@
     margin-bottom: 1mm !important;
   }
 
-  .tag {
-    border: 0 !important;
-    padding: 0 !important;
-  }
-
-  .tag:not(:last-child)::after {
-    content: ',';
-  }
-
-  .tag-list {
-    gap: 0 1mm !important;
-  }
-
   .entry,
   .post,
-  .skills__row,
-  .project {
+  .skills__row {
     break-inside: avoid;
   }
 

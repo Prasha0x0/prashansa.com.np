@@ -1,144 +1,290 @@
 ---
-import { Picture } from 'astro:assets';
-import Feature from './Feature.astro';
+// All projects in one ranked order: the first ones large, then rows, then older work as text.
 import Icon from './Icon.astro';
-import { asl } from '../data/asl';
-import { projects, repo, shortUrl } from '../data/profile';
-import { robolab } from '../data/robolab';
-import { alsoExplored, wiaProjects } from '../data/wia';
+import ProjectMedia from './ProjectMedia.astro';
+import { repo, shortUrl } from '../data/profile';
+import { earlier, hub, LEADS, showcases, type Showcase } from '../data/projects';
 
-const cards = [...projects, ...wiaProjects];
+const leads = showcases.slice(0, LEADS);
+const rows = showcases.slice(LEADS);
+
+const more = (p: Showcase) =>
+  [
+    { label: 'Code', url: p.links.repo },
+    { label: 'Lab', url: p.links.lab },
+    { label: 'Paper', url: p.links.paper },
+    { label: 'Talk', url: p.links.talk },
+    { label: 'Colab', url: p.links.colab },
+  ].filter((l): l is { label: string; url: string } => Boolean(l.url));
 ---
 
 <section class="section" id="work" aria-labelledby="work-title">
-  <h2 id="work-title" class="section__title heading-4">Work</h2>
-  <div class="features">
-    <Feature feature={robolab} />
-    <Feature feature={asl} variant="secondary" />
+  <div class="work__head">
+    <h2 id="work-title" class="section__title heading-4">Work</h2>
+    <p class="body-3">
+      Each project has its own site with something to try. You can also
+      <a href={hub} data-print-url={shortUrl(hub)}>go through all of them as slides</a>.
+    </p>
   </div>
-  <h3 class="more__title heading-6">More projects</h3>
-  <ul class="projects" role="list">
+
+  <ol class="leads" role="list">
     {
-      cards.map((p) => {
-        const r = p.repo ? repo(p.repo) : null;
-        const Figure = p.figure?.component;
+      leads.map((p) => (
+        <li class="lead" id={`work-${p.slug}`}>
+          <ProjectMedia project={p} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" />
+          <div class="lead__text">
+            <h3 class="lead__title">
+              <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
+            </h3>
+            <p class="lead__tagline title-2">{p.tagline}</p>
+            <p class="body-3">{p.summary}</p>
+            <dl class="lead__facts">
+              {p.facts.map((f) => (
+                <div>
+                  <dt class="caption-2">{f.label}</dt>
+                  <dd class="heading-6">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul class="links body-5" role="list" aria-label={`More about ${p.title}`}>
+              {more(p).map((l) => (
+                <li>
+                  <a href={l.url} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <ol class="rows" role="list" start={LEADS + 1}>
+    {
+      rows.map((p) => (
+        <li class="row" id={`work-${p.slug}`}>
+          <ProjectMedia project={p} widths={[320, 640]} sizes="(min-width: 768px) 240px, calc(100vw - 48px)" />
+          <div class="row__text">
+            <h3 class="heading-6">
+              <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
+            </h3>
+            <p class="body-3">{p.tagline}</p>
+            <ul class="links body-5" role="list" aria-label={`More about ${p.title}`}>
+              {more(p).map((l) => (
+                <li>
+                  <a href={l.url} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="row__fact">
+            <strong class="heading-5">{p.facts[0]!.value}</strong>
+            <span class="caption-2">{p.facts[0]!.label}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h3 class="earlier__title heading-6">Earlier work</h3>
+  <ul class="earlier" role="list">
+    {
+      earlier.map((p) => {
+        const r = repo(p.repo);
         return (
-          <li class="project">
-            {p.image && (
-              <Picture
-                class="project__image"
-                src={p.image.src}
-                alt={p.image.alt}
-                widths={[320, 640]}
-                sizes="(min-width: 768px) 300px, calc(100vw - 80px)"
-                formats={['avif', 'webp']}
-                width={p.image.width}
-                height={p.image.height}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            {Figure && (
-              <div class="project__figure">
-                <Figure titleId={`${p.id}-figure`} title={p.figure!.title} />
-              </div>
-            )}
-            <h4 class="title-2">{p.title}</h4>
-            {p.team && <p class="project__team caption-1">Team project</p>}
-            <p class="project__summary body-6">{p.summary}</p>
-            <p class="project__stack caption-2">{p.stack.join(', ')}</p>
-            {p.site && (
-              <a class="project__site body-5" href={p.site.url} data-print-url={shortUrl(p.site.url)}>
-                <strong>{p.site.label}</strong>
-              </a>
-            )}
-            {r && (
-              <a class="project__repo body-5" href={r.url} data-print-url={shortUrl(r.url)}>
-                <Icon name="github" size={18} />
-                View code on GitHub
-              </a>
-            )}
+          <li>
+            <h4 class="title-3">{p.title}</h4>
+            <p class="body-6">
+              {p.team && 'Team project. '}
+              {p.summary}
+            </p>
+            <a class="earlier__repo body-5" href={r.url} aria-label={`Code: ${p.title}`} data-print-url={shortUrl(r.url)}>
+              <Icon name="github" size={18} />
+              Code
+            </a>
           </li>
         );
       })
     }
   </ul>
-  <p class="also body-6">{alsoExplored}</p>
 </section>
 
 <style>
-  .features {
-    display: grid;
-    gap: var(--s-300);
-  }
-
-  .more__title {
-    margin: var(--s-600) 0 var(--s-200);
-  }
-
-  .projects {
-    display: grid;
-    gap: 0 var(--s-400);
-  }
-
-  .project {
+  .work__head {
     display: grid;
     gap: var(--s-75);
-    align-content: start;
+    max-width: var(--prose);
+    margin-bottom: var(--s-400);
+  }
+
+  .work__head p,
+  .lead__text p,
+  .row__text p,
+  .earlier p {
+    color: var(--ink);
+  }
+
+  .leads {
+    display: grid;
+    gap: var(--s-700);
+  }
+
+  .lead {
+    display: grid;
+    gap: var(--s-200);
+  }
+
+  .lead__text {
+    display: grid;
+    gap: var(--s-100);
+    align-content: center;
+  }
+
+  .lead__title {
+    font: 480 clamp(1.75rem, 3.4vw, 2.5rem) / 1.1 var(--display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .lead__title a,
+  .row__text h3 a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--border);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+    transition: text-decoration-color var(--t-colour) var(--ease);
+  }
+
+  .lead__title a:hover,
+  .row__text h3 a:hover {
+    text-decoration-color: var(--link);
+  }
+
+  .lead__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-100) var(--s-300);
+    padding-top: var(--s-100);
+    border-top: 1px solid var(--border);
+  }
+
+  .lead__facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    max-width: 15ch;
+  }
+
+  .lead__facts dt,
+  .row__fact span {
+    color: var(--muted);
+  }
+
+  .lead__facts dd,
+  .row__fact strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-200);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .rows {
+    display: grid;
+    margin-top: var(--s-700);
+  }
+
+  .row {
+    display: grid;
+    gap: var(--s-100);
     padding-block: var(--s-300);
     border-top: 1px solid var(--border);
   }
 
-  .project :global(.project__image),
-  .project__figure {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    margin-bottom: var(--s-75);
-  }
-
-  .project__figure {
+  .row__text {
     display: grid;
-    place-items: center;
-    padding: var(--s-100);
-    background: var(--paper);
+    gap: var(--s-50);
+    align-content: center;
   }
 
-  .project__team {
-    margin-top: calc(-1 * var(--s-50));
-    color: var(--muted);
+  .row__fact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-75);
   }
 
-  .project__summary {
-    color: var(--ink);
+  .earlier__title {
+    margin: var(--s-600) 0 var(--s-100);
   }
 
-  .project__stack {
-    color: var(--muted);
+  .earlier {
+    display: grid;
+    gap: var(--s-300) var(--s-400);
+    padding-top: var(--s-200);
+    border-top: 1px solid var(--border);
   }
 
-  .project__site,
-  .project__repo {
+  .earlier li {
+    display: grid;
+    gap: var(--s-50);
+    align-content: start;
+  }
+
+  .earlier__repo {
     display: inline-flex;
     align-items: center;
-    gap: var(--s-75);
     justify-self: start;
-    margin-top: var(--s-50);
-  }
-
-  .also {
-    margin-top: var(--s-300);
-    color: var(--ink);
-    max-width: var(--prose);
+    gap: var(--s-75);
+    min-height: 44px;
   }
 
   @media (min-width: 768px) {
-    .projects {
+    .row {
+      grid-template-columns: 240px minmax(0, 1fr) 140px;
+      gap: var(--s-300);
+      align-items: center;
+    }
+
+    .row__fact {
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .earlier {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lead {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--s-500);
+    }
+
+    /* The picture changes sides, so the eye walks down the page. */
+    .lead:nth-child(even) > :first-child {
+      order: 2;
+    }
+  }
+
+  @media print {
+    .leads {
+      gap: var(--s-200);
+    }
+
+    .row {
+      padding-block: var(--s-100);
     }
   }
 </style>

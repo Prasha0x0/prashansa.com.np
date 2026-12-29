@@ -31,10 +31,10 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 ## Where things are
 
 - `src/data/profile.ts`: all facts and copy, typed. Change the text here.
-- `src/data/robolab.ts`: the RoboLab feature (text, facts, tags and the gallery list). To swap the shots, replace the files in `src/assets/robolab/` and edit the list (file name, caption, alt text) in gallery order.
-- `src/data/asl.ts`: the second, smaller feature. Its figures are inline SVG components in `src/components/figures/`, drawn in the site colours, so they work in both themes.
-- `src/data/wia.ts`: the project cards for work made with Women in AI Nepal. That work is private, so the cards have no links.
-- `src/components/Feature.astro`: the featured project block (`primary` or `secondary`). The data shape is in `src/data/feature.ts`.
+- `src/data/project-order.json`: the order of the projects in the Work section. The first three are large, the others are rows.
+- `src/data/projects.ts`: the shape of a project, and the text of the earlier work that has no site.
+- `scripts/import-projects.mjs`: reads one folder for each project (`card.json`, `poster.webp`, `loop.mp4`) and writes `src/data/generated/projects.json`, `src/assets/projects/` and `public/loops/`. To add a project, add its folder and its place in the order, then run `node scripts/import-projects.mjs <cards folder>`.
+- `src/scripts/loops.ts`: plays the silent loop of a project while it is on screen. It has a pause button and waits for a click with reduced motion or data saver.
 - `src/data/generated/*.json`: Medium and GitHub data. `npm run refresh` writes these files, and the weekly `refresh.yml` workflow commits them. The build does not use the network for data.
 - `src/components/`: the page sections.
 - `src/styles/`: tokens, text styles, layout and print CSS.

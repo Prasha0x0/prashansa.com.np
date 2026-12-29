@@ -1,0 +1,97 @@
+---
+// The picture of a project. With JS, loops.ts plays the short loop over it while it is on screen
+// and shows the pause button. Without JS, or with reduced motion, the picture stays.
+import { Picture } from 'astro:assets';
+import type { Showcase } from '../data/projects';
+
+interface Props {
+  project: Showcase;
+  widths: number[];
+  sizes: string;
+}
+
+const { project: p, widths, sizes } = Astro.props;
+---
+
+<div class="media" data-loop={p.loop ? `/loops/${p.slug}.mp4` : undefined}>
+  <Picture
+    class="media__poster"
+    src={p.poster}
+    alt={p.alt}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    width={1600}
+    height={1000}
+    loading="lazy"
+    decoding="async"
+  />
+  {
+    p.loop && (
+      <button class="media__toggle caption-3" type="button" data-loop-toggle data-name={p.title} hidden>
+        Pause
+      </button>
+    )
+  }
+</div>
+
+<style>
+  .media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: oklch(20% 0.012 265);
+  }
+
+  .media :global(.media__poster),
+  .media :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media :global(video) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--t-colour) var(--ease);
+  }
+
+  .media :global(video.is-playing) {
+    opacity: 1;
+  }
+
+  .media__toggle {
+    position: absolute;
+    right: var(--s-75);
+    bottom: var(--s-75);
+    min-width: 44px;
+    min-height: 32px;
+    padding: var(--s-50) var(--s-100);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .media__toggle[hidden] {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .media__toggle {
+      min-height: 44px;
+    }
+  }
+
+  @media print {
+    .media :global(video),
+    .media__toggle {
+      display: none;
+    }
+  }
+</style>

@@ -41,33 +41,6 @@
       ],
       "homepage": "",
       "pushedAt": "2026-07-25"
-    },
-    {
-      "name": "twitter-sentiment-analysis",
-      "fullName": "Prasha0x0/twitter-sentiment-analysis",
-      "url": "https://github.com/Prasha0x0/twitter-sentiment-analysis",
-      "description": "Tweet sentiment with TF-IDF and linear models, and an honest split by tweet ID (scikit-learn)",
-      "topics": [],
-      "homepage": "",
-      "pushedAt": "2026-12-11"
-    },
-    {
-      "name": "cnn-cats-dogs.prashansa.com.np",
-      "fullName": "Prasha0x0/cnn-cats-dogs.prashansa.com.np",
-      "url": "https://github.com/Prasha0x0/cnn-cats-dogs.prashansa.com.np",
-      "description": "Train a CNN from scratch and fine-tune ResNet18 on the same pet photos. Explore the results, mistakes and Grad-CAM maps in a browser or Colab.",
-      "topics": [
-        "computer-vision",
-        "google-colab",
-        "grad-cam",
-        "image-classification",
-        "pytorch",
-        "resnet18",
-        "torchvision",
-        "transfer-learning"
-      ],
-      "homepage": "https://cnn-cats-dogs.prashansa.com.np",
-      "pushedAt": "2026-12-23"
     }
   ]
 }

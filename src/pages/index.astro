@@ -10,7 +10,7 @@ import Tagline from '../components/Tagline.astro';
 import Work from '../components/Work.astro';
 import Writing from '../components/Writing.astro';
 import { certifications, education, links, person, site, skills } from '../data/profile';
-import { robolab } from '../data/robolab';
+import { showcases } from '../data/projects';
 
 const personId = `${site.url}/#person`;
 const jsonLd = {
@@ -38,13 +38,19 @@ const jsonLd = {
       knowsAbout: skills.flatMap((s) => s.items),
     },
     {
-      '@type': 'SoftwareApplication',
-      name: robolab.title,
-      url: robolab.url,
-      description: robolab.summary,
-      applicationCategory: 'Robotics simulation',
-      operatingSystem: 'Web browser',
-      author: { '@id': personId },
+      '@type': 'ItemList',
+      name: 'Projects',
+      itemListElement: showcases.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: p.title,
+          url: p.links.site,
+          description: p.tagline,
+          author: { '@id': personId },
+        },
+      })),
     },
   ],
 };

@@ -9,12 +9,11 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const OUT = new URL('../src/data/generated/', import.meta.url);
 const FEED = 'https://medium.com/feed/@prashansatuladhar';
 const OWNER = 'Prasha0x0';
+// Repos that the page shows with data from GitHub: the earlier work in src/data/projects.ts.
 const REPOS = [
   'Lane_Research',
   'DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation',
   'RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments',
-  'twitter-sentiment-analysis',
-  'cnn-cats-dogs.prashansa.com.np',
 ];
 const UA = 'prashansa.com.np data refresh (+https://prashansa.com.np)';
 

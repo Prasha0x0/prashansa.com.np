@@ -1,8 +1,6 @@
 // All hand-written facts and copy for the site. Facts come from the design spec, section 4.
 // Do not add facts that have no source there.
 
-import type { ImageMetadata } from 'astro';
-import type { FigureComponent } from './feature';
 import github from './generated/github.json';
 import medium from './generated/medium.json';
 
@@ -37,23 +35,6 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface Project {
-  id: string;
-  title: string;
-  /** Live project site, shown as the first link on the card. */
-  site?: Link;
-  /** Public GitHub repo name. Private work has none, so the card has no link. */
-  repo?: string;
-  /** One or two sentences for the compact card. */
-  summary: string;
-  stack: string[];
-  /** A team project: the copy says "we". Teammates are not named. */
-  team?: boolean;
-  /** A small image for the card: a raster image or an inline SVG figure. */
-  image?: { src: ImageMetadata; alt: string; width: number; height: number };
-  figure?: { component: FigureComponent; title: string };
-}
-
 export interface Post {
   title: string;
   url: string;
@@ -66,7 +47,7 @@ export const site = {
   url: 'https://prashansa.com.np',
   title: 'Prashansa’s Portfolio',
   description:
-    "I'm Prashansa Tuladhar, a Python, AI and ML practitioner in Kathmandu. Here are my computer vision and reinforcement learning projects, my CV, my writing and my email.",
+    "I'm Prashansa Tuladhar, a Python, AI and ML practitioner in Kathmandu. Here are my machine learning projects, each with its own site, my CV, my writing and my email.",
   repo: 'https://github.com/Prasha0x0/prashansa.com.np',
   locale: 'en-GB',
   timeZone: 'Asia/Kathmandu',
@@ -107,35 +88,6 @@ export const about = [
   "I use Python for all of it, with OpenCV and PyTorch. Lately I have been learning quantum computing with Qiskit. When I'm away from code, I read and write literature.",
 ];
 
-export const projects: Project[] = [
-  {
-    id: 'lane',
-    title: 'Lane detection under changing light',
-    repo: 'Lane_Research',
-    summary:
-      'Lane detection for shadowed and dark roads that needs no GPU and no training. On the CULane dataset it reached 71.7% accuracy, and 70.8% at night.',
-    stack: ['Python', 'OpenCV'],
-    team: true,
-  },
-  {
-    id: 'driveai',
-    title: 'DriveAI',
-    repo: 'DriveAI-A-Vision-Powered-Prototype-for-Self-Driving-Car-Navigation',
-    summary:
-      'A Raspberry Pi car that keeps its lane by camera, while a laptop runs YOLOv8n object detection and a heartbeat keeps the link safe.',
-    stack: ['Python', 'OpenCV', 'YOLOv8n', 'sockets', 'Raspberry Pi'],
-  },
-  {
-    id: 'dqn',
-    title: 'Robot navigation with a DQN',
-    repo: 'RL-Based-Autonomous-Robot-Navigation-in-Dynamic-Environments',
-    summary:
-      'A simulated robot learns with a DQN to reach its goal past moving enemies. It sees its surroundings through 36 rays, like a LIDAR.',
-    stack: ['Python', 'PyTorch', 'Gymnasium', 'Pygame'],
-    team: true,
-  },
-];
-
 export const experience: Entry[] = [
   // Hidden for now: not shown on the site.
   // {
@@ -152,7 +104,7 @@ export const experience: Entry[] = [
     orgUrl: 'https://incessantrain.com/',
     place: 'Nepal',
     dates: 'Since Sep 2026',
-    note: 'An animation and visual effects studio. I took part through Women in AI Nepal.',
+    note: 'An animation and visual effects studio. I took part through WIA Nepal.',
   },
   {
     title: 'Vice President',
@@ -164,7 +116,7 @@ export const experience: Entry[] = [
 export const education: Entry[] = [
   {
     title: 'Participated',
-    org: 'Women in AI Nepal',
+    org: 'WIA Nepal',
     note: 'An AI and ML programme.',
     orgUrl: 'https://www.wianepal.org/',
     dates: '2026',

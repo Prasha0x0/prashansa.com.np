@@ -1,6 +1,6 @@
 import { initClock } from './clock';
 import { initCopy, initPrint } from './copy';
-import { initGallery } from './gallery';
+import { initLoops } from './loops';
 import { initNav } from './nav';
 import { initPicker } from './picker';
 import { initSceneLoader } from './scene-loader';
@@ -13,6 +13,6 @@ initClock();
 initCopy();
 initPrint();
 initTagline();
-initGallery();
+initLoops();
 initPicker();
 initSceneLoader();
