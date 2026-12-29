@@ -46,16 +46,16 @@
     "summary": "Steer a four-wheel rover through an obstacle track or furnished apartment. Watch four range sensors fan out in the opening film, then explore the onboard camera, depth returns and matching telemetry in recorded drives.",
     "facts": [
       {
-        "label": "Range sensors",
-        "value": "4"
+        "label": "Telemetry columns per recorded sample",
+        "value": "119"
       },
       {
-        "label": "Recorded camera frames",
+        "label": "Camera frames to replay across two drives",
         "value": "29"
       },
       {
-        "label": "Telemetry columns",
-        "value": "119"
+        "label": "Depth hits in the film’s final measured frame",
+        "value": "140"
       }
     ],
     "stack": [
@@ -329,6 +329,41 @@
       "colab": "https://colab.research.google.com/github/Prasha0x0/asl.prashansa.com.np/blob/main/notebooks/asl_colab.ipynb"
     },
     "alt": "A large photographed hand makes the letter L at the center, with rows of square neural-network feature maps behind it on all sides.",
+    "loop": true
+  },
+  {
+    "slug": "penguins",
+    "title": "The line that turns around",
+    "tagline": "Separate a colony by species and watch one falling line become three rising lines.",
+    "summary": "I plotted bill length against depth for 342 Palmer penguins. Across the colony longer bills tend to be shallower. Within each species they tend to be deeper. Drag the birds apart to see the reversal, then build a bird and meet its nearest measured neighbour.",
+    "facts": [
+      {
+        "label": "Bill correlation across all species",
+        "value": "−0.235"
+      },
+      {
+        "label": "Within Chinstrap",
+        "value": "+0.654"
+      },
+      {
+        "label": "Within Gentoo",
+        "value": "+0.643"
+      }
+    ],
+    "stack": [
+      "scikit-learn",
+      "Python",
+      "three.js",
+      "Astro"
+    ],
+    "links": {
+      "site": "https://penguins.prashansa.com.np/",
+      "repo": "https://github.com/Prasha0x0/penguins.prashansa.com.np",
+      "lab": "https://penguins.prashansa.com.np/lab/",
+      "paper": "https://penguins.prashansa.com.np/paper/",
+      "colab": "https://colab.research.google.com/github/Prasha0x0/penguins.prashansa.com.np/blob/main/notebooks/penguins.ipynb"
+    },
+    "alt": "Three species of penguin stand on snow in a colony under a low orange sun.",
     "loop": true
   },
   {
