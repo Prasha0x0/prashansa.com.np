@@ -115,6 +115,11 @@
     display: none !important;
   }
 
+  /* On screen the number stands at the right. Here it stands under the words. */
+  .row__fact {
+    text-align: left !important;
+  }
+
   .leads,
   .rows,
   .earlier,
