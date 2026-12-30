@@ -108,11 +108,10 @@
   }
 
   /* Projects: the title, the tagline, the facts and the URL. No pictures. */
-  .work__head,
+  .work__head p,
   .media,
   .row .links,
-  .lead .links,
-  .lead__facts {
+  .lead .links {
     display: none !important;
   }
 
