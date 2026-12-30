@@ -117,6 +117,7 @@
 
   /* On screen the number stands at the right. Here it stands under the words. */
   .row__fact {
+    align-items: flex-start !important;
     text-align: left !important;
   }
 
