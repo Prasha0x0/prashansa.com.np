@@ -5,11 +5,11 @@
   "gcn-cora",
   "nepali-sentiment",
   "rag",
+  "breast-cancer",
   "pustak",
   "vin-ocr",
   "cnn-cats-dogs",
   "asl",
   "penguins",
-  "pixeltext",
-  "breast-cancer"
+  "pixeltext"
 ]
