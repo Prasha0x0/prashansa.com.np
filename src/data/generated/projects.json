@@ -3,7 +3,7 @@
     "slug": "dress",
     "title": "Nepali Traditional Dress",
     "tagline": "Explore three Nepali garments in 3D and see how a model draws them.",
-    "summary": "I take you through Haku Patasi, Gunyu Cholo and Bakkhu in 3D. Follow a portrait from noise to cloth, then try judging generated pictures against a garment checklist.",
+    "summary": "My app draws Haku Patasi, Gunyu Cholo and Bakkhu from a short prompt in English, Nepali or romanized Nepali. Follow a portrait from noise to cloth, walk around three garments in 3D, then judge generated pictures against a garment checklist.",
     "facts": [
       {
         "label": "Mean AI rating of the dress, newest model",
