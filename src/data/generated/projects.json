@@ -43,7 +43,7 @@
     "slug": "robolab",
     "title": "RoboLab",
     "tagline": "Drive a simulated rover and follow its sensor readings into a dataset.",
-    "summary": "Steer a four-wheel rover through an obstacle track or furnished apartment. Watch four range sensors fan out in the opening film, then explore the onboard camera, depth returns and matching telemetry in recorded drives.",
+    "summary": "Steer a four-wheel rover through an obstacle track, a furnished apartment or a busy school canteen. Four range sensors fan out, people walk past, and the brake answers. Record a drive and take its camera frames, depth and sensor readings home as a dataset.",
     "facts": [
       {
         "label": "Values recorded at each step of a drive",
@@ -54,8 +54,8 @@
         "value": "29"
       },
       {
-        "label": "Depth hits in the film’s final measured frame",
-        "value": "140"
+        "label": "Rooms to drive in: track, apartment, canteen",
+        "value": "3"
       }
     ],
     "stack": [
