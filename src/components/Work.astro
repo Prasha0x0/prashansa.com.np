@@ -23,7 +23,7 @@ const more = (p: Showcase) =>
     <h2 id="work-title" class="section__title heading-4">Work</h2>
     <p class="body-3">
       I’ve put something to try on each project’s site, and you can{' '}
-      <a href={hub} data-print-url={shortUrl(hub)}>flip through the whole set as slides</a>.
+      <a href={hub} target="_blank" rel="noopener" data-print-url={shortUrl(hub)}>flip through the whole set as slides</a>.
     </p>
   </div>
 
@@ -35,7 +35,7 @@ const more = (p: Showcase) =>
           <div class="lead__text">
             <p class="subject caption-1">{p.subject}</p>
             <h3 class="lead__title">
-              <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
+              <a href={p.links.site} target="_blank" rel="noopener" data-print-url={shortUrl(p.links.site)}>{p.title}</a>
             </h3>
             <p class="lead__tagline title-2">{p.tagline}</p>
             <p class="body-3">{p.summary}</p>
@@ -50,7 +50,7 @@ const more = (p: Showcase) =>
             <ul class="links body-5" role="list" aria-label={`More about ${p.title}`}>
               {more(p).map((l) => (
                 <li>
-                  <a href={l.url} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
+                  <a href={l.url} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.title}, opens in a new page`}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -68,13 +68,13 @@ const more = (p: Showcase) =>
           <div class="row__text">
             <p class="subject caption-1">{p.subject}</p>
             <h3 class="heading-6">
-              <a href={p.links.site} data-print-url={shortUrl(p.links.site)}>{p.title}</a>
+              <a href={p.links.site} target="_blank" rel="noopener" data-print-url={shortUrl(p.links.site)}>{p.title}</a>
             </h3>
             <p class="body-3">{p.tagline}</p>
             <ul class="links body-5" role="list" aria-label={`More about ${p.title}`}>
               {more(p).map((l) => (
                 <li>
-                  <a href={l.url} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
+                  <a href={l.url} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.title}, opens in a new page`}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -100,7 +100,7 @@ const more = (p: Showcase) =>
               {p.team && 'Team project. '}
               {p.summary}
             </p>
-            <a class="earlier__repo body-5" href={r.url} aria-label={`Code: ${p.title}`} data-print-url={shortUrl(r.url)}>
+            <a class="earlier__repo body-5" href={r.url} target="_blank" rel="noopener" aria-label={`Code: ${p.title}`} data-print-url={shortUrl(r.url)}>
               <Icon name="github" size={18} />
               Code
             </a>
