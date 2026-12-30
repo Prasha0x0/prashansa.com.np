@@ -44,7 +44,7 @@ const subjects: Record<string, string> = {
   'vin-ocr': 'Plate reading, OCR',
   'cnn-cats-dogs': 'Image classification',
   asl: 'Sign language letters',
-  penguins: 'Species and clusters',
+  penguins: 'Simpson’s paradox',
   pixeltext: 'Text recognition, OCR',
   'breast-cancer': 'Model comparison',
   rag: 'Question retrieval',
