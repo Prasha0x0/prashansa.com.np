@@ -142,7 +142,7 @@ export const certifications: Entry[] = [
     org: 'IBM',
     dates: 'Aug 2026',
     links: [
-      { label: 'View badge', url: 'https://www.ibm.com/training/badge/qiskit-global-summer-school-2026-quantum-fundamenta' },
+      { label: 'View badge', url: 'https://www.ibm.com/training/badge/qiskit-global-summer-school-2026-quantum-excellence' },
       { label: 'About the programme', url: 'https://www.ibm.com/quantum/blog/qiskit-summer-school-2026', quiet: true },
     ],
   },
