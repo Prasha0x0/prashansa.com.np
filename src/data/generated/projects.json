@@ -46,7 +46,7 @@
     "summary": "Steer a four-wheel rover through an obstacle track or furnished apartment. Watch four range sensors fan out in the opening film, then explore the onboard camera, depth returns and matching telemetry in recorded drives.",
     "facts": [
       {
-        "label": "Telemetry columns per recorded sample",
+        "label": "Values recorded at each step of a drive",
         "value": "119"
       },
       {
@@ -197,7 +197,7 @@
         "value": "0 of 30"
       },
       {
-        "label": "Facts corrected in the collection",
+        "label": "Answers corrected",
         "value": "84 of 200"
       }
     ],
@@ -221,7 +221,7 @@
     "slug": "breast-cancer",
     "title": "Where fourteen models disagree",
     "tagline": "Follow one sample through a seven-to-seven vote, then explore the other 568.",
-    "summary": "Study project, not for medical use. I compared fourteen models on the Wisconsin dataset. All fourteen agreed on 495 samples in descriptive folds. Three of those unanimous predictions differed from the recorded class. The atlas shows each vote beside the measurements.",
+    "summary": "I compared fourteen models on the Wisconsin breast cancer dataset. All fourteen agreed on 495 samples in descriptive folds. Three of those unanimous predictions differed from the recorded class. The atlas shows each vote beside the measurements.",
     "facts": [
       {
         "label": "All fourteen models agreed",
