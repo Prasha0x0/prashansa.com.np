@@ -6,11 +6,11 @@
     "summary": "I take you through Haku Patasi, Gunyu Cholo and Bakkhu in 3D. Follow a portrait from noise to cloth, then try judging generated pictures against a garment checklist.",
     "facts": [
       {
-        "label": "Mean dress score, Klein with descriptions",
+        "label": "Mean AI rating of the dress, newest model",
         "value": "4.52 out of 5"
       },
       {
-        "label": "Mean dress score, pre-Klein app (LoRA v2)",
+        "label": "Same rating, earlier model (LoRA v2)",
         "value": "2.74 out of 5"
       },
       {
@@ -80,11 +80,11 @@
     "summary": "I gave the same classifier two exams. In one, rewordings of a training tweet could turn up on the test. In the other, each family stayed together. Follow a red mark across the aisle, move the lever, then try a sentence with the local sentiment model.",
     "facts": [
       {
-        "label": "Grouped-ID SVM test accuracy",
+        "label": "Accuracy when rewordings stay together",
         "value": "55.35%"
       },
       {
-        "label": "Shuffled-row test accuracy, same SVM",
+        "label": "Same model, shuffled rows",
         "value": "89.98%"
       },
       {
@@ -153,15 +153,15 @@
     "summary": "I traced the memory of four recurrent networks as they read Nepali. Follow the contours left by each word, see which labels clear their cutoffs, and try your own sentence privately. The evidence compares the saved checkpoints with two baselines on public masked text.",
     "facts": [
       {
-        "label": "TF-IDF macro F1 · public masked test",
+        "label": "Simple word-count model, macro F1 out of 1",
         "value": "0.700"
       },
       {
-        "label": "GRU macro F1 · public masked test",
+        "label": "Best neural network (GRU), same test",
         "value": "0.666"
       },
       {
-        "label": "All labels macro F1 · public masked test",
+        "label": "Always guessing every label, same test",
         "value": "0.630"
       }
     ],
@@ -197,7 +197,7 @@
         "value": "0 of 30"
       },
       {
-        "label": "Answers corrected",
+        "label": "Facts corrected in the collection",
         "value": "84 of 200"
       }
     ],
@@ -259,11 +259,11 @@
     "summary": "I built Pustak to find books from a shelf a reader already knows. Explore 100,000 works, import a reading list and see which books contributed to each pick. The catalogue and scorer run in your browser.",
     "facts": [
       {
-        "label": "Goodreads cold-book recall@50, tuned text",
+        "label": "Unseen books found in the top 50 picks, tuned model",
         "value": "11.88%"
       },
       {
-        "label": "Same test, base text encoder",
+        "label": "Same test, model before tuning",
         "value": "0.77%"
       },
       {
@@ -298,11 +298,11 @@
     "summary": "I built a reader for vehicle, boat and equipment plates. Follow one invented identifier through the published engine, then change a character to see how the check digit responds.",
     "facts": [
       {
-        "label": "Exact outcomes incl. abstentions · 1,769 MB",
+        "label": "Test photos with the right outcome",
         "value": "69.9%"
       },
       {
-        "label": "Earlier reader · same frozen test",
+        "label": "Earlier reader, same test photos",
         "value": "70.5%"
       },
       {
@@ -335,11 +335,11 @@
     "facts": [
       {
         "label": "ResNet18 accuracy on 600 test photos",
-        "value": "94.3 %"
+        "value": "94.3%"
       },
       {
         "label": "CNN from scratch on the same 600 photos",
-        "value": "75.2 %"
+        "value": "75.2%"
       },
       {
         "label": "Shared test photos, one split and one seed",
@@ -371,11 +371,11 @@
     "summary": "Follow three photographed handshapes and see how a small network reads L. In the lab, try a sample crop, a file or your camera and see the real model’s responses. The project compares a random split with tests on held-out hands.",
     "facts": [
       {
-        "label": "my own photos read after fine-tuning, 0 before",
+        "label": "My own photos read after fine-tuning, 0 before",
         "value": "46 of 51"
       },
       {
-        "label": "on hands left out of training, equal-hand mean",
+        "label": "Mean accuracy on hands left out of training",
         "value": "78.1%"
       },
       {
