@@ -202,7 +202,6 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
   }
 
   .motion:hover { text-decoration: underline; }
-  @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
   .picker__button {
     display: inline-flex;
     align-items: center;
@@ -265,11 +264,9 @@ const pickerScenes = SCENES.filter((s) => s.inPicker);
   }
 
 
-  @media (prefers-reduced-motion: no-preference) {
-    .topbar__mark:hover :global(img) { transform: scale(1.05); }
-    .topbar__theme:hover :global(svg) { transform: rotate(18deg); }
-    .topbar__theme :global(svg) { transition: transform 300ms var(--ease); }
-  }
+  .topbar__mark:hover :global(img) { transform: scale(1.05); }
+  .topbar__theme:hover :global(svg) { transform: rotate(18deg); }
+  .topbar__theme :global(svg) { transition: transform 300ms var(--ease); }
 
   @media (max-width: 850px) {
     .topbar__mark span { display: none; }

@@ -19,9 +19,7 @@
     scroll-padding-top: var(--s-900);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
+  html { scroll-behavior: smooth; }
 
   body {
     font-size: 1rem;
@@ -55,12 +53,6 @@
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 
 @layer utilities {
   .visually-hidden {

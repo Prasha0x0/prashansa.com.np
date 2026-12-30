@@ -4,7 +4,7 @@ The personal site and CV of Prashansa Tuladhar. It is one static page and a 404 
 
 The site is built with Astro. All facts are in the HTML, so the page works without JavaScript. Small scripts add the theme toggle, the live Kathmandu time, the copy button, the scene picker and the tagline reveal.
 
-Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The mountain button in the header opens the landscape picker. Visitors can pause motion there, and their choice is remembered. The live scene does not start when the reader asks for reduced motion, when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). The painting stays visible in all cases.
+Behind the page is a calm scene. A still poster image of the scene shows first. The live three.js scene starts after the page is idle, on the first scroll, pointer move, tap or key press, or 3 seconds later, and fades in over the poster. The mountain button in the header opens the landscape picker. Visitors can pause motion there, and their choice is remembered. The scene and the project films also move when the system asks for less motion. The live scene does not start when Save-Data is on, on devices with 2 GB of memory or less, without WebGL2, or when the browser has no GPU (software rendering). The painting stays visible in all cases.
 
 ## Run it
 
@@ -34,7 +34,7 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 - `src/data/project-order.json`: the order of the projects in the Work section. The first three are large, the others are rows.
 - `src/data/projects.ts`: the shape of a project, and the text of the earlier work that has no site.
 - `scripts/import-projects.mjs`: reads one folder for each project (`card.json`, `poster.webp`, `loop.mp4`) and writes `src/data/generated/projects.json`, `src/assets/projects/` and `public/loops/`. To add a project, add its folder, its place in the order and its short subject in `subjects` in `src/data/projects.ts`, then run `node scripts/import-projects.mjs <cards folder>`.
-- `src/scripts/loops.ts`: plays the silent loop of a project while it is on screen. It has a pause button and waits for a click with reduced motion or data saver.
+- `src/scripts/loops.ts`: plays the silent loop of a project while it is on screen. It has a pause button and waits for a click with data saver.
 - `src/data/generated/*.json`: Medium and GitHub data. `npm run refresh` writes these files, and the weekly `refresh.yml` workflow commits them. The build does not use the network for data.
 - `src/components/`: the page sections.
 - `src/styles/`: tokens, text styles, layout and print CSS.
@@ -48,7 +48,7 @@ npx wrangler dev  # serve dist as Cloudflare serves it, with dist/_headers
 
 The small articulated parts in `src/scene/actors/` use the same AVIF that the browser has loaded for the background. Their outlines and pivots are in source pixels, 1672 × 941 in landscape and 840 × 1493 in portrait. The tall composition also covers nearly square windows. The crop applies to the entire scene so joints, lamps and water remain aligned. If a painting changes, check its joints in both colours. The boat carries the dog and traveler, and each duck has its own neck motion. Other scenes use small gestures with pauses between them.
 
-The browser draws each part once, then animates rotation and translation with the Web Animations API. These gestures can play without WebGL. They respect the pause control, reduced motion, Save-Data and the memory threshold, and stop when the scene is covered or the tab is hidden. No separate character images or videos are downloaded.
+The browser draws each part once, then animates rotation and translation with the Web Animations API. These gestures can play without WebGL. They respect the pause control, Save-Data and the memory threshold, and stop when the scene is covered or the tab is hidden. No separate character images or videos are downloaded.
 
 ## Site icons
 

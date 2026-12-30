@@ -46,15 +46,13 @@ const words = tagline.split(' ');
 
   /* Word reveal. Only with JS and motion allowed; otherwise the text is full colour.
      The muted state keeps 3:1 contrast or more (large text), so it is softer than 30% opacity. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not([data-still])) .tagline__word {
-      color: color-mix(in oklch, var(--ink) 55%, var(--paper));
-      transition: color var(--t-colour) var(--ease);
-    }
+  :global(html.js:not([data-still])) .tagline__word {
+    color: color-mix(in oklch, var(--ink) 55%, var(--paper));
+    transition: color var(--t-colour) var(--ease);
+  }
 
-    :global(html.js:not([data-still])) .tagline__word.is-on {
-      color: var(--ink);
-    }
+  :global(html.js:not([data-still])) .tagline__word.is-on {
+    color: var(--ink);
   }
 
   @media (forced-colors: active) {

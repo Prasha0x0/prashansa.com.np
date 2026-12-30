@@ -1,6 +1,6 @@
 // Project loops: a short, silent video plays over the picture while it is on screen.
 // The video element is made only when the picture comes near, so nothing loads before that.
-// With reduced motion or data saver the loop waits for the button.
+// It also plays when the system asks for less motion (choice of the owner). With data saver it waits for the button.
 
 interface Connection {
   saveData?: boolean;
@@ -73,7 +73,6 @@ function setUp(root: HTMLElement, quiet: boolean): void {
 
 export function initLoops(): void {
   if (!('IntersectionObserver' in window)) return;
-  const saveData = (navigator as Navigator & { connection?: Connection }).connection?.saveData ?? false;
-  const quiet = saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quiet = (navigator as Navigator & { connection?: Connection }).connection?.saveData ?? false;
   for (const root of document.querySelectorAll<HTMLElement>('[data-loop]')) setUp(root, quiet);
 }

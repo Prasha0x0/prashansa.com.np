@@ -9,7 +9,6 @@ type NavigatorExtras = Navigator & { connection?: { saveData?: boolean }; device
 function shouldRun(): boolean {
   const nav = navigator as NavigatorExtras;
   if (document.documentElement.hasAttribute('data-still')) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (nav.connection?.saveData) return false;
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) return false;
   return true;
@@ -121,5 +120,4 @@ export function initSceneLoader(): void {
   new MutationObserver(resume).observe(host, { attributes: true, attributeFilter: ['data-covered'] });
   window.addEventListener('scene:change', refresh);
   window.addEventListener('scene:motion', refresh);
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', refresh);
 }

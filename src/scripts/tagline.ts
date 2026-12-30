@@ -5,7 +5,6 @@ export function initTagline(): void {
   const words = [...document.querySelectorAll<HTMLElement>('.tagline__word')];
   const band = document.querySelector<HTMLElement>('.tagline');
   if (!words.length || !band) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let queued = false;
   let listening = false;

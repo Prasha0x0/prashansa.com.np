@@ -49,23 +49,21 @@
     .swallows { display: none; }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not([data-still])) svg {
-      animation: fly 24s linear -4s infinite;
-      rotate: none;
-    }
-    :global(html.js:not([data-still])) svg + svg {
-      animation-delay: -3.7s;
-      animation-duration: 24.6s;
-    }
-    :global(html.js:not([data-still])) .wing {
-      transform-origin: 27px 18px;
-      animation: beat 3.3s ease-in-out infinite;
-    }
-    :global(html.js:not([data-still])) .far { animation-delay: -45ms; }
-    :global(html.js:not([data-still])) svg + svg .wing { animation-duration: 4.1s; }
-    :global(#scene[data-covered]) :is(svg, .wing) { animation-play-state: paused; }
+  :global(html.js:not([data-still])) svg {
+    animation: fly 24s linear -4s infinite;
+    rotate: none;
   }
+  :global(html.js:not([data-still])) svg + svg {
+    animation-delay: -3.7s;
+    animation-duration: 24.6s;
+  }
+  :global(html.js:not([data-still])) .wing {
+    transform-origin: 27px 18px;
+    animation: beat 3.3s ease-in-out infinite;
+  }
+  :global(html.js:not([data-still])) .far { animation-delay: -45ms; }
+  :global(html.js:not([data-still])) svg + svg .wing { animation-duration: 4.1s; }
+  :global(#scene[data-covered]) :is(svg, .wing) { animation-play-state: paused; }
 
   @keyframes fly {
     0%  { transform: translate(-25vw, 5svh) rotate(-14deg); opacity: 0; }
